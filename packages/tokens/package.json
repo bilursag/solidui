@@ -29,7 +29,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p . && chmod +x dist/cli.js && node scripts/generate.mjs",
     "typecheck": "tsc -p . --noEmit",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.mjs"
   },
   "keywords": [
     "design-tokens",

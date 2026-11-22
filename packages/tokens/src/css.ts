@@ -9,13 +9,23 @@ import { colorNames, defaultTheme, type Theme } from './theme.js';
 
 export const CSS_PREFIX = '--sui-';
 
-function schemeVars(theme: Theme, scheme: ColorScheme, indent = '  ') {
+/**
+ * The theme's variables for one scheme as a plain object, e.g. for a React `style` prop:
+ *   <div style={themeVars(createTheme({ brand }), 'light')}>…</div>
+ * Lets a page re-brand an area at runtime without generating CSS.
+ */
+export function themeVars(theme: Theme, scheme: ColorScheme): Record<string, string> {
   const c = theme.colors[scheme];
-  const lines = colorNames.map((n) => `${indent}${CSS_PREFIX}${n}: ${c[n]};`);
   const [a, b] = theme.gradients[scheme].brand;
-  lines.push(`${indent}${CSS_PREFIX}brand-gradient: linear-gradient(135deg, ${a}, ${b});`);
-  for (const [k, v] of Object.entries(theme.shadows[scheme])) lines.push(`${indent}${CSS_PREFIX}shadow-${k}: ${v};`);
-  return lines.join('\n');
+  return {
+    ...Object.fromEntries(colorNames.map((n) => [`${CSS_PREFIX}${n}`, c[n]])),
+    [`${CSS_PREFIX}brand-gradient`]: `linear-gradient(135deg, ${a}, ${b})`,
+    ...Object.fromEntries(Object.entries(theme.shadows[scheme]).map(([k, v]) => [`${CSS_PREFIX}shadow-${k}`, v])),
+  };
+}
+
+function schemeVars(theme: Theme, scheme: ColorScheme, indent = '  ') {
+  return Object.entries(themeVars(theme, scheme)).map(([k, v]) => `${indent}${k}: ${v};`).join('\n');
 }
 
 /**

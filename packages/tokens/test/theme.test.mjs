@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkContrast, contrast, createTheme, defaultTheme, mix, nativeVars, themeToCss } from '../dist/index.js';
+import { checkContrast, contrast, createTheme, defaultTheme, mix, nativeVars, themeToCss, themeVars } from '../dist/index.js';
 
 test('contrast matches known WCAG values', () => {
   assert.equal(contrast('#000000', '#ffffff').toFixed(1), '21.0');
@@ -15,7 +15,7 @@ test('default theme passes every contrast check', () => {
   assert.deepEqual(checkContrast(defaultTheme).filter((r) => !r.pass), []);
 });
 
-for (const brand of ['#0053cc', '#0a7d5a', '#e11d48', '#7c3aed', '#f59e0b', '#14b8a6', '#111827']) {
+for (const brand of ['#0053cc', '#0a7d5a', '#e11d48', '#7c3aed', '#f59e0b', '#14b8a6', '#111827', '#ea580c', '#fde047']) {
   test(`createTheme(${brand}) keeps brand text legible`, () => {
     const theme = createTheme({ brand });
     const failures = checkContrast(theme).filter((r) => !r.pass);
@@ -47,4 +47,10 @@ test('rejects non-hex input', () => {
 test('outputs', () => {
   assert.match(themeToCss(defaultTheme), /--sui-brand: #/);
   assert.equal(nativeVars(defaultTheme, 'dark')['--sui-brand'].split(' ').length, 3);
+});
+
+test('themeVars matches themeToCss', () => {
+  const vars = themeVars(defaultTheme, 'dark');
+  assert.equal(vars['--sui-canvas'], defaultTheme.colors.dark.canvas);
+  assert.ok(themeToCss(defaultTheme).includes(`--sui-brand-gradient: ${vars['--sui-brand-gradient']}`));
 });

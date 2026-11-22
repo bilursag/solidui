@@ -91,7 +91,7 @@ The default brand is indigo. Neutrals and status colors stay fixed; the brand gr
 
 ```bash
 npx @solidui/tokens theme --brand "#0a7d5a" --out src/solidui-theme.css
-# ✓ 54 contrast checks pass (WCAG AA)
+# ✓ 56 contrast checks pass (WCAG AA)
 ```
 
 ```css
@@ -119,6 +119,7 @@ npm install
 npm run build        # tokens → react → native
 npm test             # token and theme tests
 npm run typecheck
+npm run dev -w docs           # docs site: landing, /docs and the /theme builder (localhost:3000)
 npm run start -w playground   # Expo app with every native component
 ```
 
