@@ -8,8 +8,8 @@ import { ArrowRightIcon, EnvelopeSimpleIcon, HeartIcon, MoonIcon, SunIcon } from
 import {
   Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
   Field, Input, Text, ThemeProvider, createTheme, cx, type ColorScheme,
-} from '@solidui/native';
-import { fonts } from '@solidui/native/fonts';
+} from '@bilursag/solidui-native';
+import { fonts } from '@bilursag/solidui-native/fonts';
 
 const brands = ['#4b48e0', '#0053cc', '#0a7d5a', '#e11d48', '#f59e0b'];
 
@@ -23,7 +23,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
       <ScrollView contentContainerClassName="gap-6 px-4" contentContainerStyle={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 48 }}>
         <BrandGradient style={{ borderRadius: 40 }}>
           <View className="gap-2 p-6">
-            <Text variant="label" tone="on-brand">@solidui/native</Text>
+            <Text variant="label" tone="on-brand">@bilursag/solidui-native</Text>
             <Text variant="display" tone="on-brand">SolidUI</Text>
             <Text variant="body-sm" tone="on-brand">Soft surfaces, pill controls and themes checked against WCAG.</Text>
           </View>

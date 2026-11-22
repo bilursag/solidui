@@ -2,10 +2,10 @@
 
 import * as React from 'react';
 import { Check, Link2, RotateCcw, TriangleAlert } from 'lucide-react';
-import { Badge, Button, Field, Input, cn } from '@solidui/react';
+import { Badge, Button, Field, Input, cn } from '@bilursag/solidui-react';
 import {
   DEFAULT_BRAND, checkContrast, createTheme, isHex, themeToCss, type ColorToken, type ThemeOptions,
-} from '@solidui/tokens';
+} from '@bilursag/solidui-tokens';
 import { CodeBlock, useCopy } from './code';
 import { ContrastTable, Swatch } from './foundations';
 import { Preview, Themed } from './preview';
@@ -106,17 +106,17 @@ export function ThemeBuilder() {
   const derived = (k: ColorToken) => theme.colors.light[k];
 
   const cli = [
-    `npx @solidui/tokens theme --brand "${state.brand}"`,
+    `npx @bilursag/solidui-tokens theme --brand "${state.brand}"`,
     state.dark && `--brand-dark "${state.dark}"`,
     state.accent && `--accent "${state.accent}"`,
     '--out src/solidui-theme.css',
   ].filter(Boolean).join(' ');
-  const nativeCode = `import { createTheme, ThemeProvider } from '@solidui/native';
+  const nativeCode = `import { createTheme, ThemeProvider } from '@bilursag/solidui-native';
 
 const theme = createTheme(${JSON.stringify(options, null, 2).replace(/"(\w+)":/g, '$1:').replace(/"/g, "'")});
 
 <ThemeProvider scheme={scheme} theme={theme}>…</ThemeProvider>`;
-  const css = `/* SolidUI theme — import after @solidui/react/styles.css */\n${themeToCss(theme)}`;
+  const css = `/* SolidUI theme — import after @bilursag/solidui-react/styles.css */\n${themeToCss(theme)}`;
 
   const share = useCopy(typeof window === 'undefined' ? '' : window.location.href);
 
@@ -251,7 +251,7 @@ const theme = createTheme(${JSON.stringify(options, null, 2).replace(/"(\w+)":/g
               ))}
             </div>
           </div>
-          {tab === 'css' && <CodeBlock title="solidui-theme.css — import it after @solidui/react/styles.css" code={css} className="[&_pre]:max-h-96" />}
+          {tab === 'css' && <CodeBlock title="solidui-theme.css — import it after @bilursag/solidui-react/styles.css" code={css} className="[&_pre]:max-h-96" />}
           {tab === 'native' && <CodeBlock title="App.tsx" code={nativeCode} />}
           {tab === 'cli' && <CodeBlock title="Terminal" code={cli} />}
         </section>

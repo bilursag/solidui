@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { Button } from '@solidui/react';
+import { Button } from '@bilursag/solidui-react';
 import { CodeBlock, InstallTabs } from './code';
 import { C, Section, Subsection } from './parts';
 
@@ -12,21 +12,21 @@ export function InstallSection() {
       id="install"
       eyebrow="Getting started"
       title="Install"
-      description="Three packages share one set of tokens. Use @solidui/react on the web and @solidui/native in React Native; both depend on @solidui/tokens."
+      description="Three packages share one set of tokens. Use @bilursag/solidui-react on the web and @bilursag/solidui-native in React Native; both depend on @bilursag/solidui-tokens."
     >
       <Subsection title="Web — React + Tailwind CSS v4" description="Works with Next.js, Vite, Remix… anything that runs Tailwind v4.">
-        <InstallTabs pkg="@solidui/react" />
+        <InstallTabs pkg="@bilursag/solidui-react" />
         <CodeBlock
           title="app/globals.css"
           code={`
 @import "tailwindcss";
-@import "@solidui/react/styles.css";
+@import "@bilursag/solidui-react/styles.css";
 `}
         />
         <CodeBlock
           title="Use it"
           code={`
-import { Button, Card, CardHeader, CardTitle, Field, Input } from '@solidui/react';
+import { Button, Card, CardHeader, CardTitle, Field, Input } from '@bilursag/solidui-react';
 
 export function SignUp() {
   return (
@@ -44,7 +44,7 @@ export function SignUp() {
         <ul className="flex list-disc flex-col gap-1.5 pl-6 text-body-sm font-medium text-ink-2">
           <li>Dark mode: add the <C>dark</C> class to <C>&lt;html&gt;</C> or any ancestor (<C>light</C> forces light inside a dark area).</li>
           <li>Next.js App Router: the components are marked <C>&apos;use client&apos;</C>, so Server Components can render them.</li>
-          <li>Your own fonts: import <C>@solidui/react/no-fonts.css</C> and set <C>--sui-font-rounded</C> / <C>--sui-font-heading</C>.</li>
+          <li>Your own fonts: import <C>@bilursag/solidui-react/no-fonts.css</C> and set <C>--sui-font-rounded</C> / <C>--sui-font-heading</C>.</li>
         </ul>
       </Subsection>
 
@@ -52,7 +52,7 @@ export function SignUp() {
         <CodeBlock
           title="Terminal"
           code={`
-npx expo install @solidui/native nativewind react-native-reanimated react-native-worklets expo-haptics expo-linear-gradient expo-font
+npx expo install @bilursag/solidui-native nativewind react-native-reanimated react-native-worklets expo-haptics expo-linear-gradient expo-font
 npm install -D tailwindcss@^3.4
 `}
         />
@@ -63,9 +63,9 @@ module.exports = {
   content: [
     './App.tsx',
     './src/**/*.{ts,tsx}',
-    './node_modules/@solidui/native/lib/**/*.js', // the classes SolidUI uses
+    './node_modules/@bilursag/solidui-native/lib/**/*.js', // the classes SolidUI uses
   ],
-  presets: [require('nativewind/preset'), require('@solidui/native/tailwind-preset')],
+  presets: [require('nativewind/preset'), require('@bilursag/solidui-native/tailwind-preset')],
 };
 `}
         />
@@ -75,8 +75,8 @@ module.exports = {
 import './global.css';
 import { useFonts } from 'expo-font';
 import { useColorScheme } from 'react-native';
-import { Button, ThemeProvider } from '@solidui/native';
-import { fonts } from '@solidui/native/fonts';
+import { Button, ThemeProvider } from '@bilursag/solidui-native';
+import { fonts } from '@bilursag/solidui-native/fonts';
 
 export default function App() {
   const [loaded] = useFonts(fonts);
@@ -121,19 +121,19 @@ export function ThemingSection() {
         <CodeBlock
           title="Web: generate the CSS once"
           code={`
-npx @solidui/tokens theme --brand "#0a7d5a" --out src/solidui-theme.css
+npx @bilursag/solidui-tokens theme --brand "#0a7d5a" --out src/solidui-theme.css
 # ✓ 56 contrast checks pass (WCAG AA)
 
 /* globals.css */
 @import "tailwindcss";
-@import "@solidui/react/styles.css";
+@import "@bilursag/solidui-react/styles.css";
 @import "./solidui-theme.css";
 `}
         />
         <CodeBlock
           title="React Native: build it in JS"
           code={`
-import { createTheme, ThemeProvider } from '@solidui/native';
+import { createTheme, ThemeProvider } from '@bilursag/solidui-native';
 
 // Outside render
 const theme = createTheme({ brand: '#0a7d5a' });

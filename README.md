@@ -4,26 +4,26 @@ Soft, borderless, pill-shaped components for **React** (Tailwind CSS v4) and **R
 
 | Package | What it is |
 |---|---|
-| [`@solidui/tokens`](packages/tokens) | Colors, type scale, radii, motion; `createTheme`, the contrast checker and the theme CLI |
-| [`@solidui/react`](packages/react) | Web components: Button, Input + Field, Card, Badge |
-| [`@solidui/native`](packages/native) | The same components for React Native, plus Text, ThemeProvider and BrandGradient |
+| [`@bilursag/solidui-tokens`](packages/tokens) | Colors, type scale, radii, motion; `createTheme`, the contrast checker and the theme CLI |
+| [`@bilursag/solidui-react`](packages/react) | Web components: Button, Input + Field, Card, Badge |
+| [`@bilursag/solidui-native`](packages/native) | The same components for React Native, plus Text, ThemeProvider and BrandGradient |
 
 ## Web (React + Tailwind CSS v4)
 
 ```bash
-npm install @solidui/react
-# or: yarn add @solidui/react · pnpm add @solidui/react
+npm install @bilursag/solidui-react
+# or: yarn add @bilursag/solidui-react · pnpm add @bilursag/solidui-react
 ```
 
 In your Tailwind entry CSS:
 
 ```css
 @import "tailwindcss";
-@import "@solidui/react/styles.css";
+@import "@bilursag/solidui-react/styles.css";
 ```
 
 ```tsx
-import { Button, Card, CardHeader, CardTitle, Field, Input } from '@solidui/react';
+import { Button, Card, CardHeader, CardTitle, Field, Input } from '@bilursag/solidui-react';
 
 export function SignUp() {
   return (
@@ -40,12 +40,12 @@ export function SignUp() {
 
 - Dark mode: add the `dark` class to `<html>` (or any ancestor). `light` forces light mode inside a dark area.
 - Next.js App Router: the components are marked `'use client'`, so they work from Server Components.
-- Your own fonts: import `@solidui/react/no-fonts.css` instead and set `--sui-font-rounded` / `--sui-font-heading`.
+- Your own fonts: import `@bilursag/solidui-react/no-fonts.css` instead and set `--sui-font-rounded` / `--sui-font-heading`.
 
 ## React Native (Expo + NativeWind v4)
 
 ```bash
-npx expo install @solidui/native nativewind react-native-reanimated react-native-worklets expo-haptics expo-linear-gradient expo-font
+npx expo install @bilursag/solidui-native nativewind react-native-reanimated react-native-worklets expo-haptics expo-linear-gradient expo-font
 npm install -D tailwindcss@^3.4
 ```
 
@@ -56,9 +56,9 @@ module.exports = {
   content: [
     './App.tsx',
     './src/**/*.{ts,tsx}',
-    './node_modules/@solidui/native/lib/**/*.js', // the classes SolidUI uses
+    './node_modules/@bilursag/solidui-native/lib/**/*.js', // the classes SolidUI uses
   ],
-  presets: [require('nativewind/preset'), require('@solidui/native/tailwind-preset')],
+  presets: [require('nativewind/preset'), require('@bilursag/solidui-native/tailwind-preset')],
 };
 ```
 
@@ -68,8 +68,8 @@ Set up NativeWind as usual (`babel.config.js` with `jsxImportSource: 'nativewind
 import './global.css';
 import { useFonts } from 'expo-font';
 import { useColorScheme } from 'react-native';
-import { Button, ThemeProvider } from '@solidui/native';
-import { fonts } from '@solidui/native/fonts';
+import { Button, ThemeProvider } from '@bilursag/solidui-native';
+import { fonts } from '@bilursag/solidui-native/fonts';
 
 export default function App() {
   const [loaded] = useFonts(fonts);
@@ -90,20 +90,20 @@ The default brand is indigo. Neutrals and status colors stay fixed; the brand gr
 **Web**: generate the CSS once and import it after SolidUI:
 
 ```bash
-npx @solidui/tokens theme --brand "#0a7d5a" --out src/solidui-theme.css
+npx @bilursag/solidui-tokens theme --brand "#0a7d5a" --out src/solidui-theme.css
 # ✓ 56 contrast checks pass (WCAG AA)
 ```
 
 ```css
 @import "tailwindcss";
-@import "@solidui/react/styles.css";
+@import "@bilursag/solidui-react/styles.css";
 @import "./solidui-theme.css";
 ```
 
 **Native**: build the theme in JS and pass it to the provider.
 
 ```tsx
-import { createTheme, ThemeProvider } from '@solidui/native';
+import { createTheme, ThemeProvider } from '@bilursag/solidui-native';
 
 const theme = createTheme({ brand: '#0a7d5a' }); // outside render
 

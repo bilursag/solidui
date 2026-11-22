@@ -2,11 +2,11 @@
 
 import * as React from 'react';
 import { Heart } from 'lucide-react';
-import { Badge, Button, cn } from '@solidui/react';
+import { Badge, Button, cn } from '@bilursag/solidui-react';
 import {
   checkContrast, defaultTheme, motion, radius, size, typeScale,
   type ColorToken, type Theme, type TypeStyleName,
-} from '@solidui/tokens';
+} from '@bilursag/solidui-tokens';
 import { CodeBlock } from './code';
 import { C, Section, Subsection } from './parts';
 
@@ -163,7 +163,7 @@ export function TypographySection() {
       eyebrow="Foundations"
       title="Typography"
       description="Montserrat for large titles (display and title), Open Runde for everything else. Each style carries its size and line height together."
-      importLine="import { typeScale, textMetrics } from '@solidui/tokens'"
+      importLine="import { typeScale, textMetrics } from '@bilursag/solidui-tokens'"
     >
       <div className="flex flex-col overflow-hidden rounded-card bg-surface shadow-soft">
         {(Object.keys(typeScale) as TypeStyleName[]).map((name) => {
@@ -190,7 +190,7 @@ export function TypographySection() {
 <h2 className="font-heading text-title font-bold">Your orders</h2>
 <p className="text-body-sm font-medium text-ink-2">3 this month</p>
 
-// React Native with @solidui/native
+// React Native with @bilursag/solidui-native
 <Text variant="title">Your orders</Text>
 <Text variant="body-sm">3 this month</Text>
 

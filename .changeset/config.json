@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [["@solidui/tokens", "@solidui/react", "@solidui/native"]],
+  "fixed": [["@bilursag/solidui-tokens", "@bilursag/solidui-react", "@bilursag/solidui-native"]],
   "linked": [],
   "access": "public",
   "baseBranch": "main",

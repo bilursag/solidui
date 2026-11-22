@@ -30,7 +30,7 @@ function schemeVars(theme: Theme, scheme: ColorScheme, indent = '  ') {
 
 /**
  * Only the variables that change between themes: colors, gradient, shadows and fonts.
- * Import it after `@solidui/react/styles.css` to re-brand the components.
+ * Import it after `@bilursag/solidui-react/styles.css` to re-brand the components.
  * `.dark` / `.light` match the classes the components already respond to.
  */
 export function themeToCss(theme: Theme) {

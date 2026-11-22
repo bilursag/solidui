@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@solidui/react/styles.css";
+@import "@bilursag/solidui-react/styles.css";
 
 @custom-variant dark (&:is(.dark *));
 

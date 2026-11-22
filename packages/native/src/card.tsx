@@ -2,7 +2,7 @@ import * as React from 'react';
 import { View, type PressableProps, type ViewProps } from 'react-native';
 import { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
-import { motion } from '@solidui/tokens';
+import { motion } from '@bilursag/solidui-tokens';
 import { AnimatedPressable, cx } from './lib.js';
 import { Text, type TextProps } from './text.js';
 import { useTheme } from './theme.js';

@@ -50,5 +50,5 @@ SolidUI's visual language and its spring easing curve are derived from Plush UI.
   SOFTWARE.
 
 Fonts — Open Runde and Montserrat are licensed under the SIL Open Font
-License 1.1. The license texts ship with @solidui/native in assets/fonts/;
+License 1.1. The license texts ship with @bilursag/solidui-native in assets/fonts/;
 the web packages load them from @fontsource, which includes the same licenses.

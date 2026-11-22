@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
-import { radius, size, typeScale } from '@solidui/tokens';
+import { radius, size, typeScale } from '@bilursag/solidui-tokens';
 
 // tailwind-merge has to know the theme's own names; otherwise it mistakes
 // `text-btn` (a size) for a color and drops `text-on-brand`, for instance.

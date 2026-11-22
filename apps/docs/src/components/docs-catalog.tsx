@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { Columns2, Square } from 'lucide-react';
-import { Button, cn } from '@solidui/react';
+import { Button, cn } from '@bilursag/solidui-react';
 import { ViewModeContext, type ViewMode } from './parts';
 import { InstallSection, ThemingSection } from './guides';
 import { ColorsSection, ElevationSection, MotionSection, ShapeSection, TypographySection } from './foundations';

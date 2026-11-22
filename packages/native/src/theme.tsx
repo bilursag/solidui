@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { View, type ViewProps } from 'react-native';
 import { vars } from 'nativewind';
-import { defaultTheme, nativeVars, type ColorScheme, type Palette, type Theme } from '@solidui/tokens';
+import { defaultTheme, nativeVars, type ColorScheme, type Palette, type Theme } from '@bilursag/solidui-tokens';
 
 export type ThemeValue = {
   scheme: ColorScheme;
@@ -41,7 +41,7 @@ export interface ThemeProviderProps extends ViewProps {
 /**
  * Sets the color variables (--sui-*) for everything inside, so classes such as
  * `bg-surface` or `text-ink` switch between light and dark live.
- * Wrap your app (or the part that uses @solidui/native) with it. Providers can
+ * Wrap your app (or the part that uses @bilursag/solidui-native) with it. Providers can
  * be nested to show a different scheme or theme in one area.
  */
 export function ThemeProvider({ scheme, theme = defaultTheme, style, children, ...props }: ThemeProviderProps) {

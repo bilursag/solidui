@@ -1,7 +1,7 @@
 name: Release
 
 # On main, Changesets opens a "Version packages" PR; merging it publishes to npm.
-# Needs the repository secret NPM_TOKEN (an npm automation token with access to the @solidui scope)
+# Needs the repository secret NPM_TOKEN (an npm automation token with access to the @bilursag scope)
 # and the repository variable NPM_PUBLISH=true; until both exist the job is skipped.
 on:
   push:

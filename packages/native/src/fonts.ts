@@ -1,6 +1,6 @@
 /**
  * The design system's fonts for expo-font (both SIL OFL 1.1, licenses in assets/fonts):
- *   import { fonts } from '@solidui/native/fonts';
+ *   import { fonts } from '@bilursag/solidui-native/fonts';
  *   const [loaded] = useFonts(fonts);
  * - Open Runde → text (font-rounded-* classes)
  * - Montserrat → large titles (font-heading-* classes)

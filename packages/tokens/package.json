@@ -1,5 +1,5 @@
 {
-  "name": "@solidui/tokens",
+  "name": "@bilursag/solidui-tokens",
   "version": "0.1.0",
   "description": "SolidUI design tokens: themes, a WCAG-checked brand palette, Tailwind v4 CSS and a NativeWind preset.",
   "license": "MIT",
@@ -19,7 +19,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "solidui": "./dist/cli.js"
+    "solidui": "dist/cli.js"
   },
   "files": [
     "dist",

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
-import { typeScale, type TypeStyleName } from '@solidui/tokens';
+import { typeScale, type TypeStyleName } from '@bilursag/solidui-tokens';
 import { cx } from './lib.js';
 
 // One family per weight. Montserrat only ships 600–800 (titles) and Open Runde 400–700;
