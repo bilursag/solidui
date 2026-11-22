@@ -97,7 +97,7 @@ const perScheme = <T,>(v: PerScheme<T>, s: ColorScheme): T =>
 export interface ThemeOptions {
   /** The brand color (6-digit hex). One value derives both schemes; pass `{ light, dark }` to pick each. */
   brand?: PerScheme<string>;
-  /** Second color of the brand gradient. Defaults to the brand hue shifted by 45°. */
+  /** Second color of the brand gradient. Defaults to the hue 45° ahead (45° back for reds), adjusted so on-brand stays legible. */
   accent?: PerScheme<string>;
   /** Exact overrides per token, applied after derivation (escape hatch). */
   colors?: Partial<Record<ColorScheme, Partial<Palette>>>;
@@ -136,10 +136,16 @@ function deriveBrand(scheme: ColorScheme, base: string, accent: string | undefin
 
   let accentColor = accent;
   if (!accentColor) {
-    const [h, s, l] = [...toHsl(base)] as [number, number, number];
-    accentColor = fromHsl((h + 45) % 360, Math.min(1, s * 1.05), Math.min(0.62, Math.max(0.5, l + 0.08)));
+    const [h, s, l] = toHsl(base);
+    // The neighbouring hue 45° ahead, unless it lands on orange/yellow and has to be
+    // darkened for white text: darkened oranges turn brown, so go 45° back instead.
+    const ahead = (h + 45) % 360;
+    const hue = away === BLACK && ahead >= 15 && ahead <= 75 ? (h + 315) % 360 : ahead;
+    accentColor = fromHsl(hue, Math.min(1, s * 1.05), Math.min(0.62, Math.max(0.5, l + 0.08)));
+    if (scheme === 'dark') accentColor = mix(accentColor, WHITE, 0.08);
+    // Text sits on the gradient, so its far end must hold on-brand as well as the brand does.
+    accentColor = shiftUntil(accentColor, away, [onBrand], 4.5);
   }
-  if (!accent && scheme === 'dark') accentColor = mix(accentColor, WHITE, 0.08);
 
   return {
     brand,
@@ -194,6 +200,8 @@ export const contrastChecks: Array<[ColorToken, ColorToken, number]> = [
   ['on-brand', 'brand', 4.5],
   ['on-brand', 'brand-hover', 4.5],
   ['on-brand', 'brand-press', 4.5],
+  // The gradient's far end: text on bg-brand-gradient should be large (titles), so 3:1.
+  ['on-brand', 'brand-2', 3],
   ['brand-ink', 'surface', 4.5],
   ['brand-ink', 'canvas', 4.5],
   ['brand-ink', 'fill', 4.5],

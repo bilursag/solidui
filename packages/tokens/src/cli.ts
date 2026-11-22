@@ -17,7 +17,7 @@ Usage:
 Options:
   --brand <hex>       Brand color (required). Derives hover, press, tint, ink and focus.
   --brand-dark <hex>  Exact brand color for dark mode (default: derived from --brand).
-  --accent <hex>      Second gradient color (default: brand hue + 45°).
+  --accent <hex>      Second gradient color (default: a neighbouring hue that keeps on-brand legible).
   --font <stack>      CSS font stack for text.
   --heading <stack>   CSS font stack for titles.
   --out <file>        Write the CSS to a file instead of stdout.
