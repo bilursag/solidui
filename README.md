@@ -1,0 +1,129 @@
+# SolidUI
+
+Soft, borderless, pill-shaped components for **React** (Tailwind CSS v4) and **React Native** (NativeWind), built on one set of design tokens. Give it your brand color and it derives the rest of the palette, then checks every text/background pair against WCAG AA.
+
+| Package | What it is |
+|---|---|
+| [`@solidui/tokens`](packages/tokens) | Colors, type scale, radii, motion; `createTheme`, the contrast checker and the theme CLI |
+| [`@solidui/react`](packages/react) | Web components: Button, Input + Field, Card, Badge |
+| [`@solidui/native`](packages/native) | The same components for React Native, plus Text, ThemeProvider and BrandGradient |
+
+## Web (React + Tailwind CSS v4)
+
+```bash
+npm install @solidui/react
+# or: yarn add @solidui/react · pnpm add @solidui/react
+```
+
+In your Tailwind entry CSS:
+
+```css
+@import "tailwindcss";
+@import "@solidui/react/styles.css";
+```
+
+```tsx
+import { Button, Card, CardHeader, CardTitle, Field, Input } from '@solidui/react';
+
+export function SignUp() {
+  return (
+    <Card>
+      <CardHeader><CardTitle>Create an account</CardTitle></CardHeader>
+      <Field label="Email" hint="We never share it.">
+        <Input type="email" placeholder="you@example.com" />
+      </Field>
+      <Button block>Continue</Button>
+    </Card>
+  );
+}
+```
+
+- Dark mode: add the `dark` class to `<html>` (or any ancestor). `light` forces light mode inside a dark area.
+- Next.js App Router: the components are marked `'use client'`, so they work from Server Components.
+- Your own fonts: import `@solidui/react/no-fonts.css` instead and set `--sui-font-rounded` / `--sui-font-heading`.
+
+## React Native (Expo + NativeWind v4)
+
+```bash
+npx expo install @solidui/native nativewind react-native-reanimated react-native-worklets expo-haptics expo-linear-gradient expo-font
+npm install -D tailwindcss@^3.4
+```
+
+`tailwind.config.js`:
+
+```js
+module.exports = {
+  content: [
+    './App.tsx',
+    './src/**/*.{ts,tsx}',
+    './node_modules/@solidui/native/lib/**/*.js', // the classes SolidUI uses
+  ],
+  presets: [require('nativewind/preset'), require('@solidui/native/tailwind-preset')],
+};
+```
+
+Set up NativeWind as usual (`babel.config.js` with `jsxImportSource: 'nativewind'`, `metro.config.js` with `withNativeWind`, a `global.css` with the three `@tailwind` directives). Passing `inlineRem: 16` to `withNativeWind` makes rem-based spacing match the web.
+
+```tsx
+import './global.css';
+import { useFonts } from 'expo-font';
+import { useColorScheme } from 'react-native';
+import { Button, ThemeProvider } from '@solidui/native';
+import { fonts } from '@solidui/native/fonts';
+
+export default function App() {
+  const [loaded] = useFonts(fonts);
+  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  if (!loaded) return null;
+  return (
+    <ThemeProvider scheme={scheme}>
+      <Button onPress={() => {}}>Continue</Button>
+    </ThemeProvider>
+  );
+}
+```
+
+## Theming
+
+The default brand is indigo. Neutrals and status colors stay fixed; the brand group (`brand`, hover, press, tint, ink, `on-brand`, focus, gradient) is derived from one color, and text on it switches between white and near-black to keep its contrast.
+
+**Web**: generate the CSS once and import it after SolidUI:
+
+```bash
+npx @solidui/tokens theme --brand "#0a7d5a" --out src/solidui-theme.css
+# ✓ 54 contrast checks pass (WCAG AA)
+```
+
+```css
+@import "tailwindcss";
+@import "@solidui/react/styles.css";
+@import "./solidui-theme.css";
+```
+
+**Native**: build the theme in JS and pass it to the provider.
+
+```tsx
+import { createTheme, ThemeProvider } from '@solidui/native';
+
+const theme = createTheme({ brand: '#0a7d5a' }); // outside render
+
+<ThemeProvider scheme={scheme} theme={theme}>…</ThemeProvider>
+```
+
+`createTheme` options: `brand` (one hex, or `{ light, dark }`), `accent` (second gradient color), `colors` (exact overrides per token and scheme) and `fonts` (web font stacks). Use `checkContrast(theme)` to see every pair and its ratio.
+
+## Development
+
+```bash
+npm install
+npm run build        # tokens → react → native
+npm test             # token and theme tests
+npm run typecheck
+npm run start -w playground   # Expo app with every native component
+```
+
+Releases use [Changesets](https://github.com/changesets/changesets): run `npx changeset`, merge the "Version packages" PR, and CI publishes to npm.
+
+## Credits
+
+The visual language and spring curve come from [Plush UI](https://github.com/dominikmartn/plush-ui) by Dominik Martin (MIT). Open Runde and Montserrat are under the SIL Open Font License 1.1. See [LICENSE](LICENSE).

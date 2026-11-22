@@ -1,0 +1,73 @@
+{
+  "name": "@solidui/native",
+  "version": "0.1.0",
+  "description": "SolidUI for React Native (NativeWind + Reanimated): the same soft, pill-shaped components and WCAG-checked themes as @solidui/react.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./fonts": {
+      "types": "./lib/fonts.d.ts",
+      "default": "./lib/fonts.js"
+    },
+    "./tailwind-preset": "./tailwind-preset.cjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "assets",
+    "tailwind-preset.cjs",
+    "nativewind-env.d.ts"
+  ],
+  "scripts": {
+    "build": "rm -rf lib && tsc -p .",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "dependencies": {
+    "@solidui/tokens": "0.1.0"
+  },
+  "peerDependencies": {
+    "expo-haptics": "*",
+    "expo-linear-gradient": "*",
+    "nativewind": "^4.2.0",
+    "react": ">=19",
+    "react-native": ">=0.81",
+    "react-native-reanimated": ">=4"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "expo-haptics": "~58.0.8",
+    "expo-linear-gradient": "~58.0.4",
+    "nativewind": "4.2.7",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.0"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "nativewind",
+    "ui",
+    "components",
+    "design-system",
+    "accessible"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bilursag/solidui.git",
+    "directory": "packages/native"
+  },
+  "homepage": "https://github.com/bilursag/solidui#readme",
+  "bugs": "https://github.com/bilursag/solidui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "bilursag"
+}

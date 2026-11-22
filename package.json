@@ -1,0 +1,26 @@
+{
+  "name": "solidui-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/tokens",
+    "packages/react",
+    "packages/native",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @solidui/tokens && npm run build -w @solidui/react && npm run build -w @solidui/native",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test -w @solidui/tokens",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "npm run build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.0",
+    "typescript": "~5.9.3",
+    "tailwindcss": "^3.4.17"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

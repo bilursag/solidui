@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "SolidUI Playground",
+    "slug": "solidui-playground",
+    "version": "0.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "web": { "bundler": "metro" }
+  }
+}

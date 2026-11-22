@@ -1,0 +1,10 @@
+node_modules/
+dist/
+packages/native/lib/
+*.tgz
+.next/
+.expo/
+.vercel/
+.env*
+.DS_Store
+*.tsbuildinfo

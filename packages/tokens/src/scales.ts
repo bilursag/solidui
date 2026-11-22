@@ -1,0 +1,134 @@
+/**
+ * SolidUI design tokens — the single source of truth for @solidui/react (web)
+ * and @solidui/native (React Native).
+ *
+ * Look and feel inspired by Plush UI (https://plush-ui.pages.dev, MIT): light
+ * surfaces with soft shadows instead of borders, pill-shaped controls, rounded
+ * type and spring motion.
+ *
+ * Colors live in a *theme* (see ./theme.ts): neutrals and states are fixed and
+ * WCAG-checked; the brand group is derived from one color with `createTheme`.
+ */
+
+export type ColorScheme = 'light' | 'dark';
+
+/** Radii (px). A pill is half the control height. */
+export const radius = {
+  item: 10,
+  check: 8,
+  row: 16,
+  card: 24,
+  sheet: 32,
+  panel: 40,
+  pill: 9999,
+} as const;
+
+/** Control heights (px): buttons, inputs, tabs, chips. */
+export const size = {
+  'control-xs': 36,
+  'control-sm': 44,
+  'control-md': 52,
+  'control-lg': 56,
+  'control-xl': 64,
+} as const;
+
+/** CSS shadows. A shadow is invisible on dark backgrounds, so dark mode adds a 1 px light ring. */
+export const shadows: Record<ColorScheme, { soft: string; raised: string; overlay: string }> = {
+  light: {
+    soft: '0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.05)',
+    raised: '0 1px 3px rgba(20, 20, 20, 0.14), 0 4px 12px rgba(20, 20, 20, 0.08)',
+    overlay: '0 2px 8px rgba(20, 20, 20, 0.08), 0 24px 64px rgba(20, 20, 20, 0.16)',
+  },
+  dark: {
+    soft: '0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35)',
+    raised: '0 0 0 1px rgba(255, 255, 255, 0.10), 0 4px 12px rgba(0, 0, 0, 0.45)',
+    overlay: '0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 64px rgba(0, 0, 0, 0.6)',
+  },
+};
+
+/**
+ * Two families, both under the SIL Open Font License 1.1:
+ * - Text (`rounded`): Open Runde, for everything except large titles.
+ * - Titles (`heading`): Montserrat, only from ~22 px up and at 600–800 —
+ *   it is wide and looks cramped at small sizes.
+ * React Native does not synthesize weights for custom fonts, so native has one family per weight.
+ */
+export const font = {
+  web: {
+    rounded: '"Open Runde", ui-rounded, "SF Pro Rounded", system-ui, sans-serif',
+    heading: '"Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif',
+  },
+  native: {
+    rounded: {
+      regular: 'OpenRunde-Regular',
+      medium: 'OpenRunde-Medium',
+      semibold: 'OpenRunde-Semibold',
+      bold: 'OpenRunde-Bold',
+    },
+    heading: {
+      semibold: 'Montserrat-SemiBold',
+      bold: 'Montserrat-Bold',
+      extrabold: 'Montserrat-ExtraBold',
+    },
+  },
+  /** Montserrat is wide: large titles are tightened slightly. */
+  headingTracking: '-0.02em',
+} as const;
+
+export type FontWeight = 'regular' | 'medium' | 'semibold' | 'bold' | 'extrabold';
+type TypeStyle = {
+  /** px */
+  size: number;
+  /** px */
+  lineHeight: number;
+  family: 'heading' | 'rounded';
+  weight: FontWeight;
+  /** Only Montserrat titles are tightened (font.headingTracking). */
+  tracking?: 'heading';
+};
+
+/**
+ * Semantic type scale: size and line height travel together.
+ * Web: `text-display`, `text-title`… (Tailwind v4). Native: the same classes
+ * (NativeWind) or the numbers for StyleSheet.
+ * Coexists with Tailwind's numeric scale; the large steps match it:
+ * title = 2xl, heading = xl, body = base, label = sm.
+ * `family` and `weight` are each style's default (used by <Text> on native).
+ */
+export const typeScale = {
+  display: { size: 34, lineHeight: 40, family: 'heading', weight: 'extrabold', tracking: 'heading' },
+  title: { size: 24, lineHeight: 32, family: 'heading', weight: 'bold', tracking: 'heading' },
+  heading: { size: 20, lineHeight: 28, family: 'rounded', weight: 'semibold' },
+  body: { size: 16, lineHeight: 24, family: 'rounded', weight: 'medium' },
+  'body-sm': { size: 15, lineHeight: 21, family: 'rounded', weight: 'medium' },
+  label: { size: 14, lineHeight: 20, family: 'rounded', weight: 'semibold' },
+  caption: { size: 13, lineHeight: 18, family: 'rounded', weight: 'medium' },
+  /** Counters and tiny badges. Not for running text. */
+  micro: { size: 11, lineHeight: 14, family: 'rounded', weight: 'semibold' },
+  btn: { size: 17, lineHeight: 22, family: 'rounded', weight: 'semibold' },
+} as const satisfies Record<string, TypeStyle>;
+export type TypeStyleName = keyof typeof typeScale;
+
+/** Size, line height and tracking in px for React Native StyleSheet (the family is per weight, separately). */
+export function textMetrics(name: TypeStyleName) {
+  const t: TypeStyle = typeScale[name];
+  return {
+    fontSize: t.size,
+    lineHeight: t.lineHeight,
+    ...(t.tracking ? { letterSpacing: Math.round(t.size * parseFloat(font.headingTracking) * 100) / 100 } : null),
+  };
+}
+
+export const motion = {
+  durationFast: 150,
+  durationFade: 220,
+  durationSpring: 600,
+  /** Spring curve with ~3 % overshoot (from Plush UI) for CSS `transition`. */
+  easeSpring:
+    'linear(0, 0.062, 0.203, 0.372, 0.538, 0.683, 0.801, 0.89, 0.952, 0.993, 1.016, 1.028, 1.031, 1.029, 1.025, 1.02, 1.015, 1.01, 1.006, 1.004, 1.002, 1)',
+  easeFade: 'cubic-bezier(0.2, 0, 0, 1)',
+  /** Press scale: pills give a little, round buttons more. */
+  pressScale: { pill: 0.97, icon: 0.92 },
+  /** Reanimated equivalent (`withSpring`). */
+  spring: { damping: 15, stiffness: 320, mass: 1 },
+} as const;

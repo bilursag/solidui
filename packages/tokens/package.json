@@ -1,0 +1,56 @@
+{
+  "name": "@solidui/tokens",
+  "version": "0.1.0",
+  "description": "SolidUI design tokens: themes, a WCAG-checked brand palette, Tailwind v4 CSS and a NativeWind preset.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./web.css": "./dist/web.css",
+    "./tailwind-preset": "./dist/tailwind-preset.cjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "solidui": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p . && chmod +x dist/cli.js && node scripts/generate.mjs",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "tailwindcss",
+    "nativewind",
+    "wcag",
+    "theme"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bilursag/solidui.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://github.com/bilursag/solidui#readme",
+  "bugs": "https://github.com/bilursag/solidui/issues",
+  "devDependencies": {
+    "@types/node": "^22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "bilursag"
+}

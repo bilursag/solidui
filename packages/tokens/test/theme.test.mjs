@@ -1,0 +1,50 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { checkContrast, contrast, createTheme, defaultTheme, mix, nativeVars, themeToCss } from '../dist/index.js';
+
+test('contrast matches known WCAG values', () => {
+  assert.equal(contrast('#000000', '#ffffff').toFixed(1), '21.0');
+  assert.equal(contrast('#777777', '#ffffff').toFixed(2), '4.48');
+});
+
+test('mix interpolates in sRGB', () => {
+  assert.equal(mix('#000000', '#ffffff', 0.5), '#808080');
+});
+
+test('default theme passes every contrast check', () => {
+  assert.deepEqual(checkContrast(defaultTheme).filter((r) => !r.pass), []);
+});
+
+for (const brand of ['#0053cc', '#0a7d5a', '#e11d48', '#7c3aed', '#f59e0b', '#14b8a6', '#111827']) {
+  test(`createTheme(${brand}) keeps brand text legible`, () => {
+    const theme = createTheme({ brand });
+    const failures = checkContrast(theme).filter((r) => !r.pass);
+    assert.deepEqual(failures, []);
+  });
+}
+
+test('light brands get dark text', () => {
+  const theme = createTheme({ brand: '#fde047' });
+  assert.notEqual(theme.colors.light['on-brand'], '#ffffff');
+  assert.ok(checkContrast(theme).filter((r) => r.fg === 'on-brand' && r.bg.startsWith('brand')).every((r) => r.pass));
+});
+
+test('explicit dark brand is used as is', () => {
+  const theme = createTheme({ brand: { light: '#0053cc', dark: '#1f6bff' } });
+  assert.equal(theme.colors.dark.brand, '#1f6bff');
+  assert.equal(theme.colors.light.brand, '#0053cc');
+});
+
+test('overrides win over derivation', () => {
+  const theme = createTheme({ brand: '#0053cc', colors: { light: { 'brand-tint': '#e8f0fc' } } });
+  assert.equal(theme.colors.light['brand-tint'], '#e8f0fc');
+});
+
+test('rejects non-hex input', () => {
+  assert.throws(() => createTheme({ brand: 'blue' }), /6-digit hex/);
+});
+
+test('outputs', () => {
+  assert.match(themeToCss(defaultTheme), /--sui-brand: #/);
+  assert.equal(nativeVars(defaultTheme, 'dark')['--sui-brand'].split(' ').length, 3);
+});

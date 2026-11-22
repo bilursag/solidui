@@ -1,0 +1,8 @@
+/*
+ * SolidUI without the bundled fonts. Set your own stacks with a theme
+ * (npx @solidui/tokens theme --font "…" --heading "…") or by overriding
+ * --sui-font-rounded and --sui-font-heading.
+ */
+@import "@solidui/tokens/web.css";
+
+@source "./dist";

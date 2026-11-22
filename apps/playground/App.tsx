@@ -1,0 +1,119 @@
+import './global.css';
+import { useMemo, useState } from 'react';
+import { Pressable, ScrollView, useColorScheme, View } from 'react-native';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
+import { ArrowRightIcon, EnvelopeSimpleIcon, HeartIcon, MoonIcon, SunIcon } from 'phosphor-react-native';
+import {
+  Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
+  Field, Input, Text, ThemeProvider, createTheme, cx, type ColorScheme,
+} from '@solidui/native';
+import { fonts } from '@solidui/native/fonts';
+
+const brands = ['#4b48e0', '#0053cc', '#0a7d5a', '#e11d48', '#f59e0b'];
+
+function Screen({ scheme, onToggle, brand, onBrand }: {
+  scheme: ColorScheme; onToggle: () => void; brand: string; onBrand: (b: string) => void;
+}) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View className="flex-1 bg-canvas">
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      <ScrollView contentContainerClassName="gap-6 px-4" contentContainerStyle={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 48 }}>
+        <BrandGradient style={{ borderRadius: 40 }}>
+          <View className="gap-2 p-6">
+            <Text variant="label" tone="on-brand">@solidui/native</Text>
+            <Text variant="display" tone="on-brand">SolidUI</Text>
+            <Text variant="body-sm" tone="on-brand">Soft surfaces, pill controls and themes checked against WCAG.</Text>
+          </View>
+        </BrandGradient>
+
+        <View className="flex-row items-center justify-between">
+          <View className="flex-row gap-2">
+            {brands.map((b) => (
+              <Pressable
+                key={b}
+                accessibilityLabel={`Brand ${b}`}
+                accessibilityState={{ selected: b === brand }}
+                onPress={() => onBrand(b)}
+                className={cx('h-8 w-8 rounded-pill border-2', b === brand ? 'border-ink' : 'border-transparent')}
+                style={{ backgroundColor: b }}
+              />
+            ))}
+          </View>
+          <Button variant="surface" size="xs" leftIcon={scheme === 'dark' ? SunIcon : MoonIcon} onPress={onToggle}>
+            {scheme === 'dark' ? 'Light' : 'Dark'}
+          </Button>
+        </View>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Buttons</CardTitle>
+            <CardDescription>Six variants, five sizes, loading and icons.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex-row flex-wrap gap-3">
+            <Button>Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="surface">Surface</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="destructive">Delete</Button>
+            <Button variant="link">Link</Button>
+            <Button loading>Saving</Button>
+            <Button size="icon" icon={HeartIcon} accessibilityLabel="Like" />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Fields</CardTitle>
+          </CardHeader>
+          <Field label="Email" hint="We never share it.">
+            <Input placeholder="you@example.com" leftIcon={EnvelopeSimpleIcon} keyboardType="email-address" />
+          </Field>
+          <Field label="Promo code" optional error="This code has expired.">
+            <Input defaultValue="SUMMER24" />
+          </Field>
+        </Card>
+
+        <Card variant="brand">
+          <CardHeader>
+            <CardTitle>Brand card</CardTitle>
+            <CardDescription>On-brand text is picked for contrast.</CardDescription>
+          </CardHeader>
+          <CardFooter>
+            <Button variant="surface" size="sm" rightIcon={ArrowRightIcon}>Continue</Button>
+          </CardFooter>
+        </Card>
+
+        <View className="flex-row flex-wrap gap-2">
+          {(['default', 'secondary', 'outline', 'brand', 'success', 'warning', 'danger'] as const).map((v) => (
+            <Badge key={v} variant={v}>{v}</Badge>
+          ))}
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
+export default function App() {
+  const system = useColorScheme();
+  const [override, setOverride] = useState<ColorScheme | null>(null);
+  const [brand, setBrand] = useState(brands[0]);
+  const theme = useMemo(() => createTheme({ brand }), [brand]);
+  const [loaded] = useFonts(fonts);
+  const scheme: ColorScheme = override ?? (system === 'dark' ? 'dark' : 'light');
+  if (!loaded) return null;
+  return (
+    <SafeAreaProvider>
+      <ThemeProvider scheme={scheme} theme={theme}>
+        <Screen
+          scheme={scheme}
+          onToggle={() => setOverride(scheme === 'dark' ? 'light' : 'dark')}
+          brand={brand}
+          onBrand={setBrand}
+        />
+      </ThemeProvider>
+    </SafeAreaProvider>
+  );
+}

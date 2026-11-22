@@ -1,0 +1,231 @@
+/**
+ * Themes. Neutrals and status colors are fixed (and WCAG-checked); the brand
+ * group (brand, hover, press, tint, ink, on-brand, focus) is derived from a
+ * single color, so `createTheme({ brand: '#0a7d5a' })` is a complete theme.
+ */
+import { contrast, fromHsl, mix, shiftUntil, toHsl } from './color.js';
+import { font, shadows, type ColorScheme } from './scales.js';
+
+const neutralsLight = {
+  // Surfaces, back to front
+  canvas: '#fbfbfa',
+  panel: '#f3f3f1',
+  surface: '#ffffff',
+  'surface-hover': '#ffffff',
+  'surface-press': '#f3f3f1',
+  fill: '#f0f0ee',
+  'fill-strong': '#e8e8e5',
+  'fill-press': '#e0e0dc',
+  line: '#e4e4e1',
+
+  // Ink. ink and ink-2 = text. ink-3 = icons, placeholders and disabled states
+  // only: it meets 3:1, not 4.5:1, so never use it for text people must read.
+  ink: '#141414',
+  'ink-2': '#67676b',
+  'ink-3': '#88888d',
+
+  // Status
+  success: '#1f9d55',
+  'success-tint': '#e6f6ec',
+  'success-ink': '#157a41',
+  danger: '#d93a3f',
+  'danger-hover': '#c33035',
+  'on-danger': '#ffffff',
+  'danger-tint': '#fdecec',
+  'danger-ink': '#c33035',
+  warning: '#f5a524',
+  'warning-tint': '#fef4e2',
+  'warning-ink': '#8a5a00',
+
+  scrim: 'rgba(20, 20, 20, 0.32)',
+};
+
+type Neutrals = typeof neutralsLight;
+
+const neutralsDark: Neutrals = {
+  canvas: '#0e0f12',
+  panel: '#15171b',
+  surface: '#1a1d22',
+  'surface-hover': '#20242a',
+  'surface-press': '#262a31',
+  fill: '#23262c',
+  'fill-strong': '#2b2f36',
+  'fill-press': '#333840',
+  line: '#2e3239',
+
+  ink: '#f3f4f6',
+  'ink-2': '#a1a6b0',
+  'ink-3': '#7c818b',
+
+  success: '#2fc26b',
+  'success-tint': '#12291c',
+  'success-ink': '#5fd893',
+  danger: '#d93a3f',
+  // Darker, not lighter: with white text on top, lightening lowers the contrast.
+  'danger-hover': '#c33035',
+  'on-danger': '#ffffff',
+  'danger-tint': '#2d1517',
+  'danger-ink': '#ff8a8d',
+  warning: '#f5a524',
+  'warning-tint': '#2c2210',
+  'warning-ink': '#ffc766',
+
+  scrim: 'rgba(0, 0, 0, 0.6)',
+};
+
+const brandKeys = ['brand', 'brand-hover', 'brand-press', 'on-brand', 'brand-tint', 'brand-ink', 'brand-2', 'focus'] as const;
+type BrandGroup = Record<(typeof brandKeys)[number], string>;
+
+export type Palette = Neutrals & BrandGroup;
+export type ColorToken = keyof Palette;
+
+/** Every color token, in a stable order (neutrals, then brand). */
+export const colorNames = [...Object.keys(neutralsLight), ...brandKeys] as ColorToken[];
+
+export interface Theme {
+  colors: Record<ColorScheme, Palette>;
+  gradients: Record<ColorScheme, { brand: [string, string] }>;
+  shadows: typeof shadows;
+  /** CSS font stacks (web). Native fonts are configured in the Tailwind preset. */
+  fonts: { rounded: string; heading: string };
+}
+
+type PerScheme<T> = T | { light: T; dark: T };
+const perScheme = <T,>(v: PerScheme<T>, s: ColorScheme): T =>
+  typeof v === 'object' && v !== null && 'light' in v ? v[s] : (v as T);
+
+export interface ThemeOptions {
+  /** The brand color (6-digit hex). One value derives both schemes; pass `{ light, dark }` to pick each. */
+  brand?: PerScheme<string>;
+  /** Second color of the brand gradient. Defaults to the brand hue shifted by 45°. */
+  accent?: PerScheme<string>;
+  /** Exact overrides per token, applied after derivation (escape hatch). */
+  colors?: Partial<Record<ColorScheme, Partial<Palette>>>;
+  /** CSS font stacks for the web. */
+  fonts?: Partial<Theme['fonts']>;
+}
+
+export const DEFAULT_BRAND = '#4b48e0';
+
+const WHITE = '#ffffff';
+const BLACK = '#000000';
+
+/** White or near-black, whichever reads better on `bg` (white wins ties at 4.5:1). */
+function pickOn(bg: string, darkText: string) {
+  if (contrast(WHITE, bg) >= 4.5) return WHITE;
+  return contrast(darkText, bg) > contrast(WHITE, bg) ? darkText : WHITE;
+}
+
+function deriveBrand(scheme: ColorScheme, base: string, accent: string | undefined, exact: boolean): BrandGroup {
+  const n = scheme === 'light' ? neutralsLight : neutralsDark;
+  let brand = base;
+  if (scheme === 'dark' && !exact) {
+    // A single brand color usually needs a touch more light to hold its own on near-black,
+    // unless that would cost white text its contrast.
+    const lighter = mix(base, WHITE, 0.1);
+    if (!(contrast(WHITE, base) >= 4.5 && contrast(WHITE, lighter) < 4.5)) brand = lighter;
+  }
+
+  const onBrand = pickOn(brand, scheme === 'light' ? n.ink : neutralsDark.canvas);
+  // Hover/press move away from the text color, so contrast only goes up.
+  const away = onBrand === WHITE ? BLACK : WHITE;
+  const step = scheme === 'light' ? 0.12 : 0.08;
+  const tint = scheme === 'light' ? mix(brand, WHITE, 0.9) : mix(brand, n.canvas, 0.8);
+  // Brand-colored text (links, ghost labels) on every surface it can sit on.
+  const ink = shiftUntil(brand, scheme === 'light' ? BLACK : WHITE, [n.surface, n.canvas, n.fill, tint], 4.5);
+
+  let accentColor = accent;
+  if (!accentColor) {
+    const [h, s, l] = [...toHsl(base)] as [number, number, number];
+    accentColor = fromHsl((h + 45) % 360, Math.min(1, s * 1.05), Math.min(0.62, Math.max(0.5, l + 0.08)));
+  }
+  if (!accent && scheme === 'dark') accentColor = mix(accentColor, WHITE, 0.08);
+
+  return {
+    brand,
+    'brand-hover': mix(brand, away, step),
+    'brand-press': mix(brand, away, step * 2),
+    'on-brand': onBrand,
+    'brand-tint': tint,
+    'brand-ink': ink,
+    'brand-2': accentColor,
+    focus: ink,
+  };
+}
+
+/** Builds a complete theme from a brand color. Check it with `checkContrast(theme)`. */
+export function createTheme(options: ThemeOptions = {}): Theme {
+  const colors = {} as Record<ColorScheme, Palette>;
+  const gradients = {} as Theme['gradients'];
+  for (const s of ['light', 'dark'] as ColorScheme[]) {
+    const base = perScheme(options.brand ?? DEFAULT_BRAND, s);
+    const accent = options.accent === undefined ? undefined : perScheme(options.accent, s);
+    // With { light, dark } each value is used as is; a single value is lightened for dark mode.
+    const group = deriveBrand(s, base, accent, typeof options.brand === 'object');
+    colors[s] = { ...(s === 'light' ? neutralsLight : neutralsDark), ...group, ...options.colors?.[s] };
+    gradients[s] = { brand: [colors[s].brand, colors[s]['brand-2']] };
+  }
+  return {
+    colors,
+    gradients,
+    shadows,
+    fonts: { rounded: font.web.rounded, heading: font.web.heading, ...options.fonts },
+  };
+}
+
+/** The theme SolidUI ships with. */
+export const defaultTheme: Theme = createTheme();
+
+/** Shortcuts to the default theme (handy in JS: icon colors, charts…). */
+export const colors = defaultTheme.colors;
+export const gradients = defaultTheme.gradients;
+
+/** Text/background pairs checked against WCAG (4.5 = AA body text, 3 = icons and large text). */
+export const contrastChecks: Array<[ColorToken, ColorToken, number]> = [
+  ['ink', 'canvas', 4.5],
+  ['ink', 'surface', 4.5],
+  ['ink-2', 'surface', 4.5],
+  ['ink-2', 'canvas', 4.5],
+  ['ink-2', 'fill', 4.5],
+  ['ink-2', 'fill-strong', 4.5],
+  ['ink-3', 'surface', 3],
+  ['ink-3', 'canvas', 3],
+  ['ink-3', 'fill', 3],
+  ['on-brand', 'brand', 4.5],
+  ['on-brand', 'brand-hover', 4.5],
+  ['on-brand', 'brand-press', 4.5],
+  ['brand-ink', 'surface', 4.5],
+  ['brand-ink', 'canvas', 4.5],
+  ['brand-ink', 'fill', 4.5],
+  ['brand-ink', 'brand-tint', 4.5],
+  ['focus', 'surface', 3],
+  ['focus', 'canvas', 3],
+  ['on-danger', 'danger', 4.5],
+  ['on-danger', 'danger-hover', 4.5],
+  ['danger-ink', 'surface', 4.5],
+  ['danger-ink', 'canvas', 4.5],
+  ['danger-ink', 'danger-tint', 4.5],
+  ['success-ink', 'surface', 4.5],
+  ['success-ink', 'success-tint', 4.5],
+  ['warning-ink', 'surface', 4.5],
+  ['warning-ink', 'warning-tint', 4.5],
+];
+
+export interface ContrastResult {
+  scheme: ColorScheme;
+  fg: ColorToken;
+  bg: ColorToken;
+  ratio: number;
+  min: number;
+  pass: boolean;
+}
+
+/** Runs every pair in `contrastChecks` on both schemes. */
+export function checkContrast(theme: Theme = defaultTheme): ContrastResult[] {
+  return (['light', 'dark'] as ColorScheme[]).flatMap((scheme) =>
+    contrastChecks.map(([fg, bg, min]) => {
+      const ratio = contrast(theme.colors[scheme][fg], theme.colors[scheme][bg]);
+      return { scheme, fg, bg, ratio, min, pass: ratio >= min };
+    }),
+  );
+}

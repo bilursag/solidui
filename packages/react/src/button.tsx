@@ -1,0 +1,88 @@
+'use client';
+import * as React from 'react';
+import { Slot } from '@radix-ui/react-slot';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from './lib/cn.js';
+
+/**
+ * Pill button. When pressed it gives on a spring and barely bounces back
+ * (round ones give more); colors change with a short fade. The edge of the
+ * light buttons is the soft shadow, not a border.
+ */
+export const buttonVariants = cva(
+  [
+    'press-spring relative inline-flex shrink-0 select-none items-center justify-center gap-2',
+    'whitespace-nowrap rounded-pill font-rounded font-semibold leading-none',
+    'focus-visible:focus-ring disabled:pointer-events-none disabled:not-aria-busy:opacity-45',
+    'active:not-disabled:scale-[var(--sui-press-pill)] aria-busy:cursor-progress',
+    '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+  ],
+  {
+    variants: {
+      variant: {
+        primary: 'bg-brand text-on-brand hover:bg-brand-hover active:bg-brand-press',
+        secondary: 'bg-fill text-ink hover:bg-fill-strong active:bg-fill-press',
+        surface: 'bg-surface text-ink shadow-soft hover:shadow-raised active:bg-surface-press',
+        ghost: 'bg-transparent text-ink hover:bg-fill-strong active:bg-fill-press',
+        destructive: 'bg-danger text-on-danger hover:bg-danger-hover',
+        link: 'bg-transparent text-brand-ink underline-offset-4 hover:underline',
+      },
+      size: {
+        xs: 'h-control-xs px-3.5 text-label [&_svg:not([class*=size-])]:size-3.5',
+        sm: 'h-control-sm px-5 text-body-sm [&_svg:not([class*=size-])]:size-4',
+        md: 'h-control-md px-6 text-btn [&_svg:not([class*=size-])]:size-4.5',
+        lg: 'h-control-lg px-7 text-btn [&_svg:not([class*=size-])]:size-5',
+        icon: 'size-control-md p-0 active:not-disabled:scale-[var(--sui-press-icon)] [&_svg:not([class*=size-])]:size-5',
+        'icon-sm': 'size-control-sm p-0 active:not-disabled:scale-[var(--sui-press-icon)] [&_svg:not([class*=size-])]:size-4.5',
+      },
+      block: { true: 'w-full' },
+    },
+    // Comes after `size` in the final string, so tailwind-merge keeps these
+    // classes: a link has no pill height or padding and does not give when pressed.
+    compoundVariants: [{ variant: 'link', class: 'h-auto px-0 active:not-disabled:scale-100' }],
+    defaultVariants: { variant: 'primary', size: 'md' },
+  },
+);
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  /** Renders the child (a router <Link>, for instance) with the button's styles. */
+  asChild?: boolean;
+  /** Shows a spinner, disables the button and sets aria-busy. The width does not change. */
+  loading?: boolean;
+}
+
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant, size, block, asChild = false, loading = false, disabled, children, ...props }, ref) => {
+    const Comp = asChild ? Slot : 'button';
+    return (
+      <Comp
+        ref={ref}
+        data-slot="button"
+        className={cn(buttonVariants({ variant, size, block }), className)}
+        disabled={asChild ? undefined : disabled || loading}
+        aria-busy={loading || undefined}
+        {...props}
+      >
+        {asChild ? (
+          children
+        ) : (
+          <>
+            {loading && <Spinner />}
+            <span className={cn('inline-flex items-center gap-2', loading && 'opacity-0')}>{children}</span>
+          </>
+        )}
+      </Comp>
+    );
+  },
+);
+Button.displayName = 'Button';
+
+function Spinner() {
+  return (
+    <span aria-hidden className="absolute inset-0 flex items-center justify-center">
+      <span className="size-5 animate-spin rounded-full border-2 border-current border-r-transparent" />
+    </span>
+  );
+}

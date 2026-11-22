@@ -1,0 +1,147 @@
+import * as React from 'react';
+import { ActivityIndicator, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import * as Haptics from 'expo-haptics';
+import { motion } from '@solidui/tokens';
+import { AnimatedPressable, cx } from './lib.js';
+import { Text, type TextTone } from './text.js';
+import { useTheme } from './theme.js';
+
+/** Compatible icons: phosphor-react-native, lucide-react-native, etc. (they take size and color). */
+export type IconComponent = React.ComponentType<{ size?: number; color?: string }>;
+
+const variantClass = {
+  primary: 'bg-brand active:bg-brand-press',
+  secondary: 'bg-fill active:bg-fill-press',
+  surface: 'bg-surface active:bg-surface-press',
+  ghost: 'bg-transparent active:bg-fill-press',
+  destructive: 'bg-danger active:bg-danger-hover',
+  link: 'bg-transparent',
+} as const;
+
+const variantTone: Record<keyof typeof variantClass, TextTone> = {
+  primary: 'on-brand',
+  secondary: 'ink',
+  surface: 'ink',
+  ghost: 'ink',
+  destructive: 'on-danger',
+  link: 'brand',
+};
+
+const toneToken = { 'on-brand': 'on-brand', 'on-danger': 'on-danger', brand: 'brand-ink', ink: 'ink' } as const;
+
+const sizeClass = {
+  xs: 'h-control-xs px-3.5 gap-1.5',
+  sm: 'h-control-sm px-5 gap-2',
+  md: 'h-control-md px-6 gap-2',
+  lg: 'h-control-lg px-7 gap-2',
+  icon: 'h-control-md w-control-md',
+  'icon-sm': 'h-control-sm w-control-sm',
+} as const;
+
+const iconSize = { xs: 14, sm: 16, md: 18, lg: 20, icon: 20, 'icon-sm': 18 } as const;
+// Text variant per size (not an extra class: without tailwind-merge it does not reliably win).
+const labelVariant = { xs: 'label', sm: 'body-sm', md: 'button', lg: 'button', icon: 'button', 'icon-sm': 'button' } as const;
+
+const isTextLike = (node: React.ReactNode): node is string | number =>
+  typeof node === 'string' || typeof node === 'number';
+
+export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
+  /** Added to the button's animation and shadow (does not replace them). No Pressable function form. */
+  style?: StyleProp<ViewStyle>;
+  variant?: keyof typeof variantClass;
+  size?: keyof typeof sizeClass;
+  /** Takes the full available width. */
+  block?: boolean;
+  /** Spinner + disabled, without changing the width. */
+  loading?: boolean;
+  leftIcon?: IconComponent;
+  rightIcon?: IconComponent;
+  /** Button text; for icon-only buttons use `icon` + accessibilityLabel. */
+  children?: React.ReactNode;
+  icon?: IconComponent;
+  /** Light haptic tap on press (on by default). */
+  haptics?: boolean;
+  className?: string;
+}
+
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  block,
+  loading,
+  disabled,
+  leftIcon: Left,
+  rightIcon: Right,
+  icon: IconOnly,
+  children,
+  haptics = true,
+  className,
+  style,
+  onPressIn,
+  onPressOut,
+  ...props
+}: ButtonProps) {
+  const { colors, shadows } = useTheme();
+  const scale = useSharedValue(1);
+  const animated = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  const isIcon = size === 'icon' || size === 'icon-sm';
+  const pressTo = isIcon ? motion.pressScale.icon : motion.pressScale.pill;
+  const tone = variantTone[variant];
+  const toneColor = colors[toneToken[tone as keyof typeof toneToken]];
+  const isDisabled = disabled || loading;
+
+  // `Pay {total}` arrives as an array ['Pay ', 1500]: any loose text must go
+  // inside <Text> or React Native throws "Text strings must be rendered within a <Text>".
+  const items = React.Children.toArray(children);
+  const label = (content: React.ReactNode, key?: React.Key) => (
+    <Text key={key} variant={labelVariant[size]} weight="semibold" tone={tone} numberOfLines={1}>
+      {content}
+    </Text>
+  );
+  const content =
+    items.length === 0
+      ? null
+      : items.every(isTextLike)
+        ? label(children)
+        : items.map((item, i) => (isTextLike(item) ? label(item, `t${i}`) : item));
+
+  return (
+    <AnimatedPressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!isDisabled, busy: !!loading }}
+      disabled={isDisabled}
+      onPressIn={(e) => {
+        if (variant !== 'link') scale.value = withSpring(pressTo, motion.spring);
+        if (haptics) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+        onPressIn?.(e);
+      }}
+      onPressOut={(e) => {
+        scale.value = withSpring(1, motion.spring);
+        onPressOut?.(e);
+      }}
+      className={cx(
+        'flex-row items-center justify-center rounded-pill',
+        block ? 'self-stretch' : 'self-center',
+        variantClass[variant],
+        variant === 'link' ? 'h-auto px-0' : sizeClass[size],
+        isDisabled && !loading && 'opacity-45',
+        className,
+      )}
+      style={[animated, variant === 'surface' ? { boxShadow: shadows.soft } : null, style]}
+      {...props}
+    >
+      <View className={cx('flex-row items-center gap-2', loading && 'opacity-0')}>
+        {IconOnly && <IconOnly size={iconSize[size]} color={toneColor} />}
+        {Left && <Left size={iconSize[size]} color={toneColor} />}
+        {content}
+        {Right && <Right size={iconSize[size]} color={toneColor} />}
+      </View>
+      {loading && (
+        <View className="absolute inset-0 items-center justify-center">
+          <ActivityIndicator color={toneColor} />
+        </View>
+      )}
+    </AnimatedPressable>
+  );
+}
