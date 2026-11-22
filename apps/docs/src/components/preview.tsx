@@ -5,8 +5,8 @@ import { useTheme } from 'next-themes';
 import { Bell, Heart, Mail, ShoppingBag } from 'lucide-react';
 import {
   Badge, Button, Card, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input, cn,
-} from '@solidui/react';
-import { themeVars, type ColorScheme, type Theme } from '@solidui/tokens';
+} from '@bilursag/solidui-react';
+import { themeVars, type ColorScheme, type Theme } from '@bilursag/solidui-tokens';
 
 /** The page's resolved scheme, or null before hydration (so server and client render the same). */
 export function useScheme(): ColorScheme | null {

@@ -4,7 +4,7 @@ import { cx } from './lib.js';
 import { useTheme } from './theme.js';
 import type { IconComponent } from './button.js';
 
-// Same variants as @solidui/react's Badge. For states use success, warning,
+// Same variants as @bilursag/solidui-react's Badge. For states use success, warning,
 // danger or brand (tint + ink), never raw colors, so light and dark both work.
 const variantClass = {
   default: 'bg-brand border-transparent',

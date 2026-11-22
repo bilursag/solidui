@@ -1,7 +1,7 @@
 /*
  * SolidUI for the web. In your Tailwind v4 entry CSS:
  *   @import "tailwindcss";
- *   @import "@solidui/react/styles.css";
+ *   @import "@bilursag/solidui-react/styles.css";
  *
  * Brings the tokens (variables + @theme), the fonts, and registers this
  * package as a class source so Tailwind generates the utilities it uses.
@@ -9,7 +9,7 @@
  * - Open Runde → text (`font-rounded`)
  * - Montserrat variable → titles (`font-heading`). Each subset has a
  *   unicode-range, so browsers only download the ones they need.
- * Using your own fonts? Import "@solidui/react/no-fonts.css" instead.
+ * Using your own fonts? Import "@bilursag/solidui-react/no-fonts.css" instead.
  */
 @import "@fontsource/open-runde/400.css";
 @import "@fontsource/open-runde/500.css";

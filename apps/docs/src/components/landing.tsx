@@ -3,8 +3,8 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Contrast, Layers, MonitorSmartphone, Palette, Sparkles, Waves } from 'lucide-react';
-import { Button, Card, CardDescription, CardHeader, CardTitle, cn } from '@solidui/react';
-import { checkContrast, createTheme, DEFAULT_BRAND } from '@solidui/tokens';
+import { Button, Card, CardDescription, CardHeader, CardTitle, cn } from '@bilursag/solidui-react';
+import { checkContrast, createTheme, DEFAULT_BRAND } from '@bilursag/solidui-tokens';
 import { CodeBlock, InstallTabs } from './code';
 import { Preview, Themed, useScheme } from './preview';
 
@@ -65,7 +65,7 @@ export function Landing() {
             SolidUI is a small design system for React and React Native: soft surfaces without borders, pill controls,
             rounded type and spring motion. Bring one brand color — every text and background pair is checked against WCAG AA.
           </p>
-          <InstallTabs pkg="@solidui/react" />
+          <InstallTabs pkg="@bilursag/solidui-react" />
           <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
               <Link href="/docs">Get started <ArrowRight /></Link>
@@ -135,9 +135,9 @@ export function Landing() {
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
           <CodeBlock
-            title="Web · @solidui/react"
+            title="Web · @bilursag/solidui-react"
             code={`
-import { Button, Field, Input } from '@solidui/react';
+import { Button, Field, Input } from '@bilursag/solidui-react';
 import { Mail, ShoppingBag } from 'lucide-react';
 
 <Field label="Email" error={errors.email}>
@@ -150,9 +150,9 @@ import { Mail, ShoppingBag } from 'lucide-react';
 `}
           />
           <CodeBlock
-            title="React Native · @solidui/native"
+            title="React Native · @bilursag/solidui-native"
             code={`
-import { Button, Field, Input } from '@solidui/native';
+import { Button, Field, Input } from '@bilursag/solidui-native';
 import { EnvelopeIcon, BagIcon } from 'phosphor-react-native';
 
 <Field label="Email" error={errors.email}>

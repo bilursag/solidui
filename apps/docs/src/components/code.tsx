@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { Check, Copy } from 'lucide-react';
-import { Button, cn } from '@solidui/react';
+import { Button, cn } from '@bilursag/solidui-react';
 
 export function useCopy(text: string) {
   const [copied, setCopied] = React.useState(false);

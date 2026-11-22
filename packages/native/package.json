@@ -1,7 +1,7 @@
 {
-  "name": "@solidui/native",
+  "name": "@bilursag/solidui-native",
   "version": "0.1.0",
-  "description": "SolidUI for React Native (NativeWind + Reanimated): the same soft, pill-shaped components and WCAG-checked themes as @solidui/react.",
+  "description": "SolidUI for React Native (NativeWind + Reanimated): the same soft, pill-shaped components and WCAG-checked themes as @bilursag/solidui-react.",
   "license": "MIT",
   "type": "module",
   "main": "./lib/index.js",
@@ -30,7 +30,7 @@
     "typecheck": "tsc -p . --noEmit"
   },
   "dependencies": {
-    "@solidui/tokens": "0.1.0"
+    "@bilursag/solidui-tokens": "0.1.0"
   },
   "peerDependencies": {
     "expo-haptics": "*",

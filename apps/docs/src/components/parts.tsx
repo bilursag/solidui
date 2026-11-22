@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { cn } from '@solidui/react';
+import { cn } from '@bilursag/solidui-react';
 import { CodeInline } from './code';
 
 // ── View mode: light and dark side by side, or only the current theme ─────────

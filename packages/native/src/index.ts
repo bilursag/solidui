@@ -8,4 +8,4 @@ export {
   type CardProps,
 } from './card.js';
 export { cx } from './lib.js';
-export { createTheme, defaultTheme, checkContrast, type Theme, type ThemeOptions, type ColorScheme } from '@solidui/tokens';
+export { createTheme, defaultTheme, checkContrast, type Theme, type ThemeOptions, type ColorScheme } from '@bilursag/solidui-tokens';

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { ActivityIndicator, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
-import { motion } from '@solidui/tokens';
+import { motion } from '@bilursag/solidui-tokens';
 import { AnimatedPressable, cx } from './lib.js';
 import { Text, type TextTone } from './text.js';
 import { useTheme } from './theme.js';

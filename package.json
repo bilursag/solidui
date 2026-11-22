@@ -8,9 +8,9 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build -w @solidui/tokens && npm run build -w @solidui/react && npm run build -w @solidui/native",
+    "build": "npm run build -w @bilursag/solidui-tokens && npm run build -w @bilursag/solidui-react && npm run build -w @bilursag/solidui-native",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm test -w @solidui/tokens",
+    "test": "npm test -w @bilursag/solidui-tokens",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "npm run build && changeset publish"

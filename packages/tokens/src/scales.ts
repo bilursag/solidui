@@ -1,6 +1,6 @@
 /**
- * SolidUI design tokens — the single source of truth for @solidui/react (web)
- * and @solidui/native (React Native).
+ * SolidUI design tokens — the single source of truth for @bilursag/solidui-react (web)
+ * and @bilursag/solidui-native (React Native).
  *
  * Look and feel inspired by Plush UI (https://plush-ui.pages.dev, MIT): light
  * surfaces with soft shadows instead of borders, pill-shaped controls, rounded

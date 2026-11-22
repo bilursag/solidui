@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { Github, Moon, Sun } from 'lucide-react';
-import { Button, cn } from '@solidui/react';
+import { Button, cn } from '@bilursag/solidui-react';
 import { nav, site } from '@/lib/site';
 
 export function Logo({ className }: { className?: string }) {

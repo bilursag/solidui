@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { TextInput, View, type TextInputProps } from 'react-native';
-import { typeScale } from '@solidui/tokens';
+import { typeScale } from '@bilursag/solidui-tokens';
 import { cx } from './lib.js';
 import { Text } from './text.js';
 import { useTheme } from './theme.js';

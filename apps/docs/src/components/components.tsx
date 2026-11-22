@@ -4,7 +4,7 @@ import * as React from 'react';
 import { ArrowRight, Eye, EyeOff, Heart, Mail, Minus, Plus, Search, Share2, ShoppingBag, Trash2 } from 'lucide-react';
 import {
   Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
-} from '@solidui/react';
+} from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { DemoRow, PropsTable, Section, Showcase } from './parts';
 
@@ -16,7 +16,7 @@ export function ButtonSection() {
       eyebrow="Components"
       title="Button"
       description="A pill button. When pressed it gives on a spring and barely bounces back; round ones give more. Try pressing them."
-      importLine="import { Button } from '@solidui/react'"
+      importLine="import { Button } from '@bilursag/solidui-react'"
     >
       <Showcase>
         <DemoRow label="Variants">
@@ -64,7 +64,7 @@ export function ButtonSection() {
   <Link href="/orders">View orders</Link>
 </Button>
 
-// React Native (@solidui/native): icons are components
+// React Native (@bilursag/solidui-native): icons are components
 <Button size="lg" block leftIcon={ShoppingBagIcon} loading={paying} onPress={pay}>
   Checkout
 </Button>
@@ -102,7 +102,7 @@ export function InputSection() {
       eyebrow="Components"
       title="Input and Field"
       description="A gray fill with no border; on focus it becomes a raised surface with a focus ring. Field wires the label, hint and error to screen readers."
-      importLine="import { Input, Field } from '@solidui/react'"
+      importLine="import { Input, Field } from '@bilursag/solidui-react'"
     >
       <Showcase className="grid gap-5 sm:grid-cols-2">
         <Field label="Name">
@@ -157,7 +157,7 @@ export function CardSection() {
       eyebrow="Components"
       title="Card"
       description="A surface with a large radius and a soft shadow, no border. muted groups things inside another card; brand highlights; interactive lifts and gives when pressed."
-      importLine="import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@solidui/react'"
+      importLine="import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@bilursag/solidui-react'"
     >
       <Showcase className="grid gap-4 sm:grid-cols-2">
         <Card padding="sm">
@@ -210,7 +210,7 @@ export function BadgeSection() {
       eyebrow="Components"
       title="Badge"
       description="Status pills. States use the token's tint + ink, never raw Tailwind colors, so they work in light and dark."
-      importLine="import { Badge } from '@solidui/react'"
+      importLine="import { Badge } from '@bilursag/solidui-react'"
     >
       <Showcase>
         <DemoRow label="Neutral">
