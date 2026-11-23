@@ -1,6 +1,14 @@
 import * as React from 'react';
-import { ActivityIndicator, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
-import { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import { ActivityIndicator, Platform, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, {
+  FadeIn,
+  FadeOut,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+  withTiming,
+  type EntryExitAnimationFunction,
+} from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { motion } from '@bilursag/solidui-tokens';
 import { AnimatedPressable, cx } from './lib.js';
@@ -53,7 +61,7 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   size?: keyof typeof sizeClass;
   /** Takes the full available width. */
   block?: boolean;
-  /** Spinner + disabled, without changing the width. */
+  /** Spinner + disabled, without changing the width. The label fades out as the spinner grows in. */
   loading?: boolean;
   leftIcon?: IconComponent;
   rightIcon?: IconComponent;
@@ -85,6 +93,12 @@ export function Button({
   const { colors, shadows } = useTheme();
   const scale = useSharedValue(1);
   const animated = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  // The label fades out while the spinner grows in (and back), instead of a hard swap.
+  const labelOpacity = useSharedValue(loading ? 0 : 1);
+  React.useEffect(() => {
+    labelOpacity.value = withTiming(loading ? 0 : 1, { duration: motion.durationFast });
+  }, [loading, labelOpacity]);
+  const labelStyle = useAnimatedStyle(() => ({ opacity: labelOpacity.value }));
   const isIcon = size === 'icon' || size === 'icon-sm';
   const pressTo = isIcon ? motion.pressScale.icon : motion.pressScale.pill;
   const tone = variantTone[variant];
@@ -110,6 +124,7 @@ export function Button({
     <AnimatedPressable
       accessibilityRole="button"
       accessibilityState={{ disabled: !!isDisabled, busy: !!loading }}
+      aria-busy={!!loading}
       disabled={isDisabled}
       onPressIn={(e) => {
         if (variant !== 'link') scale.value = withSpring(pressTo, motion.spring);
@@ -131,17 +146,38 @@ export function Button({
       style={[animated, variant === 'surface' ? { boxShadow: shadows.soft } : null, style]}
       {...props}
     >
-      <View className={cx('flex-row items-center gap-2', loading && 'opacity-0')}>
+      <Animated.View style={[styles.label, labelStyle]}>
         {IconOnly && <IconOnly size={iconSize[size]} color={toneColor} />}
         {Left && <Left size={iconSize[size]} color={toneColor} />}
         {content}
         {Right && <Right size={iconSize[size]} color={toneColor} />}
-      </View>
+      </Animated.View>
       {loading && (
-        <View className="absolute inset-0 items-center justify-center">
+        <Animated.View entering={popIn} exiting={fadeOut} style={styles.spinner}>
           <ActivityIndicator color={toneColor} />
-        </View>
+        </Animated.View>
       )}
     </AnimatedPressable>
   );
 }
+
+// Animated.View takes no className (NativeWind skips animated components), so plain styles here.
+const styles = StyleSheet.create({
+  label: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  spinner: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center' },
+});
+
+const FADE = motion.durationFade;
+const SPRING = motion.spring;
+
+/** Spinner entrance: grows from 60 % on the spring while it fades in. Instant with Reduce Motion. */
+const growIn: EntryExitAnimationFunction = () => {
+  'worklet';
+  return {
+    initialValues: { opacity: 0, transform: [{ scale: 0.6 }] },
+    animations: { opacity: withTiming(1, { duration: FADE }), transform: [{ scale: withSpring(1, SPRING) }] },
+  };
+};
+// Reanimated on the web only runs its preset layout animations.
+const popIn = Platform.OS === 'web' ? FadeIn.duration(FADE) : growIn;
+const fadeOut = FadeOut.duration(motion.durationFast);

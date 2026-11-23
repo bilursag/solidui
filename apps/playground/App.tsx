@@ -7,7 +7,7 @@ import { useFonts } from 'expo-font';
 import { ArrowRightIcon, EnvelopeSimpleIcon, HeartIcon, MoonIcon, SunIcon } from 'phosphor-react-native';
 import {
   Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
-  Field, Input, Text, ThemeProvider, createTheme, cx, type ColorScheme,
+  Field, Input, QuantityStepper, Text, ThemeProvider, createTheme, cx, type ColorScheme,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 
@@ -17,6 +17,8 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   scheme: ColorScheme; onToggle: () => void; brand: string; onBrand: (b: string) => void;
 }) {
   const insets = useSafeAreaInsets();
+  const [saving, setSaving] = useState(false);
+  const [qty, setQty] = useState(2);
   return (
     <View className="flex-1 bg-canvas">
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
@@ -59,8 +61,27 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
             <Button variant="ghost">Ghost</Button>
             <Button variant="destructive">Delete</Button>
             <Button variant="link">Link</Button>
-            <Button loading>Saving</Button>
+            <Button
+              loading={saving}
+              onPress={() => {
+                setSaving(true);
+                setTimeout(() => setSaving(false), 1800);
+              }}
+            >
+              Save
+            </Button>
             <Button size="icon" icon={HeartIcon} accessibilityLabel="Like" />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Quantity</CardTitle>
+            <CardDescription>The number rolls; past 1 or 10 it shakes and buzzes.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex-row items-center justify-between">
+            <QuantityStepper value={qty} onValueChange={setQty} min={1} max={10} accessibilityLabel="Tickets" />
+            <QuantityStepper size="sm" defaultValue={0} step={5} accessibilityLabel="Minutes" />
           </CardContent>
         </Card>
 

@@ -1,9 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import { ArrowRight, Eye, EyeOff, Heart, Mail, Minus, Plus, Search, Share2, ShoppingBag, Trash2 } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Heart, Mail, Search, Share2, ShoppingBag, Trash2 } from 'lucide-react';
 import {
   Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
+  QuantityStepper,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { DemoRow, PropsTable, Section, Showcase } from './parts';
@@ -50,7 +51,7 @@ export function ButtonSection() {
           { name: 'variant', type: "'primary' | 'secondary' | 'surface' | 'ghost' | 'destructive' | 'link'", default: "'primary'", description: 'Visual style. One primary action per view.' },
           { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'", default: "'md'", description: 'Control height. icon and icon-sm are round and need an aria-label.' },
           { name: 'block', type: 'boolean', default: 'false', description: 'Takes the full available width.' },
-          { name: 'loading', type: 'boolean', default: 'false', description: 'Spinner, disabled and aria-busy, without changing the width.' },
+          { name: 'loading', type: 'boolean', default: 'false', description: 'Spinner, disabled and aria-busy, without changing the width. The label fades out as the spinner grows in.' },
           { name: 'asChild', type: 'boolean', default: 'false', description: 'Applies the styles to the child (a router <Link>, for instance).' },
         ]}
       />
@@ -247,18 +248,62 @@ export function BadgeSection() {
   );
 }
 
-// ── Pattern: checkout ────────────────────────────────────────────────────────
-function QuantityStepper() {
+// ── QuantityStepper ──────────────────────────────────────────────────────────
+export function QuantityStepperSection() {
   const [qty, setQty] = React.useState(2);
   return (
-    <div className="flex items-center gap-3">
-      <Button variant="secondary" size="icon-sm" aria-label="Remove one" disabled={qty <= 1} onClick={() => setQty((q) => q - 1)}><Minus /></Button>
-      <span className="w-8 text-center text-title font-semibold tabular-nums" aria-live="polite">{qty}</span>
-      <Button variant="secondary" size="icon-sm" aria-label="Add one" disabled={qty >= 10} onClick={() => setQty((q) => q + 1)}><Plus /></Button>
-    </div>
+    <Section
+      id="quantity-stepper"
+      eyebrow="Components"
+      title="QuantityStepper"
+      description="A − value + control. The number rolls up or down with the change. At a limit the button looks disabled but still answers with a short shake (and a warning buzz on phones), so people see why the number stops. Try going past 1 or 10."
+      importLine="import { QuantityStepper } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <DemoRow label="1 to 10">
+          <QuantityStepper value={qty} onValueChange={setQty} min={1} max={10} aria-label="Tickets" />
+        </DemoRow>
+        <DemoRow label="Small · step 5 · no limit">
+          <QuantityStepper size="sm" defaultValue={0} step={5} aria-label="Minutes" />
+        </DemoRow>
+        <DemoRow label="Disabled">
+          <QuantityStepper defaultValue={3} disabled aria-label="Seats" />
+        </DemoRow>
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'value / defaultValue', type: 'number', default: 'min', description: 'Controlled or uncontrolled value.' },
+          { name: 'onValueChange', type: '(value: number) => void', default: '—', description: 'Called with the new value after each change.' },
+          { name: 'min / max', type: 'number', default: '0 / Infinity', description: 'Limits. At a limit the button shakes the number instead of changing it.' },
+          { name: 'step', type: 'number', default: '1', description: 'How much each press adds or removes.' },
+          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Button size icon-sm or icon, number in heading or title type.' },
+          { name: 'variant', type: "'secondary' | 'surface'", default: "'secondary'", description: 'Button style. Use surface on gray backgrounds, such as a muted card.' },
+          { name: 'decrementLabel / incrementLabel', type: 'string', default: "'Decrease' / 'Increase'", description: 'Accessible names of the buttons; translate them. Name the group with aria-label.' },
+          { name: 'decrementIcon / incrementIcon', type: 'ReactNode', default: '− / +', description: 'Your own icons.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<QuantityStepper
+  value={tickets}
+  onValueChange={setTickets}
+  min={1}
+  max={10}
+  aria-label="Tickets"
+  decrementLabel="Remove one"
+  incrementLabel="Add one"
+/>
+
+// React Native (@bilursag/solidui-native): one "adjustable" element for
+// VoiceOver and TalkBack, with a selection tick on each change (haptics={false} to turn it off)
+<QuantityStepper value={tickets} onValueChange={setTickets} min={1} max={10} accessibilityLabel="Tickets" />
+`}
+      />
+    </Section>
   );
 }
 
+// ── Pattern: checkout ────────────────────────────────────────────────────────
 export function CheckoutPattern() {
   const [loading, setLoading] = React.useState(false);
   return (
@@ -284,7 +329,7 @@ export function CheckoutPattern() {
                 <span className="text-body font-semibold">Warm white</span>
                 <span className="text-label font-medium text-ink-2">$48 each</span>
               </div>
-              <QuantityStepper />
+              <QuantityStepper variant="surface" defaultValue={2} min={1} max={10} aria-label="Quantity" />
             </Card>
             <Button size="lg" block loading={loading} onClick={() => { setLoading(true); setTimeout(() => setLoading(false), 1800); }}>
               <ShoppingBag /> Checkout

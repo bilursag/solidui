@@ -6,13 +6,13 @@ import { Button, cn } from '@bilursag/solidui-react';
 import { ViewModeContext, type ViewMode } from './parts';
 import { InstallSection, ThemingSection } from './guides';
 import { ColorsSection, ElevationSection, MotionSection, ShapeSection, TypographySection } from './foundations';
-import { BadgeSection, ButtonSection, CardSection, CheckoutPattern, InputSection } from './components';
+import { BadgeSection, ButtonSection, CardSection, CheckoutPattern, InputSection, QuantityStepperSection } from './components';
 
 type NavItem = [id: string, label: string];
 const nav: { group: string; items: NavItem[] }[] = [
   { group: 'Getting started', items: [['install', 'Install'], ['theming', 'Theming']] },
   { group: 'Foundations', items: [['colors', 'Colors'], ['typography', 'Typography'], ['shape', 'Radii and heights'], ['elevation', 'Elevation'], ['motion', 'Motion']] },
-  { group: 'Components', items: [['button', 'Button'], ['input', 'Input and Field'], ['card', 'Card'], ['badge', 'Badge']] },
+  { group: 'Components', items: [['button', 'Button'], ['input', 'Input and Field'], ['card', 'Card'], ['badge', 'Badge'], ['quantity-stepper', 'QuantityStepper']] },
   { group: 'Patterns', items: [['checkout', 'Checkout']] },
 ];
 const allItems = nav.flatMap((g) => g.items);
@@ -145,6 +145,7 @@ export function DocsCatalog() {
             <InputSection />
             <CardSection />
             <BadgeSection />
+            <QuantityStepperSection />
             <CheckoutPattern />
           </main>
         </div>
