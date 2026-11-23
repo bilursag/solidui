@@ -6,3 +6,4 @@ export {
   cardVariants, type CardProps,
 } from './card.js';
 export { cn } from './lib/cn.js';
+export { QuantityStepper, type QuantityStepperProps } from './quantity-stepper.js';

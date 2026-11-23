@@ -2,6 +2,7 @@ export { ThemeProvider, useTheme, type ThemeProviderProps, type ThemeValue } fro
 export { Text, type TextProps, type TextTone } from './text.js';
 export { Button, type ButtonProps, type IconComponent } from './button.js';
 export { Badge, type BadgeProps } from './badge.js';
+export { QuantityStepper, type QuantityStepperProps } from './quantity-stepper.js';
 export { Input, Field, type InputProps, type InputRef, type FieldProps } from './input.js';
 export {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, BrandGradient,

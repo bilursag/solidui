@@ -49,7 +49,10 @@ export interface ButtonProps
     VariantProps<typeof buttonVariants> {
   /** Renders the child (a router <Link>, for instance) with the button's styles. */
   asChild?: boolean;
-  /** Shows a spinner, disables the button and sets aria-busy. The width does not change. */
+  /**
+   * Shows a spinner, disables the button and sets aria-busy. The width does not
+   * change: the label fades out while the spinner grows in.
+   */
   loading?: boolean;
 }
 
@@ -70,7 +73,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ) : (
           <>
             {loading && <Spinner />}
-            <span className={cn('inline-flex items-center gap-2', loading && 'opacity-0')}>{children}</span>
+            <span
+              className={cn(
+                'inline-flex items-center gap-2 transition-opacity duration-(--sui-dur-fast) ease-fade',
+                loading && 'opacity-0',
+              )}
+            >
+              {children}
+            </span>
           </>
         )}
       </Comp>
@@ -79,9 +89,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = 'Button';
 
+/** Grows in while the label fades out, so the swap reads as one motion. */
 function Spinner() {
   return (
-    <span aria-hidden className="absolute inset-0 flex items-center justify-center">
+    <span aria-hidden className="absolute inset-0 flex animate-sui-pop-in items-center justify-center">
       <span className="size-5 animate-spin rounded-full border-2 border-current border-r-transparent" />
     </span>
   );
