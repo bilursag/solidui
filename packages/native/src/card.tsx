@@ -1,9 +1,9 @@
 import * as React from 'react';
-import { View, type PressableProps, type ViewProps } from 'react-native';
-import { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import { Pressable, View, type PressableProps, type ViewProps } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { motion } from '@bilursag/solidui-tokens';
-import { AnimatedPressable, cx } from './lib.js';
+import { cx } from './lib.js';
 import { Text, type TextProps } from './text.js';
 import { useTheme } from './theme.js';
 
@@ -37,18 +37,22 @@ export function Card({ variant = 'default', padding = 'md', onPress, className, 
       </View>
     );
   }
+  // Scale on an outer Animated.View: NativeWind drops the classes of an element whose
+  // style also holds a Reanimated animated style.
   return (
-    <AnimatedPressable
-      accessibilityRole="button"
-      onPress={onPress}
-      onPressIn={() => { scale.value = withSpring(0.985, motion.spring); }}
-      onPressOut={() => { scale.value = withSpring(1, motion.spring); }}
-      className={classes}
-      style={[animated, shadow, style as object]}
-      {...props}
-    >
-      {body}
-    </AnimatedPressable>
+    <Animated.View style={[animated, style]}>
+      <Pressable
+        accessibilityRole="button"
+        onPress={onPress}
+        onPressIn={() => { scale.value = withSpring(0.985, motion.spring); }}
+        onPressOut={() => { scale.value = withSpring(1, motion.spring); }}
+        className={classes}
+        style={shadow}
+        {...props}
+      >
+        {body}
+      </Pressable>
+    </Animated.View>
   );
 }
 
