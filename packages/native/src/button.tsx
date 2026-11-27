@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ActivityIndicator, Platform, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -11,7 +11,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { motion } from '@bilursag/solidui-tokens';
-import { AnimatedPressable, cx } from './lib.js';
+import { cx } from './lib.js';
 import { Text, type TextTone } from './text.js';
 import { useTheme } from './theme.js';
 
@@ -55,7 +55,7 @@ const isTextLike = (node: React.ReactNode): node is string | number =>
   typeof node === 'string' || typeof node === 'number';
 
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
-  /** Added to the button's animation and shadow (does not replace them). No Pressable function form. */
+  /** Outer layout of the button (margins, flex, width). No Pressable function form. `className` styles the button itself. */
   style?: StyleProp<ViewStyle>;
   variant?: keyof typeof variantClass;
   size?: keyof typeof sizeClass;
@@ -120,49 +120,54 @@ export function Button({
         ? label(children)
         : items.map((item, i) => (isTextLike(item) ? label(item, `t${i}`) : item));
 
+  // The press scale lives on an outer Animated.View: NativeWind drops every class of
+  // an element whose style array also holds a Reanimated animated style.
   return (
-    <AnimatedPressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled: !!isDisabled, busy: !!loading }}
-      aria-busy={!!loading}
-      disabled={isDisabled}
-      onPressIn={(e) => {
-        if (variant !== 'link') scale.value = withSpring(pressTo, motion.spring);
-        if (haptics) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-        onPressIn?.(e);
-      }}
-      onPressOut={(e) => {
-        scale.value = withSpring(1, motion.spring);
-        onPressOut?.(e);
-      }}
-      className={cx(
-        'flex-row items-center justify-center rounded-pill',
-        block ? 'self-stretch' : 'self-center',
-        variantClass[variant],
-        variant === 'link' ? 'h-auto px-0' : sizeClass[size],
-        isDisabled && !loading && 'opacity-45',
-        className,
-      )}
-      style={[animated, variant === 'surface' ? { boxShadow: shadows.soft } : null, style]}
-      {...props}
-    >
-      <Animated.View style={[styles.label, labelStyle]}>
-        {IconOnly && <IconOnly size={iconSize[size]} color={toneColor} />}
-        {Left && <Left size={iconSize[size]} color={toneColor} />}
-        {content}
-        {Right && <Right size={iconSize[size]} color={toneColor} />}
-      </Animated.View>
-      {loading && (
-        <Animated.View entering={popIn} exiting={fadeOut} style={styles.spinner}>
-          <ActivityIndicator color={toneColor} />
+    <Animated.View style={[block ? styles.block : styles.inline, animated, style]}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ disabled: !!isDisabled, busy: !!loading }}
+        aria-busy={!!loading}
+        disabled={isDisabled}
+        onPressIn={(e) => {
+          if (variant !== 'link') scale.value = withSpring(pressTo, motion.spring);
+          if (haptics) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+          onPressIn?.(e);
+        }}
+        onPressOut={(e) => {
+          scale.value = withSpring(1, motion.spring);
+          onPressOut?.(e);
+        }}
+        className={cx(
+          'flex-row items-center justify-center rounded-pill',
+          variantClass[variant],
+          variant === 'link' ? 'h-auto px-0' : sizeClass[size],
+          isDisabled && !loading && 'opacity-45',
+          className,
+        )}
+        style={variant === 'surface' ? { boxShadow: shadows.soft } : undefined}
+        {...props}
+      >
+        <Animated.View style={[styles.label, labelStyle]}>
+          {IconOnly && <IconOnly size={iconSize[size]} color={toneColor} />}
+          {Left && <Left size={iconSize[size]} color={toneColor} />}
+          {content}
+          {Right && <Right size={iconSize[size]} color={toneColor} />}
         </Animated.View>
-      )}
-    </AnimatedPressable>
+        {loading && (
+          <Animated.View entering={popIn} exiting={fadeOut} style={styles.spinner}>
+            <ActivityIndicator color={toneColor} />
+          </Animated.View>
+        )}
+      </Pressable>
+    </Animated.View>
   );
 }
 
 // Animated.View takes no className (NativeWind skips animated components), so plain styles here.
 const styles = StyleSheet.create({
+  block: { alignSelf: 'stretch' },
+  inline: { alignSelf: 'center' },
   label: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   spinner: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center' },
 });
