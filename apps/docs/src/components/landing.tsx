@@ -4,11 +4,13 @@ import * as React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Contrast, Layers, MonitorSmartphone, Palette, Sparkles, Waves } from 'lucide-react';
 import { Button, Card, CardDescription, CardHeader, CardTitle, cn } from '@bilursag/solidui-react';
-import { checkContrast, createTheme, DEFAULT_BRAND } from '@bilursag/solidui-tokens';
+import { checkContrast, createTheme, DEFAULT_BRAND, defaultTheme } from '@bilursag/solidui-tokens';
 import { CodeBlock, InstallTabs } from './code';
 import { Preview, Themed, useScheme } from './preview';
+import { Mark } from './site-header';
 
-const swatches = [DEFAULT_BRAND, '#0053cc', '#0a7d5a', '#e11d48', '#f59e0b', '#111827'];
+// SolidUI's own ink first (the default theme, with its dark-mode pair), then a few brand colors.
+const swatches = [DEFAULT_BRAND, '#0053cc', '#0a7d5a', '#7c3aed', '#e11d48', '#f59e0b'];
 
 const features = [
   {
@@ -46,7 +48,7 @@ const features = [
 export function Landing() {
   const scheme = useScheme();
   const [brand, setBrand] = React.useState(DEFAULT_BRAND);
-  const theme = React.useMemo(() => createTheme({ brand }), [brand]);
+  const theme = React.useMemo(() => (brand === DEFAULT_BRAND ? defaultTheme : createTheme({ brand })), [brand]);
 
   return (
     <main className="flex flex-col gap-28 pb-8">
@@ -91,7 +93,7 @@ export function Landing() {
                     'size-7 rounded-pill shadow-raised ring-offset-2 ring-offset-canvas transition-transform focus-visible:focus-ring',
                     brand === s ? 'scale-110 ring-2 ring-ink' : 'hover:scale-105',
                   )}
-                  style={{ background: s }}
+                  style={{ background: s === DEFAULT_BRAND ? 'var(--sui-brand)' : s }}
                 />
               ))}
             </div>
@@ -169,7 +171,8 @@ import { EnvelopeIcon, BagIcon } from 'phosphor-react-native';
 
       {/* ── CTA ── */}
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-col items-start gap-6 overflow-hidden rounded-panel bg-brand-gradient p-8 text-on-brand shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-12">
+        <div className="relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-panel bg-brand-gradient p-8 text-on-brand shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-12">
+          <Mark className="pointer-events-none absolute -right-10 -bottom-16 -z-10 size-72 opacity-[0.07]" />
           <div className="flex flex-col gap-2">
             <h2 className="font-heading text-title font-bold">Make it yours in a minute</h2>
             <p className="max-w-xl text-body font-medium opacity-90">

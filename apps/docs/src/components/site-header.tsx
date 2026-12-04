@@ -8,12 +8,52 @@ import { Github, Moon, Sun } from 'lucide-react';
 import { Button, cn } from '@bilursag/solidui-react';
 import { nav, site } from '@/lib/site';
 
+/** The two capsules of the SolidUI "S" (brand/isotipo.svg), in a 343×343 box. */
+function MarkPaths() {
+  return (
+    <g transform="translate(-126 -260)">
+      <path d="M218 449 C173 446 141 421 141 382 C141 355 157 334 182 322 L320 264 C346 253 373 265 384 290 C396 317 383 342 357 353 L229 403 C207 412 198 433 218 449 Z" />
+      <path d="M310 391 C357 398 388 423 388 461 C388 489 370 511 344 522 L195 584 C168 595 140 582 130 558 C118 532 132 504 158 493 L294 439 C317 430 331 407 310 391 Z" />
+    </g>
+  );
+}
+
+/** The isotipo alone. Takes the text color. */
+export function Mark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 343 343" fill="currentColor" aria-hidden className={className}>
+      <g transform="translate(40 7)">
+        <MarkPaths />
+      </g>
+    </svg>
+  );
+}
+
+/** Isotipo + wordmark (brand/logo-currentColor.svg). Takes the text color. */
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn('flex items-center gap-2', className)}>
-      <span aria-hidden className="size-7 rounded-item bg-brand-gradient shadow-soft" />
-      <span className="font-heading text-heading font-extrabold tracking-heading text-ink">{site.name}</span>
-    </span>
+    <svg viewBox="0 0 370 106" fill="currentColor" role="img" aria-label={site.name} className={cn('h-7 w-auto text-ink', className)}>
+      <g transform="translate(5 5) scale(.29)">
+        <MarkPaths />
+      </g>
+      <g transform="translate(104 21) scale(1.02)">
+        <path
+          d="M35 15 C32 9 26 6 20 6 C11 6 5 11 5 18 C5 26 12 28 21 30 C31 32 36 35 36 42 C36 50 29 55 20 55 C12 55 6 52 3 45"
+          fill="none" stroke="currentColor" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"
+        />
+        <circle cx="66" cy="38" r="17" fill="none" stroke="currentColor" strokeWidth="10" />
+        <rect x="94" y="1" width="11" height="59" rx="3" />
+        <rect x="114" y="20" width="11" height="40" rx="3" />
+        <circle cx="119.5" cy="8" r="6" />
+        <circle cx="153" cy="38" r="17" fill="none" stroke="currentColor" strokeWidth="10" />
+        <rect x="164" y="1" width="11" height="59" rx="3" />
+        <path
+          d="M190.5 6 L190.5 35 C190.5 48 198 55 209 55 C220 55 227.5 48 227.5 35 L227.5 6"
+          fill="none" stroke="currentColor" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round"
+        />
+        <rect x="242" y="1" width="11" height="59" rx="3" />
+      </g>
+    </svg>
   );
 }
 
@@ -39,8 +79,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 bg-canvas/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="rounded-item focus-visible:focus-ring" aria-label={`${site.name} home`}>
-          <Logo />
+        <Link href="/" className="rounded-item p-1 focus-visible:focus-ring" aria-label={`${site.name} home`}>
+          <Logo className="h-7" />
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1">
           {nav.map((item) => {

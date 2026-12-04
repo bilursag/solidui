@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkContrast, contrast, createTheme, defaultTheme, mix, nativeVars, themeToCss, themeVars } from '../dist/index.js';
+import {
+  DEFAULT_BRAND, DEFAULT_BRAND_DARK, checkContrast, contrast, createTheme, defaultTheme, mix, nativeVars, themeToCss, themeVars,
+} from '../dist/index.js';
 
 test('contrast matches known WCAG values', () => {
   assert.equal(contrast('#000000', '#ffffff').toFixed(1), '21.0');
@@ -61,5 +63,22 @@ test('tint hover/press deepen the tint without costing brand-ink its contrast', 
     assert.notEqual(c['brand-tint-hover'], c['brand-tint']);
     assert.notEqual(c['brand-tint-press'], c['brand-tint-hover']);
     assert.ok(contrast(c['brand-ink'], c['brand-tint-press']) >= 4.5);
+  }
+});
+
+test("the default brand is SolidUI's ink, white on near-black in dark mode", () => {
+  assert.equal(defaultTheme.colors.light.brand, DEFAULT_BRAND);
+  assert.equal(defaultTheme.colors.dark.brand, DEFAULT_BRAND_DARK);
+  assert.equal(defaultTheme.colors.light['on-brand'], '#ffffff');
+  assert.notEqual(defaultTheme.colors.dark['on-brand'], '#ffffff');
+});
+
+test('ink brands still get a visible hover and press', () => {
+  for (const theme of [defaultTheme, createTheme({ brand: '#111827' })]) {
+    for (const s of ['light', 'dark']) {
+      const c = theme.colors[s];
+      assert.ok(contrast(c.brand, c['brand-hover']) > 1.15, `${s} hover ${c.brand} → ${c['brand-hover']}`);
+      assert.ok(contrast(c['brand-hover'], c['brand-press']) > 1.15, `${s} press ${c['brand-hover']} → ${c['brand-press']}`);
+    }
   }
 });

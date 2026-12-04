@@ -11,7 +11,8 @@ import {
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 
-const brands = ['#4b48e0', '#0053cc', '#0a7d5a', '#e11d48', '#f59e0b'];
+// SolidUI's ink first (the default theme), then a few brand colors.
+const brands = ['#181b1d', '#0053cc', '#0a7d5a', '#e11d48', '#f59e0b'];
 
 function Screen({ scheme, onToggle, brand, onBrand }: {
   scheme: ColorScheme; onToggle: () => void; brand: string; onBrand: (b: string) => void;
@@ -152,7 +153,7 @@ export default function App() {
   const system = useColorScheme();
   const [override, setOverride] = useState<ColorScheme | null>(null);
   const [brand, setBrand] = useState(brands[0]);
-  const theme = useMemo(() => createTheme({ brand }), [brand]);
+  const theme = useMemo(() => (brand === brands[0] ? createTheme() : createTheme({ brand })), [brand]);
   const [loaded] = useFonts(fonts);
   const scheme: ColorScheme = override ?? (system === 'dark' ? 'dark' : 'light');
   if (!loaded) return null;
