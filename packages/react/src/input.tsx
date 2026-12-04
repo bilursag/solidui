@@ -59,7 +59,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 Input.displayName = 'Input';
 
 // ── Field: label + control + hint/error, with ids and aria wired up ───────────
-type FieldCtx = { id: string; describedBy?: string; invalid: boolean };
+type FieldCtx = { id: string; labelId: string; describedBy?: string; invalid: boolean };
 const FieldContext = React.createContext<FieldCtx | null>(null);
 
 /** The surrounding <Field>'s id, description and error state, for other controls (Switch…). Internal. */
@@ -84,11 +84,12 @@ export function Field({ label, hint, error, optional, id, className, children }:
   const autoId = React.useId();
   const fieldId = id ?? `field-${autoId}`;
   const messageId = `${fieldId}-msg`;
+  const labelId = `${fieldId}-label`;
   const message = error ?? hint;
   return (
-    <FieldContext.Provider value={{ id: fieldId, describedBy: message ? messageId : undefined, invalid: !!error }}>
+    <FieldContext.Provider value={{ id: fieldId, labelId, describedBy: message ? messageId : undefined, invalid: !!error }}>
       <div data-slot="field" className={cn('flex flex-col gap-2 font-rounded', className)}>
-        <label htmlFor={fieldId} className="px-1 text-label font-semibold text-ink">
+        <label id={labelId} htmlFor={fieldId} className="px-1 text-label font-semibold text-ink">
           {label}
           {optional && <span className="ml-1 font-medium text-ink-2">{optional === true ? '(optional)' : optional}</span>}
         </label>

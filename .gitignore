@@ -8,3 +8,4 @@ packages/native/lib/
 .env*
 .DS_Store
 *.tsbuildinfo
+.vercel

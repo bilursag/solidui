@@ -7,7 +7,7 @@ import { useFonts } from 'expo-font';
 import { ArrowRightIcon, EnvelopeSimpleIcon, HeartIcon, MoonIcon, SunIcon } from 'phosphor-react-native';
 import {
   Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
-  Field, Input, QuantityStepper, Switch, Text, ThemeProvider, createTheme, cx, type ColorScheme,
+  Checkbox, Field, Input, QuantityStepper, RadioGroup, RadioGroupItem, Switch, Text, ThemeProvider, createTheme, cx, type ColorScheme,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 
@@ -99,6 +99,21 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
             <Switch size="sm" defaultChecked accessibilityLabel="Small" />
             <Switch disabled accessibilityLabel="Disabled" />
           </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Checkbox and radio</CardTitle>
+            <CardDescription>The whole row is pressable; the tick and the dot spring in.</CardDescription>
+          </CardHeader>
+          <Checkbox label="Remember me" description="For 30 days on this device." defaultChecked />
+          <Checkbox label="Some selected" checked="indeterminate" />
+          <Checkbox label="Disabled" disabled />
+          <RadioGroup defaultValue="monthly" accessibilityLabel="Plan">
+            <RadioGroupItem value="monthly" label="Monthly" description="$9 a month" />
+            <RadioGroupItem value="yearly" label="Yearly" description="$90 a year" />
+            <RadioGroupItem value="lifetime" label="Lifetime" disabled />
+          </RadioGroup>
         </Card>
 
         <Card>

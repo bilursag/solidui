@@ -4,7 +4,7 @@ import * as React from 'react';
 import { ArrowRight, Bell, Eye, EyeOff, Heart, Mail, Plus, Search, Settings, Share2, ShoppingBag, Trash2 } from 'lucide-react';
 import {
   Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
-  QuantityStepper, Switch,
+  Checkbox, QuantityStepper, RadioGroup, RadioGroupItem, Switch, cn,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { DemoRow, PropsTable, Section, Showcase } from './parts';
@@ -390,6 +390,183 @@ export function SwitchSection() {
 // React Native (@bilursag/solidui-native): same props, a selection tick on each
 // change (haptics={false} to turn it off) and a 44 px touch target
 <Switch checked={updates} onCheckedChange={setUpdates} accessibilityLabel="Order updates" />
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Checkbox ─────────────────────────────────────────────────────────────────
+/** An option with its text: wrapping both in a <label> makes the text clickable too. */
+function Option({ control, title, description }: { control: React.ReactNode; title: string; description?: string }) {
+  return (
+    <label className={cn('flex cursor-pointer gap-3 has-disabled:cursor-not-allowed', description ? 'items-start' : 'items-center')}>
+      {control}
+      <span className="flex flex-col gap-0.5">
+        <span className="text-body font-medium leading-6 text-ink">{title}</span>
+        {description && <span className="text-caption font-medium text-ink-2">{description}</span>}
+      </span>
+    </label>
+  );
+}
+
+const toppings = ['Cheese', 'Mushrooms', 'Olives'];
+
+function SelectAll() {
+  const [picked, setPicked] = React.useState<string[]>(['Cheese']);
+  const all = picked.length === toppings.length ? true : picked.length ? 'indeterminate' : false;
+  return (
+    <div className="flex flex-col gap-3 rounded-card bg-surface p-5 shadow-soft">
+      <Option
+        title="All toppings"
+        control={<Checkbox checked={all} onCheckedChange={(on) => setPicked(on ? toppings : [])} />}
+      />
+      <div className="flex flex-col gap-3 pl-9">
+        {toppings.map((t) => (
+          <Option
+            key={t}
+            title={t}
+            control={
+              <Checkbox
+                checked={picked.includes(t)}
+                onCheckedChange={(on) => setPicked((p) => (on ? [...p, t] : p.filter((x) => x !== t)))}
+              />
+            }
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function CheckboxSection() {
+  return (
+    <Section
+      id="checkbox"
+      eyebrow="Components"
+      title="Checkbox"
+      description="A real checkbox, styled: forms, labels and required work as usual. On, the box fills with the brand and the tick draws itself; while pressed it gives on the spring. Use it for choices that apply on submit; for a setting that applies at once, use Switch."
+      importLine="import { Checkbox } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <DemoRow label="Off · on · indeterminate · disabled">
+          <Checkbox aria-label="Off example" />
+          <Checkbox defaultChecked aria-label="On example" />
+          <Checkbox checked="indeterminate" aria-label="Indeterminate example" />
+          <Checkbox disabled aria-label="Disabled off example" />
+          <Checkbox disabled defaultChecked aria-label="Disabled on example" />
+        </DemoRow>
+        <DemoRow label="Small (20 px) · medium (24 px)">
+          <Checkbox size="sm" defaultChecked aria-label="Small example" />
+          <Checkbox defaultChecked aria-label="Medium example" />
+        </DemoRow>
+        <DemoRow label="With a label and a description" className="block">
+          <Option control={<Checkbox defaultChecked />} title="Remember me" description="For 30 days on this device." />
+        </DemoRow>
+        <DemoRow label="Select all (indeterminate while some are on)" className="block">
+          <SelectAll />
+        </DemoRow>
+        <DemoRow label="In a Field" className="block">
+          <Field label="Terms" error="You need to accept them to continue.">
+            <Checkbox />
+          </Field>
+        </DemoRow>
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'checked', type: "boolean | 'indeterminate'", default: '—', description: "Controlled state. 'indeterminate' shows a dash; pressing it turns it on." },
+          { name: 'defaultChecked', type: 'boolean', default: 'false', description: 'Starting state when uncontrolled.' },
+          { name: 'onCheckedChange', type: '(checked: boolean) => void', default: '—', description: 'Called with the new state on each change.' },
+          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Box of 20 or 24 px.' },
+          { name: 'invalid', type: 'boolean', default: 'false', description: 'Red border while off. Inside <Field error> it turns on by itself.' },
+          { name: 'name / value / required…', type: 'input props', default: '—', description: 'Everything else goes to the <input>. className goes to the box.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<label className="flex items-start gap-3">
+  <Checkbox name="remember" defaultChecked />
+  Remember me
+</label>
+
+<Checkbox
+  checked={picked.length === all.length ? true : picked.length ? 'indeterminate' : false}
+  onCheckedChange={(on) => setPicked(on ? all : [])}
+/>
+
+// React Native (@bilursag/solidui-native): there is no <label>, so the
+// checkbox takes one and the whole row is pressable
+<Checkbox label="Remember me" description="For 30 days on this device." checked={remember} onCheckedChange={setRemember} />
+`}
+      />
+    </Section>
+  );
+}
+
+// ── RadioGroup ───────────────────────────────────────────────────────────────
+export function RadioGroupSection() {
+  const [plan, setPlan] = React.useState('monthly');
+  return (
+    <Section
+      id="radio-group"
+      eyebrow="Components"
+      title="RadioGroup"
+      description="One choice out of a few, all visible. Real radio inputs sharing a name: Tab enters the group once and the arrow keys move the choice. The chosen circle fills with the brand and its dot springs in."
+      importLine="import { RadioGroup, RadioGroupItem } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <DemoRow label={`Vertical, with descriptions (controlled: ${plan})`} className="block">
+          <RadioGroup value={plan} onValueChange={setPlan} aria-label="Plan" className="rounded-card bg-surface p-5 shadow-soft">
+            <Option control={<RadioGroupItem value="monthly" />} title="Monthly" description="$9 a month, cancel any time." />
+            <Option control={<RadioGroupItem value="yearly" />} title="Yearly" description="$90 a year: two months free." />
+            <Option control={<RadioGroupItem value="lifetime" disabled />} title="Lifetime" description="Sold out." />
+          </RadioGroup>
+        </DemoRow>
+        <DemoRow label="Horizontal · small" className="block">
+          <RadioGroup orientation="horizontal" size="sm" defaultValue="m" aria-label="T-shirt size">
+            {['S', 'M', 'L', 'XL'].map((t) => (
+              <Option key={t} control={<RadioGroupItem value={t.toLowerCase()} />} title={t} />
+            ))}
+          </RadioGroup>
+        </DemoRow>
+        <DemoRow label="In a Field (its label names the group)" className="block">
+          <Field label="Delivery" error="Choose how you want to get it.">
+            <RadioGroup required>
+              <Option control={<RadioGroupItem value="home" />} title="To my door" />
+              <Option control={<RadioGroupItem value="store" />} title="Pick up in store" />
+            </RadioGroup>
+          </Field>
+        </DemoRow>
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'value / defaultValue', type: 'string', default: '—', description: 'Controlled or uncontrolled choice (an item’s value).' },
+          { name: 'onValueChange', type: '(value: string) => void', default: '—', description: 'Called with the chosen value.' },
+          { name: 'name', type: 'string', default: 'generated', description: 'Form field name; every item shares it.' },
+          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Circle of 20 or 24 px, for every item.' },
+          { name: 'orientation', type: "'vertical' | 'horizontal'", default: "'vertical'", description: 'Stacked, or in a row that wraps.' },
+          { name: 'required / disabled / invalid', type: 'boolean', default: 'false', description: 'For the whole group. Inside <Field error> invalid turns on by itself.' },
+          { name: 'RadioGroupItem.value', type: 'string', default: '—', description: 'Required. Other props go to the <input>; className goes to the circle.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Field label="Plan">
+  <RadioGroup value={plan} onValueChange={setPlan} name="plan">
+    <label className="flex items-center gap-3">
+      <RadioGroupItem value="monthly" /> Monthly
+    </label>
+    <label className="flex items-center gap-3">
+      <RadioGroupItem value="yearly" /> Yearly
+    </label>
+  </RadioGroup>
+</Field>
+
+// React Native (@bilursag/solidui-native): items take label and description
+<RadioGroup value={plan} onValueChange={setPlan} accessibilityLabel="Plan">
+  <RadioGroupItem value="monthly" label="Monthly" description="$9 a month" />
+  <RadioGroupItem value="yearly" label="Yearly" description="$90 a year" />
+</RadioGroup>
 `}
       />
     </Section>
