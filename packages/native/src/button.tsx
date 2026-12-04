@@ -22,6 +22,7 @@ const variantClass = {
   primary: 'bg-brand active:bg-brand-press',
   secondary: 'bg-fill active:bg-fill-press',
   surface: 'bg-surface active:bg-surface-press',
+  tinted: 'bg-brand-tint active:bg-brand-tint-press',
   ghost: 'bg-transparent active:bg-fill-press',
   destructive: 'bg-danger active:bg-danger-hover',
   link: 'bg-transparent',
@@ -31,6 +32,7 @@ const variantTone: Record<keyof typeof variantClass, TextTone> = {
   primary: 'on-brand',
   secondary: 'ink',
   surface: 'ink',
+  tinted: 'brand',
   ghost: 'ink',
   destructive: 'on-danger',
   link: 'brand',
@@ -47,6 +49,16 @@ const sizeClass = {
   'icon-sm': 'h-control-sm w-control-sm',
 } as const;
 
+/** shape="rounded": the corner radius grows with the size, so every size looks like the same shape. */
+const roundedClass = {
+  xs: 'rounded-item',
+  sm: 'rounded-item',
+  'icon-sm': 'rounded-item',
+  md: 'rounded-row',
+  lg: 'rounded-row',
+  icon: 'rounded-row',
+} as const;
+
 const iconSize = { xs: 14, sm: 16, md: 18, lg: 20, icon: 20, 'icon-sm': 18 } as const;
 // Text variant per size (not an extra class: without tailwind-merge it does not reliably win).
 const labelVariant = { xs: 'label', sm: 'body-sm', md: 'button', lg: 'button', icon: 'button', 'icon-sm': 'button' } as const;
@@ -59,6 +71,8 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   style?: StyleProp<ViewStyle>;
   variant?: keyof typeof variantClass;
   size?: keyof typeof sizeClass;
+  /** pill (default): fully round ends. rounded: rounded corners (a square with size="icon"). */
+  shape?: 'pill' | 'rounded';
   /** Takes the full available width. */
   block?: boolean;
   /** Spinner + disabled, without changing the width. The label fades out as the spinner grows in. */
@@ -76,6 +90,7 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
 export function Button({
   variant = 'primary',
   size = 'md',
+  shape = 'pill',
   block,
   loading,
   disabled,
@@ -139,7 +154,8 @@ export function Button({
           onPressOut?.(e);
         }}
         className={cx(
-          'flex-row items-center justify-center rounded-pill',
+          'flex-row items-center justify-center',
+          shape === 'rounded' ? roundedClass[size] : 'rounded-pill',
           variantClass[variant],
           variant === 'link' ? 'h-auto px-0' : sizeClass[size],
           isDisabled && !loading && 'opacity-45',

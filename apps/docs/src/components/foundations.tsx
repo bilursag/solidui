@@ -14,7 +14,7 @@ import { C, Section, Subsection } from './parts';
 const colorGroups: { title: string; description: string; tokens: ColorToken[] }[] = [
   { title: 'Surfaces', description: 'Back to front. No borders: fills and shadows do the separating.', tokens: ['canvas', 'panel', 'surface', 'fill', 'fill-strong', 'fill-press', 'line'] },
   { title: 'Ink', description: 'ink and ink-2 are text (≥ 4.5:1). ink-3 is for icons, placeholders and decoration only (≥ 3:1).', tokens: ['ink', 'ink-2', 'ink-3'] },
-  { title: 'Brand', description: 'Derived from one color. brand for fills with on-brand text; brand-ink for brand-colored text and icons.', tokens: ['brand', 'brand-hover', 'brand-press', 'on-brand', 'brand-tint', 'brand-ink', 'brand-2', 'focus'] },
+  { title: 'Brand', description: 'Derived from one color. brand for fills with on-brand text; brand-ink for brand-colored text and icons.', tokens: ['brand', 'brand-hover', 'brand-press', 'on-brand', 'brand-tint', 'brand-tint-hover', 'brand-tint-press', 'brand-ink', 'brand-2', 'focus'] },
   { title: 'Status', description: 'Each status has a fill, a tint (soft background) and an ink (text on the tint).', tokens: ['success', 'success-tint', 'success-ink', 'warning', 'warning-tint', 'warning-ink', 'danger', 'on-danger', 'danger-tint', 'danger-ink'] },
 ];
 

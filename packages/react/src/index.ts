@@ -7,3 +7,4 @@ export {
 } from './card.js';
 export { cn } from './lib/cn.js';
 export { QuantityStepper, type QuantityStepperProps } from './quantity-stepper.js';
+export { Switch, type SwitchProps } from './switch.js';
