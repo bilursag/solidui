@@ -21,7 +21,7 @@ const presets = [
   { name: 'Ink', brand: '#111827' },
 ];
 
-const brandTokens: ColorToken[] = ['brand', 'brand-hover', 'brand-press', 'on-brand', 'brand-tint', 'brand-ink', 'brand-2', 'focus'];
+const brandTokens: ColorToken[] = ['brand', 'brand-hover', 'brand-press', 'on-brand', 'brand-tint', 'brand-tint-hover', 'brand-tint-press', 'brand-ink', 'brand-2', 'focus'];
 
 const normalize = (v: string) => {
   const s = v.trim().toLowerCase();

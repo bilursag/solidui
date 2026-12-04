@@ -54,3 +54,12 @@ test('themeVars matches themeToCss', () => {
   assert.equal(vars['--sui-canvas'], defaultTheme.colors.dark.canvas);
   assert.ok(themeToCss(defaultTheme).includes(`--sui-brand-gradient: ${vars['--sui-brand-gradient']}`));
 });
+
+test('tint hover/press deepen the tint without costing brand-ink its contrast', () => {
+  for (const s of ['light', 'dark']) {
+    const c = defaultTheme.colors[s];
+    assert.notEqual(c['brand-tint-hover'], c['brand-tint']);
+    assert.notEqual(c['brand-tint-press'], c['brand-tint-hover']);
+    assert.ok(contrast(c['brand-ink'], c['brand-tint-press']) >= 4.5);
+  }
+});

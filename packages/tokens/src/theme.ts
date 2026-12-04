@@ -73,7 +73,9 @@ const neutralsDark: Neutrals = {
   scrim: 'rgba(0, 0, 0, 0.6)',
 };
 
-const brandKeys = ['brand', 'brand-hover', 'brand-press', 'on-brand', 'brand-tint', 'brand-ink', 'brand-2', 'focus'] as const;
+const brandKeys = [
+  'brand', 'brand-hover', 'brand-press', 'on-brand', 'brand-tint', 'brand-tint-hover', 'brand-tint-press', 'brand-ink', 'brand-2', 'focus',
+] as const;
 type BrandGroup = Record<(typeof brandKeys)[number], string>;
 
 export type Palette = Neutrals & BrandGroup;
@@ -116,6 +118,17 @@ function pickOn(bg: string, darkText: string) {
   return contrast(darkText, bg) > contrast(WHITE, bg) ? darkText : WHITE;
 }
 
+/** Moves `bg` toward `target` by up to `amount`, but never so far that `text` drops below `ratio` on it. */
+function deepen(bg: string, target: string, amount: number, text: string, ratio = 4.5) {
+  let out = bg;
+  for (let t = 0.01; t <= amount + 1e-4; t += 0.01) {
+    const next = mix(bg, target, t);
+    if (contrast(text, next) < ratio) break;
+    out = next;
+  }
+  return out;
+}
+
 function deriveBrand(scheme: ColorScheme, base: string, accent: string | undefined, exact: boolean): BrandGroup {
   const n = scheme === 'light' ? neutralsLight : neutralsDark;
   let brand = base;
@@ -133,6 +146,10 @@ function deriveBrand(scheme: ColorScheme, base: string, accent: string | undefin
   const tint = scheme === 'light' ? mix(brand, WHITE, 0.9) : mix(brand, n.canvas, 0.8);
   // Brand-colored text (links, ghost labels) on every surface it can sit on.
   const ink = shiftUntil(brand, scheme === 'light' ? BLACK : WHITE, [n.surface, n.canvas, n.fill, tint], 4.5);
+  // Hover/press of a tinted control take a little more brand, so they read as the same color, deeper.
+  // They stop where brand-ink would lose AA: with some brands that leaves only a subtle change.
+  const tintHover = deepen(tint, brand, 0.06, ink);
+  const tintPress = deepen(tint, brand, 0.12, ink);
 
   let accentColor = accent;
   if (!accentColor) {
@@ -153,6 +170,8 @@ function deriveBrand(scheme: ColorScheme, base: string, accent: string | undefin
     'brand-press': mix(brand, away, step * 2),
     'on-brand': onBrand,
     'brand-tint': tint,
+    'brand-tint-hover': tintHover,
+    'brand-tint-press': tintPress,
     'brand-ink': ink,
     'brand-2': accentColor,
     focus: ink,
@@ -200,12 +219,16 @@ export const contrastChecks: Array<[ColorToken, ColorToken, number]> = [
   ['on-brand', 'brand', 4.5],
   ['on-brand', 'brand-hover', 4.5],
   ['on-brand', 'brand-press', 4.5],
+  // The switch thumb (on-brand) on the switch's off track (ink-3).
+  ['on-brand', 'ink-3', 3],
   // The gradient's far end: text on bg-brand-gradient should be large (titles), so 3:1.
   ['on-brand', 'brand-2', 3],
   ['brand-ink', 'surface', 4.5],
   ['brand-ink', 'canvas', 4.5],
   ['brand-ink', 'fill', 4.5],
   ['brand-ink', 'brand-tint', 4.5],
+  ['brand-ink', 'brand-tint-hover', 4.5],
+  ['brand-ink', 'brand-tint-press', 4.5],
   ['focus', 'surface', 3],
   ['focus', 'canvas', 3],
   ['on-danger', 'danger', 4.5],

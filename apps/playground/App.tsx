@@ -7,7 +7,7 @@ import { useFonts } from 'expo-font';
 import { ArrowRightIcon, EnvelopeSimpleIcon, HeartIcon, MoonIcon, SunIcon } from 'phosphor-react-native';
 import {
   Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
-  Field, Input, QuantityStepper, Text, ThemeProvider, createTheme, cx, type ColorScheme,
+  Field, Input, QuantityStepper, Switch, Text, ThemeProvider, createTheme, cx, type ColorScheme,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 
@@ -52,12 +52,13 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
         <Card>
           <CardHeader>
             <CardTitle>Buttons</CardTitle>
-            <CardDescription>Six variants, five sizes, loading and icons.</CardDescription>
+            <CardDescription>Seven variants, two shapes, loading and icons.</CardDescription>
           </CardHeader>
           <CardContent className="flex-row flex-wrap gap-3">
             <Button>Primary</Button>
             <Button variant="secondary">Secondary</Button>
             <Button variant="surface">Surface</Button>
+            <Button variant="tinted">Tinted</Button>
             <Button variant="ghost">Ghost</Button>
             <Button variant="destructive">Delete</Button>
             <Button variant="link">Link</Button>
@@ -71,6 +72,8 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
               Save
             </Button>
             <Button size="icon" icon={HeartIcon} accessibilityLabel="Like" />
+            <Button shape="rounded" size="icon" variant="tinted" icon={HeartIcon} accessibilityLabel="Like" />
+            <Button shape="rounded" variant="secondary">Rounded</Button>
           </CardContent>
         </Card>
 
@@ -82,6 +85,19 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
           <CardContent className="flex-row items-center justify-between">
             <QuantityStepper value={qty} onValueChange={setQty} min={1} max={10} accessibilityLabel="Tickets" />
             <QuantityStepper size="sm" defaultValue={0} step={5} accessibilityLabel="Minutes" />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Switch</CardTitle>
+            <CardDescription>The thumb slides on the spring and stretches while held.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex-row items-center gap-4">
+            <Switch defaultChecked accessibilityLabel="Order updates" />
+            <Switch accessibilityLabel="Offers" />
+            <Switch size="sm" defaultChecked accessibilityLabel="Small" />
+            <Switch disabled accessibilityLabel="Disabled" />
           </CardContent>
         </Card>
 

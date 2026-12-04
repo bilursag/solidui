@@ -1,10 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import { ArrowRight, Eye, EyeOff, Heart, Mail, Search, Share2, ShoppingBag, Trash2 } from 'lucide-react';
+import { ArrowRight, Bell, Eye, EyeOff, Heart, Mail, Plus, Search, Settings, Share2, ShoppingBag, Trash2 } from 'lucide-react';
 import {
   Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
-  QuantityStepper,
+  QuantityStepper, Switch,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { DemoRow, PropsTable, Section, Showcase } from './parts';
@@ -16,7 +16,7 @@ export function ButtonSection() {
       id="button"
       eyebrow="Components"
       title="Button"
-      description="A pill button. When pressed it gives on a spring and barely bounces back; round ones give more. Try pressing them."
+      description='A pill button, or rounded corners with shape="rounded". When pressed it gives on a spring and barely bounces back; icon-only ones give more. Try pressing them.'
       importLine="import { Button } from '@bilursag/solidui-react'"
     >
       <Showcase>
@@ -24,6 +24,7 @@ export function ButtonSection() {
           <Button>Primary</Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="surface">Surface</Button>
+          <Button variant="tinted">Tinted</Button>
           <Button variant="ghost">Ghost</Button>
           <Button variant="destructive"><Trash2 /> Delete</Button>
           <Button variant="link">Link</Button>
@@ -35,6 +36,14 @@ export function ButtonSection() {
           <Button size="lg">lg <ArrowRight /></Button>
           <Button size="icon" variant="secondary" aria-label="Share"><Share2 /></Button>
           <Button size="icon-sm" variant="surface" aria-label="Save"><Heart /></Button>
+        </DemoRow>
+        <DemoRow label="Shape rounded (radius 10 · 16 px, grows with the size)">
+          <Button shape="rounded" size="icon" aria-label="Add"><Plus /></Button>
+          <Button shape="rounded" size="icon" variant="tinted" aria-label="Like"><Heart /></Button>
+          <Button shape="rounded" size="icon" variant="secondary" aria-label="Settings"><Settings /></Button>
+          <Button shape="rounded" size="icon-sm" variant="surface" aria-label="Notifications"><Bell /></Button>
+          <Button shape="rounded" size="sm" variant="tinted"><Share2 /> Share</Button>
+          <Button shape="rounded">Continue</Button>
         </DemoRow>
         <DemoRow label="States">
           <Button loading>Paying</Button>
@@ -48,8 +57,9 @@ export function ButtonSection() {
       </Showcase>
       <PropsTable
         rows={[
-          { name: 'variant', type: "'primary' | 'secondary' | 'surface' | 'ghost' | 'destructive' | 'link'", default: "'primary'", description: 'Visual style. One primary action per view.' },
-          { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'", default: "'md'", description: 'Control height. icon and icon-sm are round and need an aria-label.' },
+          { name: 'variant', type: "'primary' | 'secondary' | 'surface' | 'tinted' | 'ghost' | 'destructive' | 'link'", default: "'primary'", description: 'Visual style. One primary action per view; tinted (brand tint + brand ink) is a softer brand action.' },
+          { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'", default: "'md'", description: 'Control height. icon and icon-sm are icon-only (round, or square with shape="rounded") and need an aria-label.' },
+          { name: 'shape', type: "'pill' | 'rounded'", default: "'pill'", description: 'pill: fully round ends. rounded: corners of 10 px (xs, sm, icon-sm) or 16 px (md, lg, icon).' },
           { name: 'block', type: 'boolean', default: 'false', description: 'Takes the full available width.' },
           { name: 'loading', type: 'boolean', default: 'false', description: 'Spinner, disabled and aria-busy, without changing the width. The label fades out as the spinner grows in.' },
           { name: 'asChild', type: 'boolean', default: 'false', description: 'Applies the styles to the child (a router <Link>, for instance).' },
@@ -65,10 +75,15 @@ export function ButtonSection() {
   <Link href="/orders">View orders</Link>
 </Button>
 
+<Button shape="rounded" size="icon" variant="tinted" aria-label="Like">
+  <Heart />
+</Button>
+
 // React Native (@bilursag/solidui-native): icons are components
 <Button size="lg" block leftIcon={ShoppingBagIcon} loading={paying} onPress={pay}>
   Checkout
 </Button>
+<Button shape="rounded" size="icon" variant="tinted" icon={HeartIcon} accessibilityLabel="Like" />
 `}
       />
     </Section>
@@ -297,6 +312,84 @@ export function QuantityStepperSection() {
 // React Native (@bilursag/solidui-native): one "adjustable" element for
 // VoiceOver and TalkBack, with a selection tick on each change (haptics={false} to turn it off)
 <QuantityStepper value={tickets} onValueChange={setTickets} min={1} max={10} accessibilityLabel="Tickets" />
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Switch ───────────────────────────────────────────────────────────────────
+/** A settings row: the whole label toggles the switch. Each pane needs its own id. */
+function SettingRow({ title, description, defaultChecked }: { title: string; description: string; defaultChecked?: boolean }) {
+  const id = React.useId();
+  return (
+    <div className="flex items-center justify-between gap-4 px-5 py-4">
+      <label htmlFor={id} className="flex cursor-pointer flex-col gap-0.5">
+        <span className="text-body font-semibold text-ink">{title}</span>
+        <span className="text-caption font-medium text-ink-2">{description}</span>
+      </label>
+      <Switch id={id} defaultChecked={defaultChecked} />
+    </div>
+  );
+}
+
+export function SwitchSection() {
+  const [wifi, setWifi] = React.useState(true);
+  return (
+    <Section
+      id="switch"
+      eyebrow="Components"
+      title="Switch"
+      description="On or off, applied at once. The thumb slides on the spring and stretches a little while you hold it. The off track is ink-3, so it stays at 3:1 against every surface, and the thumb is on-brand, so it reads on any brand color."
+      importLine="import { Switch } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <DemoRow label={`Off · on (controlled: ${wifi ? 'on' : 'off'})`}>
+          <Switch aria-label="Bluetooth" />
+          <Switch checked={wifi} onCheckedChange={setWifi} aria-label="Wi-Fi" />
+        </DemoRow>
+        <DemoRow label="Small (40 × 24) · medium (52 × 32)">
+          <Switch size="sm" defaultChecked aria-label="Small example" />
+          <Switch defaultChecked aria-label="Medium example" />
+        </DemoRow>
+        <DemoRow label="Disabled">
+          <Switch disabled aria-label="Disabled off" />
+          <Switch disabled defaultChecked aria-label="Disabled on" />
+        </DemoRow>
+        <DemoRow label="Settings list (the label toggles it too)" className="block">
+          <div className="divide-y divide-line overflow-hidden rounded-card bg-surface shadow-soft">
+            <SettingRow title="Order updates" description="Shipping and delivery, by push." defaultChecked />
+            <SettingRow title="Offers" description="At most one email a week." />
+          </div>
+        </DemoRow>
+        <DemoRow label="In a Field" className="block">
+          <Field label="Accept the terms" error="You need to accept them to continue.">
+            <Switch />
+          </Field>
+        </DemoRow>
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'checked / defaultChecked', type: 'boolean', default: 'false', description: 'Controlled or uncontrolled state.' },
+          { name: 'onCheckedChange', type: '(checked: boolean) => void', default: '—', description: 'Called with the new state on each change.' },
+          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Track of 40 × 24 or 52 × 32 px.' },
+          { name: 'invalid', type: 'boolean', default: 'false', description: 'Red ring. Inside <Field error> it turns on by itself.' },
+          { name: 'name / value', type: 'string', default: "— / 'on'", description: 'With a name, a checked switch sends value with its form, like a checkbox.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'Dimmed; does not respond.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<label htmlFor="updates">Order updates</label>
+<Switch id="updates" checked={updates} onCheckedChange={setUpdates} />
+
+<Field label="Accept the terms" error={errors.terms}>
+  <Switch name="terms" />
+</Field>
+
+// React Native (@bilursag/solidui-native): same props, a selection tick on each
+// change (haptics={false} to turn it off) and a 44 px touch target
+<Switch checked={updates} onCheckedChange={setUpdates} accessibilityLabel="Order updates" />
 `}
       />
     </Section>

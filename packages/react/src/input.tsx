@@ -62,6 +62,11 @@ Input.displayName = 'Input';
 type FieldCtx = { id: string; describedBy?: string; invalid: boolean };
 const FieldContext = React.createContext<FieldCtx | null>(null);
 
+/** The surrounding <Field>'s id, description and error state, for other controls (Switch…). Internal. */
+export function useField() {
+  return React.useContext(FieldContext);
+}
+
 export interface FieldProps {
   label: React.ReactNode;
   /** Help text under the field. */

@@ -9,6 +9,11 @@ import type { IconComponent } from './button.js';
 type FieldCtx = { label?: string; hint?: string; invalid: boolean };
 const FieldContext = React.createContext<FieldCtx | null>(null);
 
+/** The surrounding <Field>'s label, hint and error state, for other controls (Switch…). Internal. */
+export function useField() {
+  return React.useContext(FieldContext);
+}
+
 const heights = { sm: 'h-control-sm', md: 'h-control-md', lg: 'h-control-lg' } as const;
 
 export interface InputProps extends TextInputProps {
