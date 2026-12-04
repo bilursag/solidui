@@ -4,22 +4,25 @@ import * as React from 'react';
 import { Check, Link2, RotateCcw, TriangleAlert } from 'lucide-react';
 import { Badge, Button, Field, Input, cn } from '@bilursag/solidui-react';
 import {
-  DEFAULT_BRAND, checkContrast, createTheme, isHex, themeToCss, type ColorToken, type ThemeOptions,
+  DEFAULT_BRAND, DEFAULT_BRAND_DARK, checkContrast, createTheme, isHex, themeToCss, type ColorToken, type ThemeOptions,
 } from '@bilursag/solidui-tokens';
 import { CodeBlock, useCopy } from './code';
 import { ContrastTable, Swatch } from './foundations';
 import { Preview, Themed } from './preview';
 
-const presets = [
-  { name: 'Indigo', brand: DEFAULT_BRAND },
+const presets: Array<{ name: string; brand: string; dark?: string }> = [
+  // SolidUI's own: ink, with near-white as its dark-mode pair.
+  { name: 'Ink', brand: DEFAULT_BRAND, dark: DEFAULT_BRAND_DARK },
   { name: 'Ocean', brand: '#0053cc' },
   { name: 'Forest', brand: '#0a7d5a' },
   { name: 'Rose', brand: '#e11d48' },
   { name: 'Grape', brand: '#7c3aed' },
   { name: 'Amber', brand: '#f59e0b' },
   { name: 'Teal', brand: '#14b8a6' },
-  { name: 'Ink', brand: '#111827' },
+  { name: 'Navy', brand: '#111827' },
 ];
+
+const initial: State = { brand: DEFAULT_BRAND, dark: DEFAULT_BRAND_DARK, accent: '' };
 
 const brandTokens: ColorToken[] = ['brand', 'brand-hover', 'brand-press', 'on-brand', 'brand-tint', 'brand-tint-hover', 'brand-tint-press', 'brand-ink', 'brand-2', 'focus'];
 
@@ -80,17 +83,19 @@ function ColorInput({
 }
 
 export function ThemeBuilder() {
-  const [state, setState] = React.useState<State>({ brand: DEFAULT_BRAND, dark: '', accent: '' });
+  const [state, setState] = React.useState<State>(initial);
   const [tab, setTab] = React.useState<'css' | 'native' | 'cli'>('css');
 
   React.useEffect(() => {
     const fromUrl = readUrl();
-    setState((s) => ({ brand: fromUrl.brand ?? s.brand, dark: fromUrl.dark ?? '', accent: fromUrl.accent ?? '' }));
+    // A shared link with a brand but no dark color means "derive it", not SolidUI's near-white.
+    setState((s) => ({ brand: fromUrl.brand ?? s.brand, dark: fromUrl.dark ?? (fromUrl.brand ? '' : s.dark), accent: fromUrl.accent ?? '' }));
   }, []);
   React.useEffect(() => {
     const p = new URLSearchParams();
-    if (state.brand !== DEFAULT_BRAND) p.set('brand', state.brand.slice(1));
-    if (state.dark) p.set('dark', state.dark.slice(1));
+    const isDefault = state.brand === initial.brand && state.dark === initial.dark;
+    if (!isDefault) p.set('brand', state.brand.slice(1));
+    if (state.dark && !isDefault) p.set('dark', state.dark.slice(1));
     if (state.accent) p.set('accent', state.accent.slice(1));
     const qs = p.toString();
     window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
@@ -137,11 +142,11 @@ const theme = createTheme(${JSON.stringify(options, null, 2).replace(/"(\w+)":/g
           <span className="px-1 text-caption font-semibold text-ink-2">Presets</span>
           <div className="flex flex-wrap gap-2">
             {presets.map((p) => {
-              const selected = state.brand === p.brand && !state.dark && !state.accent;
+              const selected = state.brand === p.brand && state.dark === (p.dark ?? '') && !state.accent;
               return (
                 <button
                   key={p.name}
-                  onClick={() => setState({ brand: p.brand, dark: '', accent: '' })}
+                  onClick={() => setState({ brand: p.brand, dark: p.dark ?? '', accent: '' })}
                   aria-pressed={selected}
                   className={cn(
                     'flex items-center gap-2 rounded-pill py-1 pl-1 pr-3 text-label font-semibold transition-shadow focus-visible:focus-ring',
@@ -195,7 +200,7 @@ const theme = createTheme(${JSON.stringify(options, null, 2).replace(/"(\w+)":/g
           <Button variant="surface" size="sm" onClick={share.copy}>
             {share.copied ? <Check /> : <Link2 />} {share.copied ? 'Link copied' : 'Copy link'}
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => setState({ brand: DEFAULT_BRAND, dark: '', accent: '' })}>
+          <Button variant="ghost" size="sm" onClick={() => setState(initial)}>
             <RotateCcw /> Reset
           </Button>
         </div>

@@ -3,7 +3,7 @@
  * group (brand, hover, press, tint, ink, on-brand, focus) is derived from a
  * single color, so `createTheme({ brand: '#0a7d5a' })` is a complete theme.
  */
-import { contrast, fromHsl, mix, shiftUntil, toHsl } from './color.js';
+import { contrast, fromHsl, luminance, mix, shiftUntil, toHsl } from './color.js';
 import { font, shadows, type ColorScheme } from './scales.js';
 
 const neutralsLight = {
@@ -97,7 +97,7 @@ const perScheme = <T,>(v: PerScheme<T>, s: ColorScheme): T =>
   typeof v === 'object' && v !== null && 'light' in v ? v[s] : (v as T);
 
 export interface ThemeOptions {
-  /** The brand color (6-digit hex). One value derives both schemes; pass `{ light, dark }` to pick each. */
+  /** The brand color (6-digit hex). One value derives both schemes; pass `{ light, dark }` to pick each. Defaults to SolidUI's ink (DEFAULT_BRAND / DEFAULT_BRAND_DARK). */
   brand?: PerScheme<string>;
   /** Second color of the brand gradient. Defaults to the hue 45° ahead (45° back for reds), adjusted so on-brand stays legible. */
   accent?: PerScheme<string>;
@@ -107,7 +107,10 @@ export interface ThemeOptions {
   fonts?: Partial<Theme['fonts']>;
 }
 
-export const DEFAULT_BRAND = '#4b48e0';
+/** SolidUI's own brand: the ink of its logo. Used as is in light mode. */
+export const DEFAULT_BRAND = '#181b1d';
+/** Its dark-mode pair: near-white, with near-black text on it. */
+export const DEFAULT_BRAND_DARK = '#f3f4f6';
 
 const WHITE = '#ffffff';
 const BLACK = '#000000';
@@ -140,9 +143,13 @@ function deriveBrand(scheme: ColorScheme, base: string, accent: string | undefin
   }
 
   const onBrand = pickOn(brand, scheme === 'light' ? n.ink : neutralsDark.canvas);
-  // Hover/press move away from the text color, so contrast only goes up.
+  // Hover/press move away from the text color, so contrast only goes up…
   const away = onBrand === WHITE ? BLACK : WHITE;
   const step = scheme === 'light' ? 0.12 : 0.08;
+  // …unless the brand is already near black or white (an ink brand), where that barely shows:
+  // then they move toward the text instead, as far as its contrast allows.
+  const atEdge = away === BLACK ? luminance(brand) < 0.04 : luminance(brand) > 0.8;
+  const press = (amount: number) => (atEdge ? deepen(brand, onBrand, amount, onBrand) : mix(brand, away, amount));
   const tint = scheme === 'light' ? mix(brand, WHITE, 0.9) : mix(brand, n.canvas, 0.8);
   // Brand-colored text (links, ghost labels) on every surface it can sit on.
   const ink = shiftUntil(brand, scheme === 'light' ? BLACK : WHITE, [n.surface, n.canvas, n.fill, tint], 4.5);
@@ -156,8 +163,9 @@ function deriveBrand(scheme: ColorScheme, base: string, accent: string | undefin
     const [h, s, l] = toHsl(base);
     // The neighbouring hue 45° ahead, unless it lands on orange/yellow and has to be
     // darkened for white text: darkened oranges turn brown, so go 45° back instead.
+    // A near-gray brand keeps its hue: turning a gray only tints it (graphite, not violet).
     const ahead = (h + 45) % 360;
-    const hue = away === BLACK && ahead >= 15 && ahead <= 75 ? (h + 315) % 360 : ahead;
+    const hue = s < 0.15 ? h : away === BLACK && ahead >= 15 && ahead <= 75 ? (h + 315) % 360 : ahead;
     accentColor = fromHsl(hue, Math.min(1, s * 1.05), Math.min(0.62, Math.max(0.5, l + 0.08)));
     if (scheme === 'dark') accentColor = mix(accentColor, WHITE, 0.08);
     // Text sits on the gradient, so its far end must hold on-brand as well as the brand does.
@@ -166,8 +174,8 @@ function deriveBrand(scheme: ColorScheme, base: string, accent: string | undefin
 
   return {
     brand,
-    'brand-hover': mix(brand, away, step),
-    'brand-press': mix(brand, away, step * 2),
+    'brand-hover': press(step),
+    'brand-press': press(step * 2),
     'on-brand': onBrand,
     'brand-tint': tint,
     'brand-tint-hover': tintHover,
@@ -183,10 +191,11 @@ export function createTheme(options: ThemeOptions = {}): Theme {
   const colors = {} as Record<ColorScheme, Palette>;
   const gradients = {} as Theme['gradients'];
   for (const s of ['light', 'dark'] as ColorScheme[]) {
-    const base = perScheme(options.brand ?? DEFAULT_BRAND, s);
+    const brand = options.brand ?? { light: DEFAULT_BRAND, dark: DEFAULT_BRAND_DARK };
+    const base = perScheme(brand, s);
     const accent = options.accent === undefined ? undefined : perScheme(options.accent, s);
     // With { light, dark } each value is used as is; a single value is lightened for dark mode.
-    const group = deriveBrand(s, base, accent, typeof options.brand === 'object');
+    const group = deriveBrand(s, base, accent, typeof brand === 'object');
     colors[s] = { ...(s === 'light' ? neutralsLight : neutralsDark), ...group, ...options.colors?.[s] };
     gradients[s] = { brand: [colors[s].brand, colors[s]['brand-2']] };
   }

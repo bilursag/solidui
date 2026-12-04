@@ -85,7 +85,7 @@ export default function App() {
 
 ## Theming
 
-The default brand is indigo. Neutrals and status colors stay fixed; the brand group (`brand`, hover, press, tint, ink, `on-brand`, focus, gradient) is derived from one color, and text on it switches between white and near-black to keep its contrast.
+The default brand is SolidUI's own ink: `#181b1d` with white text, and near-white `#f3f4f6` with near-black text in dark mode. Neutrals and status colors stay fixed; the brand group (`brand`, hover, press, tint, ink, `on-brand`, focus, gradient) is derived from one color, and text on it switches between white and near-black to keep its contrast.
 
 **Web**: generate the CSS once and import it after SolidUI:
 
