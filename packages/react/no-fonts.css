@@ -27,4 +27,33 @@
   @keyframes sui-roll-out {
     to { opacity: 0; translate: 0 calc(var(--sui-roll, 1) * -70%); }
   }
+
+  /* Dialog: the scrim fades; the centered window grows in on the spring and
+     fades out quickly; the bottom sheet slides up without overshoot (an
+     overshoot would open a gap under its bottom edge) and slides back down. */
+  --animate-sui-fade-in: sui-fade-in var(--sui-dur-fade) var(--sui-ease-fade) both;
+  --animate-sui-fade-out: sui-fade-out var(--sui-dur-fade) var(--sui-ease-fade) both;
+  --animate-sui-dialog-in: sui-dialog-in var(--sui-dur-spring) var(--sui-ease-spring) both;
+  --animate-sui-dialog-out: sui-dialog-out var(--sui-dur-fast) var(--sui-ease-fade) both;
+  --animate-sui-sheet-in: sui-sheet-in calc(var(--sui-dur-spring) * 0.75) var(--sui-ease-fade) both;
+  --animate-sui-sheet-out: sui-sheet-out var(--sui-dur-fade) cubic-bezier(0.4, 0, 1, 1) both;
+
+  @keyframes sui-fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes sui-fade-out {
+    to { opacity: 0; }
+  }
+  @keyframes sui-dialog-in {
+    from { opacity: 0; scale: 0.94; }
+  }
+  @keyframes sui-dialog-out {
+    to { opacity: 0; scale: 0.96; }
+  }
+  @keyframes sui-sheet-in {
+    from { translate: 0 100%; }
+  }
+  @keyframes sui-sheet-out {
+    to { translate: 0 100%; }
+  }
 }

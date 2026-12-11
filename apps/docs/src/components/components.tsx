@@ -1,10 +1,15 @@
 'use client';
 
 import * as React from 'react';
-import { ArrowRight, Bell, Eye, EyeOff, Heart, Mail, Plus, Search, Settings, Share2, ShoppingBag, Trash2 } from 'lucide-react';
+import {
+  AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Eye, EyeOff, Heart, LayoutGrid, List, Mail, Pencil, Plus, Search, Settings,
+  Share2, ShoppingBag, SlidersHorizontal, Trash2,
+} from 'lucide-react';
 import {
   Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
   Checkbox, QuantityStepper, RadioGroup, RadioGroupItem, Switch, cn,
+  SegmentedControl, SegmentedControlItem, Textarea,
+  Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { DemoRow, PropsTable, Section, Showcase } from './parts';
@@ -625,6 +630,266 @@ export function CheckoutPattern() {
           </CardFooter>
         </Card>
       </div>
+    </Section>
+  );
+}
+
+// ── SegmentedControl ─────────────────────────────────────────────────────────
+export function SegmentedControlSection() {
+  const [range, setRange] = React.useState('week');
+  return (
+    <Section
+      id="segmented-control"
+      eyebrow="Components"
+      title="SegmentedControl"
+      description="A few options side by side, one chosen, applied at once: a view, a filter, a unit. The white thumb slides on the spring to the chosen segment, and the segments share the width equally. They are radio inputs underneath, so Tab enters once, the arrow keys move the choice and forms get the value."
+      importLine="import { SegmentedControl, SegmentedControlItem } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <DemoRow label={`Controlled (${range})`}>
+          <SegmentedControl value={range} onValueChange={setRange} aria-label="Range">
+            <SegmentedControlItem value="day">Day</SegmentedControlItem>
+            <SegmentedControlItem value="week">Week</SegmentedControlItem>
+            <SegmentedControlItem value="month">Month</SegmentedControlItem>
+            <SegmentedControlItem value="year">Year</SegmentedControlItem>
+          </SegmentedControl>
+        </DemoRow>
+        <DemoRow label="Small (36 px) · with icons · icon only">
+          <SegmentedControl size="sm" defaultValue="list" aria-label="Layout">
+            <SegmentedControlItem value="list"><List /> List</SegmentedControlItem>
+            <SegmentedControlItem value="grid"><LayoutGrid /> Grid</SegmentedControlItem>
+          </SegmentedControl>
+          <SegmentedControl size="sm" defaultValue="left" aria-label="Alignment">
+            <SegmentedControlItem value="left" aria-label="Left"><AlignLeft /></SegmentedControlItem>
+            <SegmentedControlItem value="center" aria-label="Center"><AlignCenter /></SegmentedControlItem>
+            <SegmentedControlItem value="right" aria-label="Right"><AlignRight /></SegmentedControlItem>
+          </SegmentedControl>
+        </DemoRow>
+        <DemoRow label='Shape rounded · full width (block)' className="block space-y-3">
+          <SegmentedControl shape="rounded" defaultValue="pickup" aria-label="Delivery" block>
+            <SegmentedControlItem value="pickup">Pickup</SegmentedControlItem>
+            <SegmentedControlItem value="delivery">Delivery</SegmentedControlItem>
+          </SegmentedControl>
+        </DemoRow>
+        <DemoRow label="Disabled (one item · all)">
+          <SegmentedControl size="sm" defaultValue="s" aria-label="Size">
+            <SegmentedControlItem value="s">S</SegmentedControlItem>
+            <SegmentedControlItem value="m">M</SegmentedControlItem>
+            <SegmentedControlItem value="l" disabled>L</SegmentedControlItem>
+          </SegmentedControl>
+          <SegmentedControl size="sm" defaultValue="on" disabled aria-label="Disabled example">
+            <SegmentedControlItem value="on">On</SegmentedControlItem>
+            <SegmentedControlItem value="off">Off</SegmentedControlItem>
+          </SegmentedControl>
+        </DemoRow>
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'value / defaultValue', type: 'string', default: '—', description: "Controlled or uncontrolled choice (an item's value)." },
+          { name: 'onValueChange', type: '(value: string) => void', default: '—', description: 'Called with the new value on each change.' },
+          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Track of 36 or 44 px.' },
+          { name: 'shape', type: "'pill' | 'rounded'", default: "'pill'", description: "Like Button's shape. With rounded, the segments' corners stay concentric with the track's." },
+          { name: 'block', type: 'boolean', default: 'false', description: 'Takes the full available width.' },
+          { name: 'name', type: 'string', default: 'generated', description: 'The form field name.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'On the control or on one SegmentedControlItem.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<SegmentedControl value={range} onValueChange={setRange} aria-label="Range">
+  <SegmentedControlItem value="day">Day</SegmentedControlItem>
+  <SegmentedControlItem value="week">Week</SegmentedControlItem>
+  <SegmentedControlItem value="month">Month</SegmentedControlItem>
+</SegmentedControl>
+
+// Icon-only segments need an aria-label
+<SegmentedControlItem value="grid" aria-label="Grid"><LayoutGrid /></SegmentedControlItem>
+
+// React Native (@bilursag/solidui-native): same API, a selection tick on each change
+<SegmentedControl value={range} onValueChange={setRange} accessibilityLabel="Range">
+  <SegmentedControlItem value="day">Day</SegmentedControlItem>
+  <SegmentedControlItem value="week" icon={CalendarIcon}>Week</SegmentedControlItem>
+</SegmentedControl>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Textarea ─────────────────────────────────────────────────────────────────
+export function TextareaSection() {
+  const [note, setNote] = React.useState('');
+  const max = 140;
+  return (
+    <Section
+      id="textarea"
+      eyebrow="Components"
+      title="Textarea"
+      description="Multi-line text with the same look as Input: a gray fill that becomes a white surface with the focus ring. With autoResize it grows with its text up to maxRows, then scrolls."
+      importLine="import { Textarea } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <DemoRow label="Default (3 lines, resizable)" className="block">
+          <Textarea aria-label="Comment" placeholder="Write a comment…" />
+        </DemoRow>
+        <DemoRow label="autoResize (2 to 6 lines)" className="block">
+          <Textarea aria-label="Message" autoResize rows={2} maxRows={6} placeholder="Type, and it grows with the text…" />
+        </DemoRow>
+        <DemoRow label="In a Field, with a counter" className="block">
+          <Field label="Delivery notes" optional hint={`${note.length} / ${max}`}>
+            <Textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={max} placeholder="Leave it with the doorman." />
+          </Field>
+        </DemoRow>
+        <DemoRow label="Error · disabled" className="grid items-start gap-4 sm:grid-cols-2">
+          <Field label="Reason" error="Tell us what went wrong.">
+            <Textarea rows={2} />
+          </Field>
+          <Field label="Locked">
+            <Textarea rows={2} disabled defaultValue="Can't be changed." />
+          </Field>
+        </DemoRow>
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'rows', type: 'number', default: '3', description: 'Height in lines (the starting height with autoResize).' },
+          { name: 'autoResize', type: 'boolean', default: 'false', description: 'Grows with the text (CSS field-sizing). Browsers without it keep the rows height and the resize handle.' },
+          { name: 'maxRows', type: 'number', default: '—', description: 'With autoResize, the most lines before it scrolls.' },
+          { name: 'invalid', type: 'boolean', default: 'false', description: 'Red ring. Inside <Field error> it turns on by itself.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Field label="Delivery notes" optional>
+  <Textarea autoResize rows={2} maxRows={6} placeholder="Leave it with the doorman." />
+</Field>
+
+// React Native: multiline TextInput that grows from rows to maxRows
+<Textarea rows={2} maxRows={6} placeholder="Leave it with the doorman." />
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Dialog ───────────────────────────────────────────────────────────────────
+/**
+ * The demo panes paint light and dark with the .light/.dark classes, so each
+ * dialog is mounted inside its own pane (container) to take that pane's colors.
+ */
+function PaneDialogs() {
+  const [pane, setPane] = React.useState<HTMLDivElement | null>(null);
+  const [name, setName] = React.useState('Weekend trip');
+  return (
+    <>
+      <div ref={setPane} className="contents" />
+      <DemoRow label="Confirm (responsive: a bottom sheet on phones)">
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="destructive"><Trash2 /> Delete list</Button>
+          </DialogTrigger>
+          <DialogContent container={pane} size="sm">
+            <DialogHeader>
+              <DialogTitle>Delete this list?</DialogTitle>
+              <DialogDescription>Its 12 items go with it. This can&apos;t be undone.</DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <DialogClose asChild><Button variant="secondary">Cancel</Button></DialogClose>
+              <DialogClose asChild><Button variant="destructive">Delete</Button></DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </DemoRow>
+      <DemoRow label='A form · placement="bottom" (a bottom sheet everywhere)'>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="surface"><Pencil /> Rename</Button>
+          </DialogTrigger>
+          <DialogContent container={pane}>
+            <DialogHeader>
+              <DialogTitle>Rename list</DialogTitle>
+              <DialogDescription>Everyone it&apos;s shared with sees the new name.</DialogDescription>
+            </DialogHeader>
+            <Field label="Name">
+              <Input value={name} onChange={(e) => setName(e.target.value)} />
+            </Field>
+            <DialogFooter>
+              <DialogClose asChild><Button variant="secondary">Cancel</Button></DialogClose>
+              <DialogClose asChild><Button>Save</Button></DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="tinted"><SlidersHorizontal /> Filters</Button>
+          </DialogTrigger>
+          <DialogContent container={pane} placement="bottom">
+            <DialogHeader>
+              <DialogTitle>Filters</DialogTitle>
+            </DialogHeader>
+            <Field label="Sort by">
+              <SegmentedControl defaultValue="new" block>
+                <SegmentedControlItem value="new">Newest</SegmentedControlItem>
+                <SegmentedControlItem value="price">Price</SegmentedControlItem>
+                <SegmentedControlItem value="rating">Rating</SegmentedControlItem>
+              </SegmentedControl>
+            </Field>
+            <label className="flex items-center justify-between gap-4">
+              <span className="text-body font-semibold">In stock only</span>
+              <Switch defaultChecked />
+            </label>
+            <DialogClose asChild><Button block size="lg">Show 48 results</Button></DialogClose>
+          </DialogContent>
+        </Dialog>
+      </DemoRow>
+    </>
+  );
+}
+
+export function DialogSection() {
+  return (
+    <Section
+      id="dialog"
+      eyebrow="Components"
+      title="Dialog"
+      description="A window over a scrim, built on Radix Dialog: focus moves in and stays there, Escape or a click on the scrim closes it, the page stops scrolling and focus returns to the trigger. By default it's a bottom sheet on phones and grows in on the spring, centered, from 640 px up."
+      importLine="import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <PaneDialogs />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'open / defaultOpen', type: 'boolean', default: 'false', description: 'On <Dialog>: controlled or uncontrolled. Pair open with onOpenChange.' },
+          { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'On <Dialog>: called when it opens or closes (trigger, Escape, scrim, DialogClose).' },
+          { name: 'placement', type: "'responsive' | 'center' | 'bottom'", default: "'responsive'", description: 'On <DialogContent>: a bottom sheet under 640 px and centered above, always centered, or always a bottom sheet.' },
+          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'On <DialogContent>: most width when centered (384, 448 or 576 px).' },
+          { name: 'showClose / closeLabel', type: 'boolean / string', default: "true / 'Close'", description: 'The round close button in the corner and its accessible name.' },
+          { name: 'container', type: 'HTMLElement | null', default: 'document.body', description: 'Where it mounts. Inside a .dark/.light area it takes that area’s colors.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Dialog open={open} onOpenChange={setOpen}>
+  <DialogTrigger asChild>
+    <Button variant="destructive">Delete list</Button>
+  </DialogTrigger>
+  <DialogContent size="sm">
+    <DialogHeader>
+      <DialogTitle>Delete this list?</DialogTitle>
+      <DialogDescription>Its 12 items go with it.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose asChild><Button variant="secondary">Cancel</Button></DialogClose>
+      <Button variant="destructive" onClick={remove}>Delete</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+
+// React Native: the same parts. A bottom sheet by default (drag it down to
+// close), placement="center" for a centered window; the back button closes it.
+<DialogTrigger asChild><Button>Filters</Button></DialogTrigger>
+`}
+      />
     </Section>
   );
 }

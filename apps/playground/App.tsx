@@ -4,10 +4,14 @@ import { Pressable, ScrollView, useColorScheme, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
-import { ArrowRightIcon, EnvelopeSimpleIcon, HeartIcon, MoonIcon, SunIcon } from 'phosphor-react-native';
+import {
+  ArrowRightIcon, EnvelopeSimpleIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon, SlidersHorizontalIcon, SunIcon, TrashIcon,
+} from 'phosphor-react-native';
 import {
   Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
   Checkbox, Field, Input, QuantityStepper, RadioGroup, RadioGroupItem, Switch, Text, ThemeProvider, createTheme, cx, type ColorScheme,
+  Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+  SegmentedControl, SegmentedControlItem, Textarea,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 
@@ -20,6 +24,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const insets = useSafeAreaInsets();
   const [saving, setSaving] = useState(false);
   const [qty, setQty] = useState(2);
+  const [range, setRange] = useState('week');
   return (
     <View className="flex-1 bg-canvas">
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
@@ -119,6 +124,75 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
 
         <Card>
           <CardHeader>
+            <CardTitle>Segmented control</CardTitle>
+            <CardDescription>The thumb slides on the spring, with a selection tick.</CardDescription>
+          </CardHeader>
+          <SegmentedControl value={range} onValueChange={setRange} accessibilityLabel="Range" block>
+            <SegmentedControlItem value="day">Day</SegmentedControlItem>
+            <SegmentedControlItem value="week">Week</SegmentedControlItem>
+            <SegmentedControlItem value="month">Month</SegmentedControlItem>
+          </SegmentedControl>
+          <View className="flex-row gap-3">
+            <SegmentedControl size="sm" defaultValue="list" accessibilityLabel="Layout">
+              <SegmentedControlItem value="list" icon={ListIcon}>List</SegmentedControlItem>
+              <SegmentedControlItem value="grid" icon={GridFourIcon}>Grid</SegmentedControlItem>
+            </SegmentedControl>
+            <SegmentedControl size="sm" shape="rounded" defaultValue="s" accessibilityLabel="Size">
+              <SegmentedControlItem value="s">S</SegmentedControlItem>
+              <SegmentedControlItem value="m">M</SegmentedControlItem>
+              <SegmentedControlItem value="l" disabled>L</SegmentedControlItem>
+            </SegmentedControl>
+          </View>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Dialog</CardTitle>
+            <CardDescription>A bottom sheet (drag it down) or a centered window.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex-row flex-wrap gap-3">
+            <Dialog>
+              <DialogTrigger>
+                <Button variant="tinted" leftIcon={SlidersHorizontalIcon}>Filters</Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Filters</DialogTitle>
+                  <DialogDescription>Narrow down the list.</DialogDescription>
+                </DialogHeader>
+                <SegmentedControl defaultValue="new" accessibilityLabel="Sort by" block>
+                  <SegmentedControlItem value="new">Newest</SegmentedControlItem>
+                  <SegmentedControlItem value="price">Price</SegmentedControlItem>
+                  <SegmentedControlItem value="rating">Rating</SegmentedControlItem>
+                </SegmentedControl>
+                <Field label="Note" optional>
+                  <Textarea rows={2} maxRows={5} placeholder="Anything else?" />
+                </Field>
+                <DialogClose>
+                  <Button block size="lg">Show 48 results</Button>
+                </DialogClose>
+              </DialogContent>
+            </Dialog>
+            <Dialog>
+              <DialogTrigger>
+                <Button variant="destructive" leftIcon={TrashIcon}>Delete list</Button>
+              </DialogTrigger>
+              <DialogContent placement="center" size="sm">
+                <DialogHeader>
+                  <DialogTitle>Delete this list?</DialogTitle>
+                  <DialogDescription>Its 12 items go with it.</DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                  <DialogClose><Button variant="secondary" block>Cancel</Button></DialogClose>
+                  <DialogClose><Button variant="destructive" block>Delete</Button></DialogClose>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
             <CardTitle>Fields</CardTitle>
           </CardHeader>
           <Field label="Email" hint="We never share it.">
@@ -126,6 +200,9 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
           </Field>
           <Field label="Promo code" optional error="This code has expired.">
             <Input defaultValue="SUMMER24" />
+          </Field>
+          <Field label="Delivery notes" optional hint="It grows from 2 to 5 lines.">
+            <Textarea rows={2} maxRows={5} placeholder="Leave it with the doorman." />
           </Field>
         </Card>
 
