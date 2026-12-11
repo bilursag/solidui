@@ -11,5 +11,13 @@ export {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, BrandGradient,
   type CardProps,
 } from './card.js';
+export {
+  SegmentedControl, SegmentedControlItem, type SegmentedControlProps, type SegmentedControlItemProps,
+} from './segmented-control.js';
+export { Textarea, type TextareaProps } from './textarea.js';
+export {
+  Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription,
+  type DialogProps, type DialogTriggerProps, type DialogContentProps,
+} from './dialog.js';
 export { cx } from './lib.js';
 export { createTheme, defaultTheme, checkContrast, type Theme, type ThemeOptions, type ColorScheme } from '@bilursag/solidui-tokens';

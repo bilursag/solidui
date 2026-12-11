@@ -2,17 +2,20 @@
 
 import * as React from 'react';
 import { Columns2, Square } from 'lucide-react';
-import { Button, cn } from '@bilursag/solidui-react';
+import { SegmentedControl, SegmentedControlItem, cn } from '@bilursag/solidui-react';
 import { ViewModeContext, type ViewMode } from './parts';
 import { InstallSection, ThemingSection } from './guides';
 import { ColorsSection, ElevationSection, MotionSection, ShapeSection, TypographySection } from './foundations';
-import { BadgeSection, ButtonSection, CardSection, CheckoutPattern, InputSection, QuantityStepperSection, SwitchSection, CheckboxSection, RadioGroupSection } from './components';
+import {
+  BadgeSection, ButtonSection, CardSection, CheckoutPattern, InputSection, QuantityStepperSection, SwitchSection, CheckboxSection, RadioGroupSection,
+  SegmentedControlSection, TextareaSection, DialogSection,
+} from './components';
 
 type NavItem = [id: string, label: string];
 const nav: { group: string; items: NavItem[] }[] = [
   { group: 'Getting started', items: [['install', 'Install'], ['theming', 'Theming']] },
   { group: 'Foundations', items: [['colors', 'Colors'], ['typography', 'Typography'], ['shape', 'Radii and heights'], ['elevation', 'Elevation'], ['motion', 'Motion']] },
-  { group: 'Components', items: [['button', 'Button'], ['input', 'Input and Field'], ['card', 'Card'], ['badge', 'Badge'], ['quantity-stepper', 'QuantityStepper'], ['switch', 'Switch'], ['checkbox', 'Checkbox'], ['radio-group', 'RadioGroup']] },
+  { group: 'Components', items: [['button', 'Button'], ['input', 'Input and Field'], ['card', 'Card'], ['badge', 'Badge'], ['quantity-stepper', 'QuantityStepper'], ['switch', 'Switch'], ['checkbox', 'Checkbox'], ['radio-group', 'RadioGroup'], ['segmented-control', 'SegmentedControl'], ['textarea', 'Textarea'], ['dialog', 'Dialog']] },
   { group: 'Patterns', items: [['checkout', 'Checkout']] },
 ];
 const allItems = nav.flatMap((g) => g.items);
@@ -40,28 +43,19 @@ function useActiveSection() {
 }
 
 function ViewModeSwitch({ mode, onChange }: { mode: ViewMode; onChange: (m: ViewMode) => void }) {
-  const options: { value: ViewMode; label: string; short: string; icon: React.ReactNode }[] = [
-    { value: 'split', label: 'Light and dark', short: 'Both', icon: <Columns2 /> },
-    { value: 'current', label: 'Current theme', short: 'Current', icon: <Square /> },
-  ];
   return (
-    <div role="radiogroup" aria-label="Demo view" className="flex rounded-pill bg-fill p-1">
-      {options.map((o) => (
-        <Button
-          key={o.value}
-          role="radio"
-          aria-checked={mode === o.value}
-          size="xs"
-          variant={mode === o.value ? 'surface' : 'ghost'}
-          className={cn('h-8', mode !== o.value && 'hover:bg-transparent')}
-          onClick={() => onChange(o.value)}
-        >
-          {o.icon}
-          <span className="sm:hidden">{o.short}</span>
-          <span className="hidden sm:inline">{o.label}</span>
-        </Button>
-      ))}
-    </div>
+    <SegmentedControl size="sm" value={mode} onValueChange={(v) => onChange(v as ViewMode)} aria-label="Demo view">
+      <SegmentedControlItem value="split">
+        <Columns2 />
+        <span className="sm:hidden">Both</span>
+        <span className="hidden sm:inline">Light and dark</span>
+      </SegmentedControlItem>
+      <SegmentedControlItem value="current">
+        <Square />
+        <span className="sm:hidden">Current</span>
+        <span className="hidden sm:inline">Current theme</span>
+      </SegmentedControlItem>
+    </SegmentedControl>
   );
 }
 
@@ -149,6 +143,9 @@ export function DocsCatalog() {
             <SwitchSection />
             <CheckboxSection />
             <RadioGroupSection />
+            <SegmentedControlSection />
+            <TextareaSection />
+            <DialogSection />
             <CheckoutPattern />
           </main>
         </div>

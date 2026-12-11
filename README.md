@@ -5,7 +5,7 @@ Soft, borderless, pill-shaped components for **React** (Tailwind CSS v4) and **R
 | Package | What it is |
 |---|---|
 | [`@bilursag/solidui-tokens`](packages/tokens) | Colors, type scale, radii, motion; `createTheme`, the contrast checker and the theme CLI |
-| [`@bilursag/solidui-react`](packages/react) | Web components: Button, Input + Field, Card, Badge, QuantityStepper, Switch, Checkbox, RadioGroup |
+| [`@bilursag/solidui-react`](packages/react) | Web components: Button, Input + Field, Card, Badge, QuantityStepper, Switch, Checkbox, RadioGroup, SegmentedControl, Textarea, Dialog |
 | [`@bilursag/solidui-native`](packages/native) | The same components for React Native, plus Text, ThemeProvider and BrandGradient |
 
 ## Web (React + Tailwind CSS v4)
@@ -45,7 +45,7 @@ export function SignUp() {
 ## React Native (Expo + NativeWind v4)
 
 ```bash
-npx expo install @bilursag/solidui-native nativewind react-native-reanimated react-native-worklets expo-haptics expo-linear-gradient expo-font
+npx expo install @bilursag/solidui-native nativewind react-native-reanimated react-native-worklets expo-haptics expo-linear-gradient expo-font react-native-safe-area-context
 npm install -D tailwindcss@^3.4
 ```
 

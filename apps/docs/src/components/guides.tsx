@@ -52,7 +52,7 @@ export function SignUp() {
         <CodeBlock
           title="Terminal"
           code={`
-npx expo install @bilursag/solidui-native nativewind react-native-reanimated react-native-worklets expo-haptics expo-linear-gradient expo-font
+npx expo install @bilursag/solidui-native nativewind react-native-reanimated react-native-worklets expo-haptics expo-linear-gradient expo-font react-native-safe-area-context
 npm install -D tailwindcss@^3.4
 `}
         />
