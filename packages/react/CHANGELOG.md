@@ -1,5 +1,16 @@
 # @bilursag/solidui-react
 
+## 0.12.0
+
+### Minor Changes
+
+- da917b0: Add Alert: a message that stays in the page. Variants: default, brand, success, warning and danger (`destructive` is an alias). Each is tinted with its color and has a mark in front: a filled circle with an i, a tick or a !. Pass `icon` for your own icon, or `null` for none. Use `AlertTitle`, `AlertDescription` and `AlertActions` inside it, and `onDismiss` adds a close button (`dismissLabel` names it). Danger alerts are announced at once (role="alert" on the web, an assertive live region on Android); the rest are announced politely.
+- c40ec55: Add Slider: pick a number, or a range with `[from, to]`, by dragging along a track. Callbacks give back the shape you passed: a number or an array. `onValueCommit` runs once when the thumb is let go. Also `min`, `max`, `step` and `minStepsBetweenThumbs`. `formatValue` gives the value as text for screen readers and for the bubble that `showValue` shows above the thumb. `thumbLabels` names each thumb of a range, and inside a Field the label names it. The white knob grows on the spring while pressed. Two sizes. On the web it's built on Radix Slider (arrow keys, Page Up/Down, Home/End, and `name` for forms); on React Native you can touch anywhere on the track, each thumb is adjustable for screen readers, and steps tick with haptics.
+
+### Patch Changes
+
+- @bilursag/solidui-tokens@0.12.0
+
 ## 0.11.0
 
 ### Minor Changes
