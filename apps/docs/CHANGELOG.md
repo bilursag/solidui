@@ -1,5 +1,13 @@
 # docs
 
+## 0.0.8
+
+### Patch Changes
+
+- Updated dependencies [becb5b0]
+  - @bilursag/solidui-react@0.5.3
+  - @bilursag/solidui-tokens@0.5.3
+
 ## 0.0.7
 
 ### Patch Changes

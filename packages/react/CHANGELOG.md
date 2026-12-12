@@ -1,5 +1,12 @@
 # @bilursag/solidui-react
 
+## 0.5.3
+
+### Patch Changes
+
+- becb5b0: The font files are now exported as `@bilursag/solidui-react/fonts/*`, so apps can preload the ones their first screen uses (for example `open-runde-latin-500.woff2`).
+  - @bilursag/solidui-tokens@0.5.3
+
 ## 0.5.2
 
 ### Patch Changes
