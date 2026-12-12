@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEFAULT_BRAND, DEFAULT_BRAND_DARK, checkContrast, contrast, createTheme, defaultTheme, mix, nativeVars, themeToCss, themeVars,
+  DEFAULT_BRAND, DEFAULT_BRAND_DARK, checkContrast, contrast, createTheme, defaultTheme, desktopMedia, mix, nativeVars, themeToCss, themeVars,
+  typeScale, webCss,
 } from '../dist/index.js';
 
 test('contrast matches known WCAG values', () => {
@@ -79,6 +80,25 @@ test('ink brands still get a visible hover and press', () => {
       const c = theme.colors[s];
       assert.ok(contrast(c.brand, c['brand-hover']) > 1.15, `${s} hover ${c.brand} → ${c['brand-hover']}`);
       assert.ok(contrast(c['brand-hover'], c['brand-press']) > 1.15, `${s} press ${c['brand-hover']} → ${c['brand-press']}`);
+    }
+  }
+});
+
+test('the web type scale steps down on a desktop and keeps the touch sizes elsewhere', () => {
+  const css = webCss();
+  const [base, desktop] = css.split(`@media ${desktopMedia}`);
+  assert.ok(desktop, 'has the desktop media query');
+  // Touch sizes in :root, read by the text-* utilities.
+  assert.match(base, /--sui-text-body: 16px;/);
+  assert.match(css, /--text-body: var\(--sui-text-body\);/);
+  // On a desktop every style with a desktop step gets it; display, title and micro keep theirs.
+  for (const [name, t] of Object.entries(typeScale)) {
+    const rule = new RegExp(`--sui-text-${name}: (\\d+)px;`);
+    if ('desktop' in t) {
+      assert.equal(Number(desktop.match(rule)?.[1]), t.desktop.size, name);
+      assert.ok(t.desktop.size < t.size, `${name} gets smaller`);
+    } else {
+      assert.doesNotMatch(desktop.split('@media')[0], rule, name);
     }
   }
 });

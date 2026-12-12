@@ -85,7 +85,16 @@ type TypeStyle = {
   weight: FontWeight;
   /** Only Montserrat titles are tightened (font.headingTracking). */
   tracking?: 'heading';
+  /** Web only: a step smaller on a desktop (desktopMedia), where the phone sizes read large. */
+  desktop?: { size: number; lineHeight: number };
 };
+
+/**
+ * Where the web scale steps down: a wide screen with a mouse or a trackpad.
+ * Phones and tablets keep the touch sizes, and inputs keep 16 px there, so iOS
+ * doesn't zoom in when they get focus. React Native always uses the touch sizes.
+ */
+export const desktopMedia = '(min-width: 48rem) and (hover: hover) and (pointer: fine)';
 
 /**
  * Semantic type scale: size and line height travel together.
@@ -94,18 +103,19 @@ type TypeStyle = {
  * Coexists with Tailwind's numeric scale; the large steps match it:
  * title = 2xl, heading = xl, body = base, label = sm.
  * `family` and `weight` are each style's default (used by <Text> on native).
+ * `desktop` is the web's smaller step for wide screens with a mouse (desktopMedia).
  */
 export const typeScale = {
   display: { size: 34, lineHeight: 40, family: 'heading', weight: 'extrabold', tracking: 'heading' },
   title: { size: 24, lineHeight: 32, family: 'heading', weight: 'bold', tracking: 'heading' },
-  heading: { size: 20, lineHeight: 28, family: 'rounded', weight: 'semibold' },
-  body: { size: 16, lineHeight: 24, family: 'rounded', weight: 'medium' },
-  'body-sm': { size: 15, lineHeight: 21, family: 'rounded', weight: 'medium' },
-  label: { size: 14, lineHeight: 20, family: 'rounded', weight: 'semibold' },
-  caption: { size: 13, lineHeight: 18, family: 'rounded', weight: 'medium' },
+  heading: { size: 20, lineHeight: 28, family: 'rounded', weight: 'semibold', desktop: { size: 18, lineHeight: 26 } },
+  body: { size: 16, lineHeight: 24, family: 'rounded', weight: 'medium', desktop: { size: 15, lineHeight: 22 } },
+  'body-sm': { size: 15, lineHeight: 21, family: 'rounded', weight: 'medium', desktop: { size: 14, lineHeight: 20 } },
+  label: { size: 14, lineHeight: 20, family: 'rounded', weight: 'semibold', desktop: { size: 13, lineHeight: 18 } },
+  caption: { size: 13, lineHeight: 18, family: 'rounded', weight: 'medium', desktop: { size: 12, lineHeight: 16 } },
   /** Counters and tiny badges. Not for running text. */
   micro: { size: 11, lineHeight: 14, family: 'rounded', weight: 'semibold' },
-  btn: { size: 17, lineHeight: 22, family: 'rounded', weight: 'semibold' },
+  btn: { size: 17, lineHeight: 22, family: 'rounded', weight: 'semibold', desktop: { size: 15, lineHeight: 20 } },
 } as const satisfies Record<string, TypeStyle>;
 export type TypeStyleName = keyof typeof typeScale;
 

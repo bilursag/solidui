@@ -4,7 +4,7 @@
  * - Native (NativeWind / Tailwind v3): "r g b" variables + a Tailwind preset.
  */
 import { isHex, rgbChannels } from './color.js';
-import { font, motion, radius, size, typeScale, type ColorScheme } from './scales.js';
+import { desktopMedia, font, motion, radius, size, typeScale, type ColorScheme } from './scales.js';
 import { colorNames, defaultTheme, type Theme } from './theme.js';
 
 export const CSS_PREFIX = '--sui-';
@@ -52,6 +52,21 @@ ${schemeVars(theme, 'light')}
 `;
 }
 
+/**
+ * The type scale as variables: the touch sizes, or only the styles that step down on a desktop.
+ * The text-* utilities read them, so one media query resizes every component.
+ */
+function typeVars(which: 'touch' | 'desktop', indent = '  ') {
+  return Object.entries(typeScale)
+    .flatMap(([k, t]) => {
+      const m = which === 'touch' ? t : 'desktop' in t ? t.desktop : undefined;
+      return m
+        ? [`${indent}${CSS_PREFIX}text-${k}: ${m.size}px;`, `${indent}${CSS_PREFIX}text-${k}--line-height: ${m.lineHeight}px;`]
+        : [];
+    })
+    .join('\n');
+}
+
 /** The complete Tailwind v4 stylesheet: theme variables + @theme + utilities. */
 export function webCss(theme: Theme = defaultTheme) {
   return `${themeToCss(theme).replace(
@@ -65,8 +80,15 @@ export function webCss(theme: Theme = defaultTheme) {
   ${CSS_PREFIX}dur-spring: ${motion.durationSpring}ms;
   ${CSS_PREFIX}press-pill: ${motion.pressScale.pill};
   ${CSS_PREFIX}press-icon: ${motion.pressScale.icon};
+${typeVars('touch')}
 `,
   )}
+/* A step smaller on a desktop: a wide screen with a mouse or a trackpad. */
+@media ${desktopMedia} {
+  :root {
+${typeVars('desktop', '    ')}
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   :root { ${CSS_PREFIX}dur-spring: 0ms; ${CSS_PREFIX}dur-fade: 0ms; ${CSS_PREFIX}dur-fast: 0ms; }
 }
@@ -84,8 +106,8 @@ ${Object.entries(size).map(([k, v]) => `  --spacing-${k}: ${v}px;`).join('\n')}
 ${Object.entries(typeScale)
   .map(([k, t]) =>
     [
-      `  --text-${k}: ${t.size}px;`,
-      `  --text-${k}--line-height: ${t.lineHeight}px;`,
+      `  --text-${k}: var(${CSS_PREFIX}text-${k});`,
+      `  --text-${k}--line-height: var(${CSS_PREFIX}text-${k}--line-height);`,
       'tracking' in t ? `  --text-${k}--letter-spacing: var(${CSS_PREFIX}tracking-heading);` : '',
     ].filter(Boolean).join('\n'),
   )

@@ -162,7 +162,7 @@ export function TypographySection() {
       id="typography"
       eyebrow="Foundations"
       title="Typography"
-      description="Montserrat for large titles (display and title), Open Runde for everything else. Each style carries its size and line height together."
+      description="Montserrat for large titles (display and title), Open Runde for everything else. Each style carries its size and line height together. On the web, text steps down one size on a desktop (a wide screen with a mouse or a trackpad); phones, tablets and React Native keep the touch sizes, and inputs keep 16 px there so iOS doesn’t zoom in."
       importLine="import { typeScale, textMetrics } from '@bilursag/solidui-tokens'"
     >
       <div className="flex flex-col overflow-hidden rounded-card bg-surface shadow-soft">
@@ -175,6 +175,11 @@ export function TypographySection() {
                 <span className="font-mono text-micro text-ink-2">
                   {t.size}/{t.lineHeight} · {t.family === 'heading' ? 'Montserrat' : 'Open Runde'} {weightNumber[t.weight]}
                 </span>
+                {'desktop' in t && (
+                  <span className="font-mono text-micro text-ink-2">
+                    desktop {t.desktop.size}/{t.desktop.lineHeight}
+                  </span>
+                )}
               </div>
               <p className={cn('min-w-0 text-ink', typeClass[name], familyClass[t.family], weightClass[t.weight])}>
                 {typeSample[name]}
