@@ -9,3 +9,4 @@ packages/native/lib/
 .DS_Store
 *.tsbuildinfo
 .vercel
+.venv/
