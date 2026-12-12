@@ -1,6 +1,6 @@
 # @bilursag/solidui-tokens
 
-Design tokens for [SolidUI](https://github.com/bilursag/solidui): colors, type scale, radii, control heights, shadows and motion, plus:
+Design tokens for [SolidUI](https://solidui.fmnzs.dev): colors, type scale, radii, control heights, shadows and motion, plus:
 
 - `createTheme({ brand })` — derives the brand palette for light and dark from one color.
 - `checkContrast(theme)` — every text/background pair with its WCAG ratio.

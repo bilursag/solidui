@@ -2,6 +2,8 @@
 
 Soft, borderless, pill-shaped components for **React** (Tailwind CSS v4) and **React Native** (NativeWind), built on one set of design tokens. Give it your brand color and it derives the rest of the palette, then checks every text/background pair against WCAG AA.
 
+**Docs, live examples and the theme builder: [solidui.fmnzs.dev](https://solidui.fmnzs.dev)**
+
 | Package | What it is |
 |---|---|
 | [`@bilursag/solidui-tokens`](packages/tokens) | Colors, type scale, radii, motion; `createTheme`, the contrast checker and the theme CLI |

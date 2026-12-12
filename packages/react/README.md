@@ -1,6 +1,6 @@
 # @bilursag/solidui-react
 
-[SolidUI](https://github.com/bilursag/solidui) for React and Tailwind CSS v4: Button, Input + Field, Card, Badge, QuantityStepper, Switch, Checkbox, RadioGroup, SegmentedControl, Textarea, Dialog, Select, Tabs and Toast. Soft surfaces, pill-shaped controls, spring motion and WCAG-checked themes.
+[SolidUI](https://solidui.fmnzs.dev) for React and Tailwind CSS v4: Button, Input + Field, Card, Badge, QuantityStepper, Switch, Checkbox, RadioGroup, SegmentedControl, Textarea, Dialog, Select, Tabs and Toast. Soft surfaces, pill-shaped controls, spring motion and WCAG-checked themes.
 
 ```bash
 npm install @bilursag/solidui-react
@@ -18,6 +18,6 @@ import { Button } from '@bilursag/solidui-react';
 <Button>Continue</Button>
 ```
 
-Re-brand with `npx @bilursag/solidui-tokens theme --brand "#0a7d5a" --out solidui-theme.css` and import that file after the styles. Full docs: https://github.com/bilursag/solidui
+Re-brand with `npx @bilursag/solidui-tokens theme --brand "#0a7d5a" --out solidui-theme.css` and import that file after the styles. Docs, live examples and the theme builder: https://solidui.fmnzs.dev
 
 MIT — see [LICENSE](LICENSE).

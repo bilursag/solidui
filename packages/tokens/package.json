@@ -44,7 +44,7 @@
     "url": "git+https://github.com/bilursag/solidui.git",
     "directory": "packages/tokens"
   },
-  "homepage": "https://github.com/bilursag/solidui#readme",
+  "homepage": "https://solidui.fmnzs.dev",
   "bugs": "https://github.com/bilursag/solidui/issues",
   "devDependencies": {
     "@types/node": "^22"
