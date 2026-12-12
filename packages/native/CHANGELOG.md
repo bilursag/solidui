@@ -1,5 +1,13 @@
 # @bilursag/solidui-native
 
+## 0.5.1
+
+### Patch Changes
+
+- 4e1a45d: The packages' homepage and READMEs now point to the docs site, https://solidui.fmnzs.dev.
+- Updated dependencies [4e1a45d]
+  - @bilursag/solidui-tokens@0.5.1
+
 ## 0.5.0
 
 ### Minor Changes

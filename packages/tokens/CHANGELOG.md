@@ -1,5 +1,11 @@
 # @bilursag/solidui-tokens
 
+## 0.5.1
+
+### Patch Changes
+
+- 4e1a45d: The packages' homepage and READMEs now point to the docs site, https://solidui.fmnzs.dev.
+
 ## 0.5.0
 
 ## 0.4.0
