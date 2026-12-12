@@ -21,7 +21,7 @@ import {
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator,
   Kbd, useShortcut, Spinner, Skeleton, SkeletonText,
   Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger,
-  Accordion, AccordionContent, AccordionItem, AccordionTrigger,
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger, Progress,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -555,6 +555,116 @@ export function SkeletonSection() {
 // React Native: the same parts; mark the region with accessibilityState={{ busy: true }}
 <Skeleton shape="circle" className="size-10" />
 <SkeletonText lines={2} />
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Progress ─────────────────────────────────────────────────────────────────
+function ProgressDemo() {
+  const total = 12;
+  const [done, setDone] = React.useState(5);
+  const [running, setRunning] = React.useState(false);
+  React.useEffect(() => {
+    if (!running) return;
+    const t = setInterval(() => {
+      setDone((d) => {
+        if (d + 1 >= total) setRunning(false);
+        return Math.min(d + 1, total);
+      });
+    }, 450);
+    return () => clearInterval(t);
+  }, [running]);
+  return (
+    <>
+      <DemoRow label="With a label and the value; the bar fills on the spring">
+        <div className="flex w-full max-w-md flex-col gap-4">
+          <Progress
+            value={done}
+            max={total}
+            label={done === total ? 'Photos uploaded' : 'Uploading photos'}
+            showValue
+            formatValue={(v, max) => `${v} of ${max}`}
+            tone={done === total ? 'success' : 'brand'}
+          />
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              disabled={running}
+              onClick={() => {
+                if (done === total) setDone(0);
+                setRunning(true);
+              }}
+            >
+              {done === total ? 'Upload again' : 'Upload'}
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => { setRunning(false); setDone(0); }}>
+              Reset
+            </Button>
+          </div>
+        </div>
+      </DemoRow>
+      <DemoRow label="Without a value: indeterminate, a segment sweeps across">
+        <Progress aria-label="Loading your library" className="max-w-md" />
+      </DemoRow>
+      <DemoRow label="size: sm (4 px), md (8 px), lg (12 px)">
+        <div className="flex w-full max-w-md flex-col gap-4">
+          <Progress value={30} size="sm" aria-label="Small" />
+          <Progress value={55} aria-label="Medium" />
+          <Progress value={80} size="lg" aria-label="Large" />
+        </div>
+      </DemoRow>
+      <DemoRow label="tone: brand, success, warning, danger">
+        <div className="flex w-full max-w-md flex-col gap-4">
+          <Progress value={40} label="Profile" showValue />
+          <Progress value={100} tone="success" label="Backup" showValue formatValue={() => 'Done'} />
+          <Progress value={86} tone="warning" label="Storage" showValue formatValue={(v) => `${(v / 10).toFixed(1)} of 10 GB`} />
+          <Progress value={97} tone="danger" label="Monthly quota" showValue />
+        </div>
+      </DemoRow>
+    </>
+  );
+}
+
+export function ProgressSection() {
+  return (
+    <Section
+      id="progress"
+      eyebrow="Components"
+      title="Progress"
+      description="How far a task has got: an upload, a setup, the steps of an onboarding. The bar fills on the spring as the value changes. Without a value it’s indeterminate and a segment sweeps across, more slowly under reduced motion. Screen readers hear a progress bar with its value, as a percentage or as your own text (“5 of 12”). For a short wait in a small space, use Spinner."
+      importLine="import { Progress } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <ProgressDemo />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'value', type: 'number | null', default: '—', description: 'From 0 to max. Left out or null, it’s indeterminate.' },
+          { name: 'max', type: 'number', default: '100', description: 'The value when it’s complete.' },
+          { name: 'label', type: 'ReactNode (string on React Native)', default: '—', description: 'A label above the bar. It also names the bar; without one, pass aria-label (accessibilityLabel on React Native).' },
+          { name: 'showValue', type: 'boolean', default: 'false', description: 'Shows the value at the end of the label row.' },
+          { name: 'formatValue', type: '(value, max) => string', default: 'a percentage', description: 'The value as text, shown with showValue and read by screen readers: “5 of 12”, “2.4 of 10 GB”.' },
+          { name: 'tone', type: "'brand' | 'success' | 'warning' | 'danger'", default: "'brand'", description: 'The bar’s color.' },
+          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: '4, 8 or 12 px tall.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Progress
+  value={uploaded}
+  max={files.length}
+  label="Uploading photos"
+  showValue
+  formatValue={(v, max) => \`\${v} of \${max}\`}
+/>
+
+// Indeterminate: no value
+<Progress aria-label="Loading your library" />
+
+// React Native: the same props (accessibilityLabel instead of aria-label)
+<Progress value={uploaded} max={files.length} label="Uploading photos" showValue />
 `}
       />
     </Section>

@@ -225,6 +225,55 @@
  },
  {
   "kind": "prop",
+  "page": "progress",
+  "anchor": "progress-prop-value",
+  "title": "value",
+  "text": "From 0 to max. Left out or null, it’s indeterminate."
+ },
+ {
+  "kind": "prop",
+  "page": "progress",
+  "anchor": "progress-prop-max",
+  "title": "max",
+  "text": "The value when it’s complete."
+ },
+ {
+  "kind": "prop",
+  "page": "progress",
+  "anchor": "progress-prop-label",
+  "title": "label",
+  "text": "A label above the bar. It also names the bar; without one, pass aria-label (accessibilityLabel on React Native)."
+ },
+ {
+  "kind": "prop",
+  "page": "progress",
+  "anchor": "progress-prop-showvalue",
+  "title": "showValue",
+  "text": "Shows the value at the end of the label row."
+ },
+ {
+  "kind": "prop",
+  "page": "progress",
+  "anchor": "progress-prop-formatvalue",
+  "title": "formatValue",
+  "text": "The value as text, shown with showValue and read by screen readers: “5 of 12”, “2.4 of 10 GB”."
+ },
+ {
+  "kind": "prop",
+  "page": "progress",
+  "anchor": "progress-prop-tone",
+  "title": "tone",
+  "text": "The bar’s color."
+ },
+ {
+  "kind": "prop",
+  "page": "progress",
+  "anchor": "progress-prop-size",
+  "title": "size",
+  "text": "4, 8 or 12 px tall."
+ },
+ {
+  "kind": "prop",
   "page": "avatar",
   "anchor": "avatar-prop-src",
   "title": "src",

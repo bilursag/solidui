@@ -20,7 +20,7 @@ import {
   CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, Kbd, useTheme,
   Spinner, Skeleton, SkeletonText,
   Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger,
-  Accordion, AccordionContent, AccordionItem, AccordionTrigger,
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger, Progress,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -51,6 +51,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [sort, setSort] = useState('new');
   const [screen, setScreen] = useState('inbox');
   const [section, setSection] = useState('orders');
+  const [uploaded, setUploaded] = useState(5);
   const [palette, setPalette] = useState(false);
   const { colors } = useTheme();
   const run = (what: string) => {
@@ -211,6 +212,29 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 </PopoverClose>
               </PopoverContent>
             </Popover>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Progress</CardTitle>
+            <CardDescription>Fills on the spring; without a value a segment sweeps across.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Progress
+              value={uploaded}
+              max={12}
+              label="Uploading photos"
+              showValue
+              formatValue={(v, max) => `${v} of ${max}`}
+              tone={uploaded === 12 ? 'success' : 'brand'}
+            />
+            <View className="flex-row gap-2">
+              <Button size="sm" onPress={() => setUploaded((u) => Math.min(u + 3, 12))}>Add 3</Button>
+              <Button size="sm" variant="ghost" onPress={() => setUploaded(0)}>Reset</Button>
+            </View>
+            <Progress accessibilityLabel="Loading" />
+            <Progress value={86} tone="warning" size="sm" label="Storage" showValue />
           </CardContent>
         </Card>
 

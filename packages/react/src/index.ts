@@ -63,3 +63,4 @@ export {
   Accordion, AccordionItem, AccordionTrigger, AccordionContent,
   type AccordionProps, type AccordionTriggerProps,
 } from './accordion.js';
+export { Progress, progressVariants, type ProgressProps } from './progress.js';

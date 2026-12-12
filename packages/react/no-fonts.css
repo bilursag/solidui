@@ -86,6 +86,15 @@
     to { height: 0; opacity: 0; }
   }
 
+  /* Progress without a value: a segment (2/5 of the track) sweeps from off the left
+     edge to off the right one. */
+  --animate-sui-progress-sweep: sui-progress-sweep 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @keyframes sui-progress-sweep {
+    from { translate: -100% 0; }
+    to { translate: 250% 0; }
+  }
+
   /* Select's list grows in from the trigger on the spring and fades out quickly. */
   --animate-sui-popover-in: sui-popover-in var(--sui-dur-spring) var(--sui-ease-spring) both;
   --animate-sui-popover-out: sui-popover-out var(--sui-dur-fast) var(--sui-ease-fade) both;
