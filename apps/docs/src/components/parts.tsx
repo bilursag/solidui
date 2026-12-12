@@ -56,7 +56,14 @@ export function Subsection({ title, description, children }: { title: string; de
  * Renders `children` twice, under the `.light` and `.dark` classes from the
  * tokens (they redefine the --sui-* variables), without touching the page theme.
  */
-export function Showcase({ children, className }: { children: React.ReactNode; className?: string }) {
+export function Showcase({
+  children, className, stacked,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  /** Light above dark at full width, instead of side by side (for wide demos such as a navbar). */
+  stacked?: boolean;
+}) {
   const mode = React.useContext(ViewModeContext);
   const pane = (scheme?: 'light' | 'dark') => (
     <div
@@ -76,7 +83,7 @@ export function Showcase({ children, className }: { children: React.ReactNode; c
   );
   if (mode === 'current') return pane();
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className={cn('grid gap-4', !stacked && 'lg:grid-cols-2')}>
       {pane('light')}
       {pane('dark')}
     </div>

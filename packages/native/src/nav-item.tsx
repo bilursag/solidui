@@ -9,6 +9,13 @@ const sizeClass = { sm: 'h-control-xs px-3', md: 'min-h-11 px-3 py-2' } as const
 const iconSize = { sm: 16, md: 20 } as const;
 const labelVariant = { sm: 'label', md: 'body' } as const;
 
+/**
+ * Set by the Navbar: the size NavItems take when they don't set one (sm in the
+ * bar, md in the menu drawer), and what to do after a press (close the drawer).
+ * Internal; not exported from the package.
+ */
+export const NavItemContext = React.createContext<{ size?: 'sm' | 'md'; onNavigate?: () => void }>({});
+
 export interface NavItemProps extends Omit<PressableProps, 'children'> {
   /** The label. */
   children: string;
@@ -36,8 +43,10 @@ export const NavItem: React.ForwardRefExoticComponent<NavItemProps & React.RefAt
   NavItemRef,
   NavItemProps
 >(
-  ({ children, active, icon: Icon, badge, size = 'md', shape = 'rounded', disabled, className, ...props }, ref) => {
+  ({ children, active, icon: Icon, badge, size: sizeProp, shape = 'rounded', disabled, className, onPress, ...props }, ref) => {
     const { colors } = useTheme();
+    const ctx = React.useContext(NavItemContext);
+    const size = sizeProp ?? ctx.size ?? 'md';
     const showBadge = badge !== undefined && badge !== null && badge !== false;
     return (
       <Pressable
@@ -45,6 +54,10 @@ export const NavItem: React.ForwardRefExoticComponent<NavItemProps & React.RefAt
         accessibilityRole="link"
         accessibilityState={{ selected: !!active, disabled: !!disabled }}
         disabled={disabled}
+        onPress={(e) => {
+          onPress?.(e);
+          ctx.onNavigate?.();
+        }}
         className={cx(
           'flex-row items-center gap-2.5',
           sizeClass[size],

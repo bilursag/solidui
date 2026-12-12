@@ -33,6 +33,10 @@ export {
   type DropdownMenuCheckboxItemProps, type DropdownMenuRadioItemProps,
 } from './dropdown-menu.js';
 export { NavItem, navItemVariants, type NavItemProps } from './nav-item.js';
+export {
+  Navbar, NavbarBrand, NavbarLinks, NavbarActions, NavbarMenu,
+  type NavbarProps, type NavbarBrandProps, type NavbarLinksProps, type NavbarMenuProps,
+} from './navbar.js';
 export { Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps, type TabsListProps } from './tabs.js';
 export { Kbd, useShortcut, useIsApple, matchesShortcut, type KbdProps, type UseShortcutOptions } from './kbd.js';
 export {

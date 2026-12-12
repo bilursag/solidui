@@ -694,6 +694,83 @@
  },
  {
   "kind": "prop",
+  "page": "navbar",
+  "anchor": "navbar-prop-collapse",
+  "title": "collapse",
+  "text": "On <Navbar>: below which width of the navbar the links fold into the menu: 640, 768 or 1024 px."
+ },
+ {
+  "kind": "prop",
+  "page": "navbar",
+  "anchor": "navbar-prop-sticky",
+  "title": "sticky",
+  "text": "On <Navbar>: stays at the top while the page scrolls, on the canvas color, slightly see-through and blurred."
+ },
+ {
+  "kind": "prop",
+  "page": "navbar",
+  "anchor": "navbar-prop-containerclassname",
+  "title": "containerClassName",
+  "text": "On <Navbar>: classes for the inner row (most width 1280 px, 64 px tall, centered)."
+ },
+ {
+  "kind": "prop",
+  "page": "navbar",
+  "anchor": "navbar-prop-aschild",
+  "title": "asChild",
+  "text": "On <NavbarBrand>: renders your router’s Link with the brand’s styles."
+ },
+ {
+  "kind": "prop",
+  "page": "navbar",
+  "anchor": "navbar-prop-navbarlinks",
+  "title": "NavbarLinks",
+  "text": "NavItems in a row of size sm in the bar, or a column of size md inside NavbarMenu. Give it an aria-label."
+ },
+ {
+  "kind": "prop",
+  "page": "navbar",
+  "anchor": "navbar-prop-navbaractions",
+  "title": "NavbarActions",
+  "text": "The buttons on the right. It stays in the bar at every width."
+ },
+ {
+  "kind": "prop",
+  "page": "navbar",
+  "anchor": "navbar-prop-side-size",
+  "title": "side / size",
+  "text": "On <NavbarMenu>: the edge the drawer comes from and its width (320, 384 or 448 px)."
+ },
+ {
+  "kind": "prop",
+  "page": "navbar",
+  "anchor": "navbar-prop-title-description",
+  "title": "title / description",
+  "text": "On <NavbarMenu>: the drawer’s heading and a line under it."
+ },
+ {
+  "kind": "prop",
+  "page": "navbar",
+  "anchor": "navbar-prop-label-closelabel",
+  "title": "label / closeLabel",
+  "text": "On <NavbarMenu>: the accessible names of the menu and close buttons; translate them here."
+ },
+ {
+  "kind": "prop",
+  "page": "navbar",
+  "anchor": "navbar-prop-open-onopenchange",
+  "title": "open / onOpenChange",
+  "text": "On <NavbarMenu>: controlled state, if you need it."
+ },
+ {
+  "kind": "prop",
+  "page": "navbar",
+  "anchor": "navbar-prop-container",
+  "title": "container",
+  "text": "On <NavbarMenu>: where the drawer mounts, as on DialogContent."
+ },
+ {
+  "kind": "prop",
   "page": "toast",
   "anchor": "toast-prop-title-description",
   "title": "title / description",

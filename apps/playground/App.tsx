@@ -13,7 +13,7 @@ import {
   Avatar, AvatarGroup, Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
   Checkbox, Field, Input, QuantityStepper, RadioGroup, RadioGroupItem, Switch, Text, ThemeProvider, createTheme, cx, type ColorScheme,
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
-  SegmentedControl, SegmentedControlItem, Textarea, NavItem,
+  SegmentedControl, SegmentedControlItem, Textarea, NavItem, Navbar, NavbarActions, NavbarBrand, NavbarLinks, NavbarMenu,
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem,
   DropdownMenuSeparator, DropdownMenuTrigger,
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Tabs, TabsContent, TabsList, TabsTrigger, Toaster, toast,
@@ -34,12 +34,21 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [country, setCountry] = useState<string | undefined>(undefined);
   const [sort, setSort] = useState('new');
   const [screen, setScreen] = useState('inbox');
+  const [section, setSection] = useState('orders');
   const [palette, setPalette] = useState(false);
   const { colors } = useTheme();
   const run = (what: string) => {
     setPalette(false);
     toast({ title: what });
   };
+  // Written once: a row in the bar when it's wide, a column in the menu drawer.
+  const navLinks = (
+    <NavbarLinks>
+      <NavItem icon={GridFourIcon} active={section === 'overview'} onPress={() => setSection('overview')}>Overview</NavItem>
+      <NavItem icon={ReceiptIcon} badge={4} active={section === 'orders'} onPress={() => setSection('orders')}>Orders</NavItem>
+      <NavItem icon={UsersIcon} active={section === 'customers'} onPress={() => setSection('customers')}>Customers</NavItem>
+    </NavbarLinks>
+  );
   const icon = (Icon: typeof PlusIcon) => <Icon size={20} color={colors['ink-2']} />;
   return (
     <View className="flex-1 bg-canvas">
@@ -360,6 +369,38 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
               </DropdownMenuContent>
             </DropdownMenu>
           </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Navbar</CardTitle>
+            <CardDescription>On a phone the links fold into the menu; tap a link to go there and close it.</CardDescription>
+          </CardHeader>
+          <View className="-mx-6 overflow-hidden">
+            <Navbar safeArea={false} className="bg-surface">
+              <NavbarBrand
+                logo={
+                  <View className="h-8 w-8 items-center justify-center rounded-item bg-brand">
+                    <PackageIcon size={16} color={colors['on-brand']} />
+                  </View>
+                }
+              >
+                Acme
+              </NavbarBrand>
+              {navLinks}
+              <NavbarActions>
+                <Button variant="ghost" size="icon-sm" icon={MagnifyingGlassIcon} accessibilityLabel="Search" />
+                <Avatar size="sm" name="Ana Pérez" />
+              </NavbarActions>
+              <NavbarMenu title="Acme" description="Signed in as ana@acme.com">
+                {navLinks}
+                <DialogFooter>
+                  <DialogClose><Button variant="secondary" block>Sign out</Button></DialogClose>
+                </DialogFooter>
+              </NavbarMenu>
+            </Navbar>
+          </View>
+          <Text variant="body-sm">Current section: {section}</Text>
         </Card>
 
         <Card>
