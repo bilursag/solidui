@@ -67,3 +67,6 @@ export {
 } from './accordion.js';
 export { Progress, type ProgressProps } from './progress.js';
 export { Slider, type SliderProps } from './slider.js';
+export {
+  Alert, AlertTitle, AlertDescription, AlertActions, type AlertProps, type AlertTextProps,
+} from './alert.js';

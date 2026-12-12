@@ -1247,6 +1247,48 @@
  },
  {
   "kind": "prop",
+  "page": "alert",
+  "anchor": "alert-prop-variant",
+  "title": "variant",
+  "text": "The tint and the mark. destructive is an alias of danger."
+ },
+ {
+  "kind": "prop",
+  "page": "alert",
+  "anchor": "alert-prop-icon",
+  "title": "icon",
+  "text": "Your own icon instead of the mark, or null for none. On React Native, an icon component."
+ },
+ {
+  "kind": "prop",
+  "page": "alert",
+  "anchor": "alert-prop-ondismiss",
+  "title": "onDismiss",
+  "text": "Shows a close button in the corner that calls it. On React Native, onDismiss too."
+ },
+ {
+  "kind": "prop",
+  "page": "alert",
+  "anchor": "alert-prop-dismisslabel",
+  "title": "dismissLabel",
+  "text": "The close button’s name for screen readers."
+ },
+ {
+  "kind": "prop",
+  "page": "alert",
+  "anchor": "alert-prop-alerttitle-alertdescription",
+  "title": "AlertTitle / AlertDescription",
+  "text": "The title in semibold and the text under it. Links in the description are underlined."
+ },
+ {
+  "kind": "prop",
+  "page": "alert",
+  "anchor": "alert-prop-alertactions",
+  "title": "AlertActions",
+  "text": "A row of buttons under the description; xs or sm Buttons fit best."
+ },
+ {
+  "kind": "prop",
   "page": "toast",
   "anchor": "toast-prop-title-description",
   "title": "title / description",

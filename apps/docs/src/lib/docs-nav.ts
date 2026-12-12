@@ -102,6 +102,7 @@ export const docsNav: DocsGroup[] = [
       component('sidebar', 'Sidebar', 'A column of navigation beside the page for apps and dashboards: it folds away, and becomes a drawer on narrow screens. Web only.'),
       component('command', 'Command', 'A search field over a list of places and actions, filtered as you type and run with the arrow keys and Enter. In a dialog, it is the ⌘K palette.'),
       component('kbd', 'Kbd', 'Keyboard keys and shortcuts as hints: mod+k becomes ⌘ K on a Mac and Ctrl K elsewhere. useShortcut binds them.'),
+      component('alert', 'Alert', 'A message that stays in the page: info, success, warning or danger, with a title, a description, actions and an optional close button.'),
       component('toast', 'Toast', 'Toast notifications built on Radix Toast: success, error and action toasts that stack, swipe away, pause while hovered and reach screen readers.'),
     ],
   },
