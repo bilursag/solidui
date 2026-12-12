@@ -20,6 +20,19 @@ import {
   CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, Kbd, useTheme,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
+import Svg, { G, Path } from 'react-native-svg';
+
+/** The two capsules of the SolidUI "S" (brand/isotipo.svg), in the color given. */
+function SolidUIMark({ size, color }: { size: number; color: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 343 343" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <G transform="translate(-86 -253)" fill={color}>
+        <Path d="M218 449 C173 446 141 421 141 382 C141 355 157 334 182 322 L320 264 C346 253 373 265 384 290 C396 317 383 342 357 353 L229 403 C207 412 198 433 218 449 Z" />
+        <Path d="M310 391 C357 398 388 423 388 461 C388 489 370 511 344 522 L195 584 C168 595 140 582 130 558 C118 532 132 504 158 493 L294 439 C317 430 331 407 310 391 Z" />
+      </G>
+    </Svg>
+  );
+}
 
 // SolidUI's ink first (the default theme), then a few brand colors.
 const brands = ['#181b1d', '#0053cc', '#0a7d5a', '#e11d48', '#f59e0b'];
@@ -219,8 +232,8 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
               </DialogTrigger>
               <DialogContent placement="left" size="sm">
                 <DialogHeader>
-                  <DialogTitle>Acme</DialogTitle>
-                  <DialogDescription>Signed in as maria@acme.com</DialogDescription>
+                  <DialogTitle>SolidUI</DialogTitle>
+                  <DialogDescription>Signed in as maria@example.com</DialogDescription>
                 </DialogHeader>
                 <View className="-mx-2 gap-1">
                   <DialogClose><Button variant="ghost" shape="rounded" block leftIcon={GridFourIcon}>Dashboard</Button></DialogClose>
@@ -379,20 +392,16 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
           <View className="-mx-6 overflow-hidden">
             <Navbar safeArea={false} className="bg-surface">
               <NavbarBrand
-                logo={
-                  <View className="h-8 w-8 items-center justify-center rounded-item bg-brand">
-                    <PackageIcon size={16} color={colors['on-brand']} />
-                  </View>
-                }
+                logo={<SolidUIMark size={28} color={colors.ink} />}
               >
-                Acme
+                SolidUI
               </NavbarBrand>
               {navLinks}
               <NavbarActions>
                 <Button variant="ghost" size="icon-sm" icon={MagnifyingGlassIcon} accessibilityLabel="Search" />
                 <Avatar size="sm" name="Ana Pérez" />
               </NavbarActions>
-              <NavbarMenu title="Acme" description="Signed in as ana@acme.com">
+              <NavbarMenu title="SolidUI" description="Signed in as ana@example.com">
                 {navLinks}
                 <DialogFooter>
                   <DialogClose><Button variant="secondary" block>Sign out</Button></DialogClose>

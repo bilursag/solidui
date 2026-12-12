@@ -21,6 +21,7 @@ import {
   Kbd, useShortcut,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
+import { Mark } from './site-header';
 import { DemoRow, PropsTable, Section, Showcase } from './parts';
 
 // ── Button ───────────────────────────────────────────────────────────────────
@@ -940,8 +941,8 @@ function PaneDialogs() {
           </DialogTrigger>
           <DialogContent container={pane} placement="left" size="sm">
             <DialogHeader>
-              <DialogTitle>Acme</DialogTitle>
-              <DialogDescription>Signed in as maria@acme.com</DialogDescription>
+              <DialogTitle>SolidUI</DialogTitle>
+              <DialogDescription>Signed in as maria@example.com</DialogDescription>
             </DialogHeader>
             <nav className="-mx-2 flex flex-col gap-1" aria-label="Main">
               {[
@@ -1192,7 +1193,7 @@ function PaneMenus() {
             <Button variant="surface"><User /> María <ChevronDown /></Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent container={pane} align="start">
-            <DropdownMenuLabel>maria@acme.com</DropdownMenuLabel>
+            <DropdownMenuLabel>maria@example.com</DropdownMenuLabel>
             <DropdownMenuItem leading={<User />}>Profile</DropdownMenuItem>
             <DropdownMenuItem leading={<Settings />} shortcut="⌘,">Settings</DropdownMenuItem>
             <DropdownMenuSeparator />
@@ -1497,10 +1498,8 @@ function DemoNavbar({ pane }: { pane: HTMLDivElement | null }) {
   return (
     <Navbar sticky={false} className="bg-transparent backdrop-blur-none" containerClassName="h-14 px-3 @min-[40rem]/navbar:px-4">
       <NavbarBrand href="#" onClick={(e) => e.preventDefault()}>
-        <span className="flex size-8 items-center justify-center rounded-item bg-brand text-on-brand">
-          <Package className="size-4" />
-        </span>
-        Acme
+        <Mark className="size-7" />
+        SolidUI
       </NavbarBrand>
       {links}
       <NavbarActions>
@@ -1509,7 +1508,7 @@ function DemoNavbar({ pane }: { pane: HTMLDivElement | null }) {
         </Button>
         <Avatar size="sm" name={people[0].name} src={people[0].src} />
       </NavbarActions>
-      <NavbarMenu container={pane} title="Acme" description="Signed in as ana@acme.com">
+      <NavbarMenu container={pane} title="SolidUI" description="Signed in as ana@example.com">
         {links}
         <DialogFooter>
           <DialogClose asChild>
@@ -1634,10 +1633,8 @@ function DemoSidebarApp({ pane }: { pane: HTMLDivElement | null }) {
     <SidebarLayout className="h-[34rem]">
       <Sidebar container={pane} className="h-full" size="sm">
         <SidebarHeader>
-          <span className="flex size-8 items-center justify-center rounded-item bg-brand text-on-brand">
-            <Package className="size-4" />
-          </span>
-          Acme
+          <Mark className="size-7" />
+          SolidUI
         </SidebarHeader>
         <SidebarContent aria-label="Demo">
           <SidebarGroup>
