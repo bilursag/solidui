@@ -4,7 +4,7 @@ import * as React from 'react';
 import {
   AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Calendar, Car, ChevronDown, Copy, Ellipsis, Eye, EyeOff, Folder, Footprints, Globe, Heart,
   Inbox, LayoutGrid, List, LogOut, Mail, Menu, Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2, User, Users,
-  Archive, FileDown, Package, Receipt, Send, UserPlus,
+  Archive, FileDown, Package, Receipt, Send, UserPlus, Bold, Italic, Underline, Link2,
 } from 'lucide-react';
 import {
   Avatar, AvatarGroup, Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
@@ -15,6 +15,7 @@ import {
   Tabs, TabsContent, TabsList, TabsTrigger, toast, NavItem,
   Navbar, NavbarActions, NavbarBrand, NavbarLinks, NavbarMenu,
   SidebarLayout, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarFooter, SidebarInset, SidebarTrigger,
+  Tooltip, TooltipContent, TooltipProvider, TooltipTrigger,
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator,
@@ -1746,6 +1747,121 @@ export function SidebarSection() {
 // ⌘B to fold it, with Kbd's useShortcut
 const { toggle } = useSidebar();
 useShortcut('mod+b', toggle);
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Tooltip ──────────────────────────────────────────────────────────────────
+const formatting = [
+  { label: 'Bold', keys: '⌘B', icon: Bold },
+  { label: 'Italic', keys: '⌘I', icon: Italic },
+  { label: 'Underline', keys: '⌘U', icon: Underline },
+  { label: 'Link', keys: '⌘K', icon: Link2 },
+];
+
+/** Each tooltip mounts in the pane (container) to take the pane's colors. */
+function TooltipDemos() {
+  const [pane, setPane] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <>
+      <div ref={setPane} className="contents" />
+      <DemoRow label="A toolbar in a TooltipProvider: once one is open, the next opens at once">
+        <TooltipProvider>
+          <div role="toolbar" aria-label="Formatting" className="flex gap-1 rounded-pill bg-surface p-1 shadow-soft">
+            {formatting.map(({ label, keys, icon: Icon }) => (
+              <Tooltip key={label}>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="icon-sm" aria-label={label}>
+                    <Icon />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent container={pane}>
+                  {label} <span className="ml-1 opacity-60">{keys}</span>
+                </TooltipContent>
+              </Tooltip>
+            ))}
+          </div>
+        </TooltipProvider>
+      </DemoRow>
+      <DemoRow label="side: top (default), right, bottom, left">
+        {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
+          <Tooltip key={side}>
+            <TooltipTrigger asChild>
+              <Button variant="secondary" size="sm">{side}</Button>
+            </TooltipTrigger>
+            <TooltipContent container={pane} side={side}>
+              On the {side}
+            </TooltipContent>
+          </Tooltip>
+        ))}
+      </DemoRow>
+      <DemoRow label="On anything focusable: it opens with the keyboard too">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button variant="ghost" size="icon-sm" aria-label="Copy link">
+              <Copy />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent container={pane}>Copy link</TooltipContent>
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Badge variant="outline" tabIndex={0}>Beta</Badge>
+          </TooltipTrigger>
+          <TooltipContent container={pane} className="max-w-56">
+            Still changing. Tell us what you think before it settles.
+          </TooltipContent>
+        </Tooltip>
+      </DemoRow>
+    </>
+  );
+}
+
+export function TooltipSection() {
+  return (
+    <Section
+      id="tooltip"
+      eyebrow="Components"
+      title="Tooltip"
+      description="A short label over an element while it’s hovered or focused, built on Radix Tooltip: it waits a moment, follows the keyboard, closes with Escape and is announced as the element’s description. Use it to name icon-only buttons, never for something essential: touch screens don’t hover. On React Native it shows on a long press."
+      importLine="import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <TooltipDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'side / align', type: "'top' | 'right' | 'bottom' | 'left' / 'start' | 'center' | 'end'", default: "'top' / 'center'", description: 'On <TooltipContent>: where it opens. It flips when there’s no room. On React Native, top or bottom.' },
+          { name: 'sideOffset', type: 'number', default: '6', description: 'On <TooltipContent>: the gap to the trigger, in px.' },
+          { name: 'container', type: 'HTMLElement | null', default: 'document.body', description: 'On <TooltipContent>: where it mounts. Inside a .dark/.light area it takes that area’s colors.' },
+          { name: 'delayDuration', type: 'number', default: '300', description: 'On <Tooltip> or <TooltipProvider>: how long the pointer rests before it opens, in ms.' },
+          { name: 'open / onOpenChange', type: 'boolean / (open) => void', default: '—', description: 'On <Tooltip>: controlled state.' },
+          { name: 'TooltipProvider', type: 'component', default: 'optional', description: 'Around a toolbar or the app: its tooltips share the delay, so the next one opens at once.' },
+          { name: 'duration', type: 'number', default: '1500', description: 'React Native, on <TooltipContent>: how long it stays after the long press. A tap closes it sooner.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Tooltip>
+  <TooltipTrigger asChild>
+    <Button variant="ghost" size="icon-sm" aria-label="Copy link"><Copy /></Button>
+  </TooltipTrigger>
+  <TooltipContent>Copy link</TooltipContent>
+</Tooltip>
+
+// A toolbar: the tooltips share the delay
+<TooltipProvider>…</TooltipProvider>
+
+// React Native: the same parts. It shows on a long press (with a light haptic),
+// and a text tooltip becomes the trigger's accessibilityHint.
+<Tooltip>
+  <TooltipTrigger>
+    <Button variant="ghost" size="icon-sm" icon={CopyIcon} accessibilityLabel="Copy link" onPress={copy} />
+  </TooltipTrigger>
+  <TooltipContent>Copy link</TooltipContent>
+</Tooltip>
 `}
       />
     </Section>

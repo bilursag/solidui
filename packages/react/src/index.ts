@@ -49,3 +49,7 @@ export {
   type CommandProps, type CommandInputProps, type CommandGroupProps, type CommandItemProps,
   type CommandSeparatorProps, type CommandDialogProps,
 } from './command.js';
+export {
+  Tooltip, TooltipProvider, TooltipTrigger, TooltipContent,
+  type TooltipProps, type TooltipProviderProps, type TooltipContentProps,
+} from './tooltip.js';

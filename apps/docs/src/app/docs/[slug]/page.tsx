@@ -5,7 +5,7 @@ import { docsPages, findDocsPage } from '@/lib/docs-nav';
 import { InstallSection, ThemingSection } from '@/components/guides';
 import { ColorsSection, ElevationSection, MotionSection, ShapeSection, TypographySection } from '@/components/foundations';
 import {
-  AvatarSection, BadgeSection, ButtonSection, CardSection, CheckboxSection, CheckoutPattern, DialogSection, DropdownMenuSection, InputSection, NavItemSection, NavbarSection, SidebarSection, QuantityStepperSection,
+  AvatarSection, BadgeSection, ButtonSection, CardSection, CheckboxSection, CheckoutPattern, DialogSection, DropdownMenuSection, InputSection, NavItemSection, NavbarSection, SidebarSection, TooltipSection, QuantityStepperSection,
   RadioGroupSection, SegmentedControlSection, SelectSection, SwitchSection, TabsSection, TextareaSection, ToastSection,
   CommandSection, KbdSection,
 } from '@/components/components';
@@ -36,6 +36,7 @@ const sections: Record<string, React.ComponentType> = {
   'nav-item': NavItemSection,
   navbar: NavbarSection,
   sidebar: SidebarSection,
+  tooltip: TooltipSection,
   command: CommandSection,
   kbd: KbdSection,
   toast: ToastSection,

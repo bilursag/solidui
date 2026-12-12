@@ -841,6 +841,55 @@
  },
  {
   "kind": "prop",
+  "page": "tooltip",
+  "anchor": "tooltip-prop-side-align",
+  "title": "side / align",
+  "text": "On <TooltipContent>: where it opens. It flips when there’s no room. On React Native, top or bottom."
+ },
+ {
+  "kind": "prop",
+  "page": "tooltip",
+  "anchor": "tooltip-prop-sideoffset",
+  "title": "sideOffset",
+  "text": "On <TooltipContent>: the gap to the trigger, in px."
+ },
+ {
+  "kind": "prop",
+  "page": "tooltip",
+  "anchor": "tooltip-prop-container",
+  "title": "container",
+  "text": "On <TooltipContent>: where it mounts. Inside a .dark/.light area it takes that area’s colors."
+ },
+ {
+  "kind": "prop",
+  "page": "tooltip",
+  "anchor": "tooltip-prop-delayduration",
+  "title": "delayDuration",
+  "text": "On <Tooltip> or <TooltipProvider>: how long the pointer rests before it opens, in ms."
+ },
+ {
+  "kind": "prop",
+  "page": "tooltip",
+  "anchor": "tooltip-prop-open-onopenchange",
+  "title": "open / onOpenChange",
+  "text": "On <Tooltip>: controlled state."
+ },
+ {
+  "kind": "prop",
+  "page": "tooltip",
+  "anchor": "tooltip-prop-tooltipprovider",
+  "title": "TooltipProvider",
+  "text": "Around a toolbar or the app: its tooltips share the delay, so the next one opens at once."
+ },
+ {
+  "kind": "prop",
+  "page": "tooltip",
+  "anchor": "tooltip-prop-duration",
+  "title": "duration",
+  "text": "React Native, on <TooltipContent>: how long it stays after the long press. A tap closes it sooner."
+ },
+ {
+  "kind": "prop",
   "page": "toast",
   "anchor": "toast-prop-title-description",
   "title": "title / description",
