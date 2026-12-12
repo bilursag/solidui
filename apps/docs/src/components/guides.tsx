@@ -45,6 +45,12 @@ export function SignUp() {
           <li>Dark mode: add the <C>dark</C> class to <C>&lt;html&gt;</C> or any ancestor (<C>light</C> forces light inside a dark area).</li>
           <li>Next.js App Router: the components are marked <C>&apos;use client&apos;</C>, so Server Components can render them.</li>
           <li>Your own fonts: import <C>@bilursag/solidui-react/no-fonts.css</C> and set <C>--sui-font-rounded</C> / <C>--sui-font-heading</C>.</li>
+          <li>
+            Faster first paint: preload the fonts your first screen uses, from <C>@bilursag/solidui-react/fonts/</C> (for
+            example <C>open-runde-latin-500.woff2</C>). In Next.js, pass{' '}
+            <C>new URL(&apos;@bilursag/solidui-react/fonts/open-runde-latin-500.woff2&apos;, import.meta.url).href</C> to{' '}
+            <C>preload()</C> from <C>react-dom</C> with <C>as: &apos;font&apos;</C> and <C>crossOrigin: &apos;anonymous&apos;</C>.
+          </li>
         </ul>
       </Subsection>
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { preload } from 'react-dom';
 import { ThemeProvider } from 'next-themes';
 import { Toaster } from '@bilursag/solidui-react';
 import { SiteFooter, SiteHeader } from '@/components/site-header';
@@ -38,7 +39,23 @@ const jsonLd = {
   ],
 };
 
+/**
+ * The font files the first screen of every page renders with (Latin subsets):
+ * Open Runde 500 and 600 for text, Montserrat for titles. Fonts in CSS are only
+ * requested once the stylesheet is parsed and the page laid out; a preload in
+ * <head> starts them with the stylesheet. Bundled with new URL(), they resolve
+ * to the same hashed files the CSS uses, so nothing downloads twice.
+ */
+const criticalFonts = [
+  new URL('@bilursag/solidui-react/fonts/open-runde-latin-500.woff2', import.meta.url),
+  new URL('@bilursag/solidui-react/fonts/open-runde-latin-600.woff2', import.meta.url),
+  new URL('@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2', import.meta.url),
+];
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  for (const font of criticalFonts) {
+    preload(font.href, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+  }
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen bg-canvas font-rounded text-ink antialiased">
