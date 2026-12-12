@@ -771,6 +771,76 @@
  },
  {
   "kind": "prop",
+  "page": "sidebar",
+  "anchor": "sidebar-prop-collapse",
+  "title": "collapse",
+  "text": "On <SidebarLayout>: below which width of the layout the sidebar becomes a drawer: 640, 768 or 1024 px."
+ },
+ {
+  "kind": "prop",
+  "page": "sidebar",
+  "anchor": "sidebar-prop-open-defaultopen-onopenchange",
+  "title": "open / defaultOpen / onOpenChange",
+  "text": "On <SidebarLayout>: whether the column is shown when there’s room. Controlled or uncontrolled."
+ },
+ {
+  "kind": "prop",
+  "page": "sidebar",
+  "anchor": "sidebar-prop-size",
+  "title": "size",
+  "text": "On <Sidebar>: the column’s width, 240, 256 or 288 px. The drawer is 320 px."
+ },
+ {
+  "kind": "prop",
+  "page": "sidebar",
+  "anchor": "sidebar-prop-side",
+  "title": "side",
+  "text": "On <Sidebar>: the edge the drawer comes from. For a column on the right, also put the Sidebar after the SidebarInset."
+ },
+ {
+  "kind": "prop",
+  "page": "sidebar",
+  "anchor": "sidebar-prop-label-closelabel",
+  "title": "label / closeLabel",
+  "text": "On <Sidebar>: the landmark’s and the drawer’s accessible name, and the close button’s. Translate them here."
+ },
+ {
+  "kind": "prop",
+  "page": "sidebar",
+  "anchor": "sidebar-prop-classname",
+  "title": "className",
+  "text": "On <Sidebar>: it sticks to the top at the viewport’s height. Under a sticky Navbar, use top-16 h-[calc(100dvh-4rem)]."
+ },
+ {
+  "kind": "prop",
+  "page": "sidebar",
+  "anchor": "sidebar-prop-container",
+  "title": "container",
+  "text": "On <Sidebar>: where the drawer mounts, as on DialogContent."
+ },
+ {
+  "kind": "prop",
+  "page": "sidebar",
+  "anchor": "sidebar-prop-group-label",
+  "title": "group label",
+  "text": "On <SidebarGroup>: a small heading over its links, which also names the group for screen readers."
+ },
+ {
+  "kind": "prop",
+  "page": "sidebar",
+  "anchor": "sidebar-prop-trigger-label",
+  "title": "trigger label",
+  "text": "On <SidebarTrigger>: its accessible name. It says whether the sidebar is expanded."
+ },
+ {
+  "kind": "prop",
+  "page": "sidebar",
+  "anchor": "sidebar-prop-usesidebar",
+  "title": "useSidebar()",
+  "text": "The state, for your own trigger or a keyboard shortcut."
+ },
+ {
+  "kind": "prop",
   "page": "toast",
   "anchor": "toast-prop-title-description",
   "title": "title / description",

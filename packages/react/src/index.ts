@@ -37,6 +37,10 @@ export {
   Navbar, NavbarBrand, NavbarLinks, NavbarActions, NavbarMenu,
   type NavbarProps, type NavbarBrandProps, type NavbarLinksProps, type NavbarMenuProps,
 } from './navbar.js';
+export {
+  SidebarLayout, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarFooter, SidebarInset, SidebarTrigger, useSidebar,
+  type SidebarLayoutProps, type SidebarProps, type SidebarGroupProps, type SidebarTriggerProps,
+} from './sidebar.js';
 export { Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps, type TabsListProps } from './tabs.js';
 export { Kbd, useShortcut, useIsApple, matchesShortcut, type KbdProps, type UseShortcutOptions } from './kbd.js';
 export {
