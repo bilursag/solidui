@@ -8,14 +8,14 @@ import { InstallSection, ThemingSection } from './guides';
 import { ColorsSection, ElevationSection, MotionSection, ShapeSection, TypographySection } from './foundations';
 import {
   BadgeSection, ButtonSection, CardSection, CheckoutPattern, InputSection, QuantityStepperSection, SwitchSection, CheckboxSection, RadioGroupSection,
-  SegmentedControlSection, TextareaSection, DialogSection,
+  SegmentedControlSection, TextareaSection, DialogSection, SelectSection, TabsSection, ToastSection,
 } from './components';
 
 type NavItem = [id: string, label: string];
 const nav: { group: string; items: NavItem[] }[] = [
   { group: 'Getting started', items: [['install', 'Install'], ['theming', 'Theming']] },
   { group: 'Foundations', items: [['colors', 'Colors'], ['typography', 'Typography'], ['shape', 'Radii and heights'], ['elevation', 'Elevation'], ['motion', 'Motion']] },
-  { group: 'Components', items: [['button', 'Button'], ['input', 'Input and Field'], ['card', 'Card'], ['badge', 'Badge'], ['quantity-stepper', 'QuantityStepper'], ['switch', 'Switch'], ['checkbox', 'Checkbox'], ['radio-group', 'RadioGroup'], ['segmented-control', 'SegmentedControl'], ['textarea', 'Textarea'], ['dialog', 'Dialog']] },
+  { group: 'Components', items: [['button', 'Button'], ['input', 'Input and Field'], ['card', 'Card'], ['badge', 'Badge'], ['quantity-stepper', 'QuantityStepper'], ['switch', 'Switch'], ['checkbox', 'Checkbox'], ['radio-group', 'RadioGroup'], ['segmented-control', 'SegmentedControl'], ['textarea', 'Textarea'], ['dialog', 'Dialog'], ['select', 'Select'], ['tabs', 'Tabs'], ['toast', 'Toast']] },
   { group: 'Patterns', items: [['checkout', 'Checkout']] },
 ];
 const allItems = nav.flatMap((g) => g.items);
@@ -62,6 +62,21 @@ function ViewModeSwitch({ mode, onChange }: { mode: ViewMode; onChange: (m: View
 export function DocsCatalog() {
   const [mode, setMode] = React.useState<ViewMode>('split');
   const active = useActiveSection();
+  const sideNav = React.useRef<HTMLDivElement>(null);
+
+  // Keeps the current section's link in view inside the side navigation as the page scrolls.
+  React.useEffect(() => {
+    const box = sideNav.current;
+    const link = box?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!box || !link) return;
+    // The link's position inside the scrolled list.
+    const top = link.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+    const margin = 48;
+    if (top < box.scrollTop + margin) box.scrollTo({ top: Math.max(0, top - margin) });
+    else if (top + link.offsetHeight > box.scrollTop + box.clientHeight - margin) {
+      box.scrollTo({ top: top + link.offsetHeight - box.clientHeight + margin });
+    }
+  }, [active]);
 
   // The view preference is remembered in this browser (when storage is available).
   React.useEffect(() => {
@@ -105,7 +120,11 @@ export function DocsCatalog() {
         <div className="grid gap-12 lg:grid-cols-[200px_1fr]">
           {/* ── Side navigation (desktop) ── */}
           <nav aria-label="Sections" className="hidden lg:block">
-            <div className="sticky top-36 flex flex-col gap-6">
+            {/* Scrolls on its own, so its last links are reachable without scrolling the page to the end. */}
+            <div
+              ref={sideNav}
+              className="sticky top-36 -mx-2 flex max-h-[calc(100dvh-10rem)] flex-col gap-6 overflow-y-auto overscroll-contain px-2 pb-4 [scrollbar-width:thin]"
+            >
               {nav.map((g) => (
                 <div key={g.group} className="flex flex-col gap-1">
                   <span className="px-3 pb-1 text-caption font-semibold text-ink-2">{g.group}</span>
@@ -146,6 +165,9 @@ export function DocsCatalog() {
             <SegmentedControlSection />
             <TextareaSection />
             <DialogSection />
+            <SelectSection />
+            <TabsSection />
+            <ToastSection />
             <CheckoutPattern />
           </main>
         </div>

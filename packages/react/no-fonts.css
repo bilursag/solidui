@@ -56,4 +56,35 @@
   @keyframes sui-sheet-out {
     to { translate: 0 100%; }
   }
+
+  /* Select's list grows in from the trigger on the spring and fades out quickly. */
+  --animate-sui-popover-in: sui-popover-in var(--sui-dur-spring) var(--sui-ease-spring) both;
+  --animate-sui-popover-out: sui-popover-out var(--sui-dur-fast) var(--sui-ease-fade) both;
+
+  @keyframes sui-popover-in {
+    from { opacity: 0; scale: 0.94; }
+  }
+  @keyframes sui-popover-out {
+    to { opacity: 0; scale: 0.97; }
+  }
+
+  /* Toasts slide in on the spring from the Toaster's edge (--sui-toast-x/-y, set
+     by its position), fade out, and leave from where they were let go when swiped. */
+  --animate-sui-toast-in: sui-toast-in var(--sui-dur-spring) var(--sui-ease-spring) both;
+  --animate-sui-toast-out: sui-toast-out var(--sui-dur-fade) var(--sui-ease-fade) both;
+  --animate-sui-toast-swipe-out: sui-toast-swipe-out var(--sui-dur-fast) var(--sui-ease-fade) both;
+
+  @keyframes sui-toast-in {
+    from { opacity: 0; translate: var(--sui-toast-x, 0) var(--sui-toast-y, 0); scale: 0.96; }
+  }
+  @keyframes sui-toast-out {
+    to { opacity: 0; scale: 0.96; }
+  }
+  @keyframes sui-toast-swipe-out {
+    from { translate: var(--radix-toast-swipe-end-x, 0) var(--radix-toast-swipe-end-y, 0); }
+    to {
+      opacity: 0;
+      translate: calc(var(--radix-toast-swipe-end-x, 0px) * 1.6) calc(var(--radix-toast-swipe-end-y, 0px) * 1.6);
+    }
+  }
 }

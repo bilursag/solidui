@@ -2,14 +2,16 @@
 
 import * as React from 'react';
 import {
-  AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Eye, EyeOff, Heart, LayoutGrid, List, Mail, Pencil, Plus, Search, Settings,
-  Share2, ShoppingBag, SlidersHorizontal, Trash2,
+  AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Car, Eye, EyeOff, Footprints, Globe, Heart, LayoutGrid, List, Mail,
+  Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2,
 } from 'lucide-react';
 import {
   Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
   Checkbox, QuantityStepper, RadioGroup, RadioGroupItem, Switch, cn,
   SegmentedControl, SegmentedControlItem, Textarea,
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+  Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue,
+  Tabs, TabsContent, TabsList, TabsTrigger, toast,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { DemoRow, PropsTable, Section, Showcase } from './parts';
@@ -888,6 +890,294 @@ export function DialogSection() {
 // React Native: the same parts. A bottom sheet by default (drag it down to
 // close), placement="center" for a centered window; the back button closes it.
 <DialogTrigger asChild><Button>Filters</Button></DialogTrigger>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Select ───────────────────────────────────────────────────────────────────
+const countries = [
+  ['ar', 'Argentina'], ['br', 'Brazil'], ['cl', 'Chile'], ['co', 'Colombia'], ['mx', 'Mexico'], ['pe', 'Peru'], ['uy', 'Uruguay'],
+] as const;
+
+/** Each pane mounts its lists inside itself (container), so they take that pane's colors. */
+function PaneSelects() {
+  const [pane, setPane] = React.useState<HTMLDivElement | null>(null);
+  const [country, setCountry] = React.useState<string>('cl');
+  return (
+    <>
+      <div ref={setPane} className="contents" />
+      <DemoRow label={`In a Field, controlled (${country})`} className="grid gap-4 sm:grid-cols-2">
+        <Field label="Country">
+          <Select value={country} onValueChange={setCountry}>
+            <SelectTrigger leading={<Globe />}>
+              <SelectValue placeholder="Choose a country" />
+            </SelectTrigger>
+            <SelectContent container={pane}>
+              {countries.map(([value, name]) => (
+                <SelectItem key={value} value={value}>{name}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+        <Field label="Getting there" hint="Groups, icons and a placeholder.">
+          <Select>
+            <SelectTrigger>
+              <SelectValue placeholder="Pick one" />
+            </SelectTrigger>
+            <SelectContent container={pane}>
+              <SelectGroup>
+                <SelectLabel>Active</SelectLabel>
+                <SelectItem value="walk" leading={<Footprints />}>Walking</SelectItem>
+                <SelectItem value="bike" leading={<Bike />}>Cycling</SelectItem>
+              </SelectGroup>
+              <SelectSeparator />
+              <SelectGroup>
+                <SelectLabel>Motor</SelectLabel>
+                <SelectItem value="car" leading={<Car />}>Driving</SelectItem>
+                <SelectItem value="taxi" disabled>Taxi (unavailable)</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </Field>
+      </DemoRow>
+      <DemoRow label="Small · error · disabled" className="grid items-start gap-4 sm:grid-cols-3">
+        <Select defaultValue="week">
+          <SelectTrigger size="sm" aria-label="Range"><SelectValue /></SelectTrigger>
+          <SelectContent container={pane}>
+            <SelectItem value="day">Today</SelectItem>
+            <SelectItem value="week">This week</SelectItem>
+            <SelectItem value="month">This month</SelectItem>
+          </SelectContent>
+        </Select>
+        <Field label="Size" error="Choose a size.">
+          <Select>
+            <SelectTrigger><SelectValue placeholder="Size" /></SelectTrigger>
+            <SelectContent container={pane}>
+              <SelectItem value="s">Small</SelectItem>
+              <SelectItem value="m">Medium</SelectItem>
+            </SelectContent>
+          </Select>
+        </Field>
+        <Field label="Locked">
+          <Select disabled defaultValue="a">
+            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectContent container={pane}>
+              <SelectItem value="a">Can&apos;t be changed</SelectItem>
+            </SelectContent>
+          </Select>
+        </Field>
+      </DemoRow>
+    </>
+  );
+}
+
+export function SelectSection() {
+  return (
+    <Section
+      id="select"
+      eyebrow="Components"
+      title="Select"
+      description="One option from a list that opens over the page, built on Radix Select: typeahead, arrow keys, Home and End, and a hidden native select so forms get the value. The trigger looks like Input; the list grows in from it on the spring. For two to five options always in view, SegmentedControl or RadioGroup are quicker."
+      importLine="import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <PaneSelects />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'value / defaultValue', type: 'string', default: '—', description: "On <Select>: controlled or uncontrolled choice (an item's value)." },
+          { name: 'onValueChange', type: '(value: string) => void', default: '—', description: 'On <Select>: called with the new value.' },
+          { name: 'name / required / disabled', type: 'string / boolean', default: '—', description: 'On <Select>: for forms (a hidden native select carries the value).' },
+          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'On <SelectTrigger>: 44, 52 or 56 px tall, like Input.' },
+          { name: 'invalid / leading', type: 'boolean / ReactNode', default: '—', description: 'On <SelectTrigger>: red ring (on by itself inside <Field error>) and an icon before the value.' },
+          { name: 'placeholder', type: 'ReactNode', default: '—', description: 'On <SelectValue>: shown while nothing is chosen.' },
+          { name: 'position', type: "'popper' | 'item-aligned'", default: "'popper'", description: 'On <SelectContent>: a list under the trigger, or over it with the chosen option on top (as on macOS).' },
+          { name: 'container', type: 'HTMLElement | null', default: 'document.body', description: 'On <SelectContent>: where it mounts. Inside a .dark/.light area it takes that area’s colors.' },
+          { name: 'leading / disabled', type: 'ReactNode / boolean', default: '—', description: 'On <SelectItem>: an icon before the text; an option that can’t be chosen.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Field label="Country">
+  <Select value={country} onValueChange={setCountry}>
+    <SelectTrigger>
+      <SelectValue placeholder="Choose a country" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectItem value="cl">Chile</SelectItem>
+      <SelectItem value="ar">Argentina</SelectItem>
+    </SelectContent>
+  </Select>
+</Field>
+
+// React Native: the same parts. The list opens in a bottom sheet with the
+// chosen option ticked; pass a title to SelectContent for a heading.
+<SelectContent title="Country">…</SelectContent>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Tabs ─────────────────────────────────────────────────────────────────────
+export function TabsSection() {
+  return (
+    <Section
+      id="tabs"
+      eyebrow="Components"
+      title="Tabs"
+      description="Panels of content under a row of tabs, built on Radix Tabs: one panel shows at a time, the arrow keys move between tabs and Tab moves into the panel, which fades in. The list is SegmentedControl's track, so the thumb slides on the spring. Use SegmentedControl instead when the choice changes a value (a filter, a unit) rather than what is shown."
+      importLine="import { Tabs, TabsList, TabsTrigger, TabsContent } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <DemoRow label="Default" className="block">
+          <Tabs defaultValue="overview">
+            <TabsList aria-label="Order">
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="items">Items</TabsTrigger>
+              <TabsTrigger value="activity">Activity</TabsTrigger>
+            </TabsList>
+            <TabsContent value="overview">
+              <Card padding="sm">
+                <CardHeader>
+                  <CardTitle>Order #1042</CardTitle>
+                  <CardDescription>Paid · arriving Thursday</CardDescription>
+                </CardHeader>
+              </Card>
+            </TabsContent>
+            <TabsContent value="items">
+              <Card padding="sm">
+                <CardHeader>
+                  <CardTitle>2 items</CardTitle>
+                  <CardDescription>Cloud Lamp, Linen Throw</CardDescription>
+                </CardHeader>
+              </Card>
+            </TabsContent>
+            <TabsContent value="activity">
+              <Card padding="sm">
+                <CardHeader>
+                  <CardTitle>Shipped</CardTitle>
+                  <CardDescription>Left the warehouse this morning.</CardDescription>
+                </CardHeader>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </DemoRow>
+        <DemoRow label='Small · shape="rounded" · block · a disabled tab' className="block">
+          <Tabs defaultValue="mail">
+            <TabsList size="sm" shape="rounded" block aria-label="Inbox">
+              <TabsTrigger value="mail"><Mail /> Mail</TabsTrigger>
+              <TabsTrigger value="alerts"><Bell /> Alerts</TabsTrigger>
+              <TabsTrigger value="settings" disabled><Settings /> Settings</TabsTrigger>
+            </TabsList>
+            <TabsContent value="mail" className="px-1 text-body-sm font-medium text-ink-2">3 unread messages.</TabsContent>
+            <TabsContent value="alerts" className="px-1 text-body-sm font-medium text-ink-2">No new alerts.</TabsContent>
+          </Tabs>
+        </DemoRow>
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'value / defaultValue', type: 'string', default: '—', description: "On <Tabs>: controlled or uncontrolled (the shown tab's value)." },
+          { name: 'onValueChange', type: '(value: string) => void', default: '—', description: 'On <Tabs>: called when another tab is chosen.' },
+          { name: 'activationMode', type: "'automatic' | 'manual'", default: "'automatic'", description: 'On <Tabs>: arrow keys show the panel at once, or only move focus (Enter or Space shows it).' },
+          { name: 'size / shape / block', type: "'sm' | 'md' / 'pill' | 'rounded' / boolean", default: "'md' / 'pill' / false", description: 'On <TabsList>: the same as SegmentedControl.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'On <TabsTrigger>: a tab that can’t be chosen.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Tabs defaultValue="overview">
+  <TabsList aria-label="Order">
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="items">Items</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">…</TabsContent>
+  <TabsContent value="items">…</TabsContent>
+</Tabs>
+
+// React Native: the same parts, with a selection tick; screen readers hear tabs.
+<TabsList accessibilityLabel="Order">…</TabsList>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Toast ────────────────────────────────────────────────────────────────────
+export function ToastSection() {
+  return (
+    <Section
+      id="toast"
+      eyebrow="Components"
+      title="Toast"
+      description="A short message that comes and goes on its own: saved, sent, undone. Built on Radix Toast: toasts are announced to screen readers, pause while hovered or focused, can be swiped away, and F8 jumps to them. Place one <Toaster /> near the root and call toast() from anywhere."
+      importLine="import { Toaster, toast } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <DemoRow label="Variants (they show at the bottom of the page)">
+          <Button variant="secondary" onClick={() => toast({ title: 'Link copied' })}>
+            <Share2 /> Default
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={() => toast.success('Order placed', { description: 'Arriving Thursday. We sent the receipt by email.' })}
+          >
+            Success
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={() => toast.error('Could not send', { description: 'Check your connection and try again.' })}
+          >
+            Error
+          </Button>
+        </DemoRow>
+        <DemoRow label="With an action">
+          <Button
+            variant="secondary"
+            onClick={() =>
+              toast({
+                title: 'Moved to trash',
+                description: '3 photos',
+                icon: <Trash2 />,
+                action: {
+                  label: <><Undo2 /> Undo</>,
+                  altText: 'Restore them from Trash',
+                  onClick: () => toast.success('Restored'),
+                },
+              })
+            }
+          >
+            <Trash2 /> Delete photos
+          </Button>
+        </DemoRow>
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'title / description', type: 'ReactNode', default: '—', description: 'On toast(): the message and an optional second line.' },
+          { name: 'variant', type: "'default' | 'success' | 'danger'", default: "'default'", description: 'On toast(): a green tick or a red mark (announced at once). toast.success() and toast.error() set it.' },
+          { name: 'action', type: '{ label, altText, onClick }', default: '—', description: 'On toast(): one button. altText tells screen reader users another way to do it.' },
+          { name: 'icon / duration / id', type: 'ReactNode / number / string', default: '— / 5000 / generated', description: 'On toast(): your own icon, time on screen (Infinity keeps it), and an id to replace a toast on screen.' },
+          { name: 'position', type: "'bottom' | 'top' | 'bottom-right' | 'top-right'", default: "'bottom'", description: 'On <Toaster>: where toasts appear (at most three at once).' },
+          { name: 'duration / label / closeLabel', type: 'number / string / string', default: "5000 / 'Notifications ({hotkey})' / 'Close'", description: 'On <Toaster>: default time on screen and the texts to translate.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+// Once, near the root
+<Toaster />
+
+// Anywhere
+toast({ title: 'Link copied' })
+toast.success('Order placed', { description: 'Arriving Thursday.' })
+const id = toast.error('Could not send', {
+  action: { label: 'Retry', altText: 'Send it again from Outbox', onClick: retry },
+})
+toast.dismiss(id)
+
+// React Native: <Toaster /> as the last child of your ThemeProvider. Success and
+// error haptics; swipe sideways to dismiss. Actions take onPress.
 `}
       />
     </Section>

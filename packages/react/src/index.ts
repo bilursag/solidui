@@ -18,3 +18,9 @@ export {
   Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription,
   type DialogProps, type DialogContentProps,
 } from './dialog.js';
+export {
+  Select, SelectGroup, SelectTrigger, SelectValue, SelectContent, SelectItem, SelectLabel, SelectSeparator,
+  type SelectProps, type SelectTriggerProps, type SelectContentProps, type SelectItemProps,
+} from './select.js';
+export { Toaster, toast, type ToasterProps, type ToastOptions, type ToastVariant } from './toast.js';
+export { Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps, type TabsListProps } from './tabs.js';

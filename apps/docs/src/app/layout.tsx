@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ThemeProvider } from 'next-themes';
+import { Toaster } from '@bilursag/solidui-react';
 import { SiteFooter, SiteHeader } from '@/components/site-header';
 import { site } from '@/lib/site';
 import './globals.css';
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteHeader />
           <div id="main">{children}</div>
           <SiteFooter />
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

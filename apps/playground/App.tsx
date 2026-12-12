@@ -5,13 +5,14 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import {
-  ArrowRightIcon, EnvelopeSimpleIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon, SlidersHorizontalIcon, SunIcon, TrashIcon,
+  ArrowRightIcon, EnvelopeSimpleIcon, GlobeIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon, SlidersHorizontalIcon, SunIcon, TrashIcon,
 } from 'phosphor-react-native';
 import {
   Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
   Checkbox, Field, Input, QuantityStepper, RadioGroup, RadioGroupItem, Switch, Text, ThemeProvider, createTheme, cx, type ColorScheme,
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
   SegmentedControl, SegmentedControlItem, Textarea,
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Tabs, TabsContent, TabsList, TabsTrigger, Toaster, toast,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 
@@ -25,6 +26,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [saving, setSaving] = useState(false);
   const [qty, setQty] = useState(2);
   const [range, setRange] = useState('week');
+  const [country, setCountry] = useState<string | undefined>(undefined);
   return (
     <View className="flex-1 bg-canvas">
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
@@ -201,9 +203,56 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
           <Field label="Promo code" optional error="This code has expired.">
             <Input defaultValue="SUMMER24" />
           </Field>
+          <Field label="Country">
+            <Select value={country} onValueChange={setCountry}>
+              <SelectTrigger leftIcon={GlobeIcon}>
+                <SelectValue placeholder="Choose a country" />
+              </SelectTrigger>
+              <SelectContent title="Country">
+                {['Argentina', 'Brazil', 'Chile', 'Colombia', 'Mexico', 'Peru', 'Uruguay'].map((c) => (
+                  <SelectItem key={c} value={c.toLowerCase()}>{c}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
           <Field label="Delivery notes" optional hint="It grows from 2 to 5 lines.">
             <Textarea rows={2} maxRows={5} placeholder="Leave it with the doorman." />
           </Field>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Tabs</CardTitle>
+          </CardHeader>
+          <Tabs defaultValue="overview">
+            <TabsList accessibilityLabel="Order" block>
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="items">Items</TabsTrigger>
+              <TabsTrigger value="activity">Activity</TabsTrigger>
+            </TabsList>
+            <TabsContent value="overview"><Text variant="body" tone="ink-2">Paid · arriving Thursday.</Text></TabsContent>
+            <TabsContent value="items"><Text variant="body" tone="ink-2">Cloud Lamp, Linen Throw.</Text></TabsContent>
+            <TabsContent value="activity"><Text variant="body" tone="ink-2">Left the warehouse this morning.</Text></TabsContent>
+          </Tabs>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Toast</CardTitle>
+          </CardHeader>
+          <CardContent className="flex-row flex-wrap gap-2">
+            <Button variant="secondary" size="sm" onPress={() => toast({ title: 'Link copied' })}>Default</Button>
+            <Button variant="secondary" size="sm" onPress={() => toast.success('Order placed', { description: 'Arriving Thursday.' })}>
+              Success
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              onPress={() => toast.error('Could not send', { action: { label: 'Retry', onPress: () => toast.success('Sent') } })}
+            >
+              Error
+            </Button>
+          </CardContent>
         </Card>
 
         <Card variant="brand">
@@ -222,6 +271,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
           ))}
         </View>
       </ScrollView>
+      <Toaster />
     </View>
   );
 }
