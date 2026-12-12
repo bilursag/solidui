@@ -21,7 +21,7 @@ import {
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator,
   Kbd, useShortcut, Spinner, Skeleton, SkeletonText,
   Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger,
-  Accordion, AccordionContent, AccordionItem, AccordionTrigger, Progress,
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger, Progress, Slider,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -2436,6 +2436,100 @@ export function TooltipSection() {
   </TooltipTrigger>
   <TooltipContent>Copy link</TooltipContent>
 </Tooltip>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Slider ───────────────────────────────────────────────────────────────────
+function SliderDemos() {
+  const [volume, setVolume] = React.useState(60);
+  const [price, setPrice] = React.useState([40, 160]);
+  const [committed, setCommitted] = React.useState([40, 160]);
+  return (
+    <>
+      <DemoRow label="In a Field: the label names it; the bubble shows the value while hovered, focused or dragged">
+        <div className="w-full max-w-md">
+          <Field label="Volume" hint={`${volume}%`}>
+            <Slider value={volume} onValueChange={(v) => setVolume(v as number)} formatValue={(v) => `${v}%`} showValue />
+          </Field>
+        </div>
+      </DemoRow>
+      <DemoRow label="A range: one name per thumb; onValueCommit runs once when it’s let go">
+        <div className="flex w-full max-w-md flex-col gap-2">
+          <Slider
+            value={price}
+            onValueChange={(v) => setPrice(v as number[])}
+            onValueCommit={(v) => setCommitted(v as number[])}
+            min={0}
+            max={200}
+            step={5}
+            minStepsBetweenThumbs={2}
+            thumbLabels={['Minimum price', 'Maximum price']}
+            formatValue={(v) => `$${v}`}
+            showValue
+          />
+          <p className="px-1 text-label font-medium text-ink-2">
+            ${price[0]} – ${price[1]} · searched for ${committed[0]} – ${committed[1]}
+          </p>
+        </div>
+      </DemoRow>
+      <DemoRow label='size="sm", step={10}, and disabled'>
+        <div className="flex w-full max-w-md flex-col gap-2">
+          <Slider size="sm" defaultValue={30} step={10} aria-label="Brightness" />
+          <Slider defaultValue={70} disabled aria-label="Locked" />
+        </div>
+      </DemoRow>
+    </>
+  );
+}
+
+export function SliderSection() {
+  return (
+    <Section
+      id="slider"
+      eyebrow="Components"
+      title="Slider"
+      description="Pick a number, or a range, by dragging along a track: volume, a price range, a distance. Built on Radix Slider: the arrow keys move it by a step, Page Up and Page Down by ten, Home and End jump to the ends, and each thumb is a slider for screen readers with its value as text. The thumb gives on the spring while pressed; a bubble can show the value. With name inside a form, it sends its value."
+      importLine="import { Slider } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <SliderDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'value / defaultValue', type: 'number | number[]', default: 'min', description: 'A number for one thumb, or [from, to] for a range. Callbacks give back the same shape.' },
+          { name: 'onValueChange', type: '(value) => void', default: '—', description: 'While the thumb moves.' },
+          { name: 'onValueCommit', type: '(value) => void', default: '—', description: 'Once, when it’s let go or a key changes it: save or search here.' },
+          { name: 'min / max / step', type: 'number', default: '0 / 100 / 1', description: 'The range and the step it snaps to.' },
+          { name: 'minStepsBetweenThumbs', type: 'number', default: '0', description: 'Web: how many steps apart the thumbs of a range stay.' },
+          { name: 'formatValue', type: '(value: number) => string', default: 'String', description: 'The value as text for screen readers and the bubble: “$40”, “3 km”.' },
+          { name: 'showValue', type: 'boolean', default: 'false', description: 'A bubble with the value above the thumb while it’s hovered, focused or dragged (while dragged on React Native).' },
+          { name: 'thumbLabels', type: 'string[]', default: '—', description: 'One name per thumb for a range. One thumb takes the Field’s label or aria-label.' },
+          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Track of 4 px with an 18 px thumb, or 8 px with a 24 px thumb.' },
+          { name: 'name', type: 'string', default: '—', description: 'Web: inside a form, it sends its value(s).' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'It can’t be moved.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Field label="Volume">
+  <Slider value={volume} onValueChange={setVolume} formatValue={(v) => \`\${v}%\`} showValue />
+</Field>
+
+// A range
+<Slider
+  defaultValue={[40, 160]}
+  max={200}
+  step={5}
+  thumbLabels={['Minimum price', 'Maximum price']}
+  formatValue={(v) => \`$\${v}\`}
+  onValueCommit={search}
+/>
+
+// React Native: the same props (accessibilityLabel instead of aria-label)
+<Slider value={volume} onValueChange={setVolume} accessibilityLabel="Volume" />
 `}
       />
     </Section>

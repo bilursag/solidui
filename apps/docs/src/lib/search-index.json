@@ -1114,6 +1114,83 @@
  },
  {
   "kind": "prop",
+  "page": "slider",
+  "anchor": "slider-prop-value-defaultvalue",
+  "title": "value / defaultValue",
+  "text": "A number for one thumb, or [from, to] for a range. Callbacks give back the same shape."
+ },
+ {
+  "kind": "prop",
+  "page": "slider",
+  "anchor": "slider-prop-onvaluechange",
+  "title": "onValueChange",
+  "text": "While the thumb moves."
+ },
+ {
+  "kind": "prop",
+  "page": "slider",
+  "anchor": "slider-prop-onvaluecommit",
+  "title": "onValueCommit",
+  "text": "Once, when it’s let go or a key changes it: save or search here."
+ },
+ {
+  "kind": "prop",
+  "page": "slider",
+  "anchor": "slider-prop-min-max-step",
+  "title": "min / max / step",
+  "text": "The range and the step it snaps to."
+ },
+ {
+  "kind": "prop",
+  "page": "slider",
+  "anchor": "slider-prop-minstepsbetweenthumbs",
+  "title": "minStepsBetweenThumbs",
+  "text": "Web: how many steps apart the thumbs of a range stay."
+ },
+ {
+  "kind": "prop",
+  "page": "slider",
+  "anchor": "slider-prop-formatvalue",
+  "title": "formatValue",
+  "text": "The value as text for screen readers and the bubble: “$40”, “3 km”."
+ },
+ {
+  "kind": "prop",
+  "page": "slider",
+  "anchor": "slider-prop-showvalue",
+  "title": "showValue",
+  "text": "A bubble with the value above the thumb while it’s hovered, focused or dragged (while dragged on React Native)."
+ },
+ {
+  "kind": "prop",
+  "page": "slider",
+  "anchor": "slider-prop-thumblabels",
+  "title": "thumbLabels",
+  "text": "One name per thumb for a range. One thumb takes the Field’s label or aria-label."
+ },
+ {
+  "kind": "prop",
+  "page": "slider",
+  "anchor": "slider-prop-size",
+  "title": "size",
+  "text": "Track of 4 px with an 18 px thumb, or 8 px with a 24 px thumb."
+ },
+ {
+  "kind": "prop",
+  "page": "slider",
+  "anchor": "slider-prop-name",
+  "title": "name",
+  "text": "Web: inside a form, it sends its value(s)."
+ },
+ {
+  "kind": "prop",
+  "page": "slider",
+  "anchor": "slider-prop-disabled",
+  "title": "disabled",
+  "text": "It can’t be moved."
+ },
+ {
+  "kind": "prop",
   "page": "accordion",
   "anchor": "accordion-prop-type",
   "title": "type",
