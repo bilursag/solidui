@@ -32,4 +32,5 @@ export {
   type DropdownMenuProps, type DropdownMenuContentProps, type DropdownMenuItemProps,
   type DropdownMenuCheckboxItemProps, type DropdownMenuRadioItemProps,
 } from './dropdown-menu.js';
+export { NavItem, navItemVariants, type NavItemProps } from './nav-item.js';
 export { Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps, type TabsListProps } from './tabs.js';

@@ -89,6 +89,7 @@ export const docsNav: DocsGroup[] = [
       component('select', 'Select', 'A select built on Radix Select, with typeahead, keyboard support, groups and icons, and a hidden native select so forms get the value.'),
       component('dropdown-menu', 'DropdownMenu', 'A menu of actions built on Radix DropdownMenu, with icons, shortcuts, danger items, checkbox and radio items. A bottom sheet on React Native.'),
       component('tabs', 'Tabs', 'Tabs built on Radix Tabs with a sliding thumb, arrow-key navigation and panels that fade in.'),
+      component('nav-item', 'NavItem', 'A navigation link with an icon, a count and a current-page state, for navbars, sidebars and menu drawers. Works with your router’s Link.'),
       component('toast', 'Toast', 'Toast notifications built on Radix Toast: success, error and action toasts that stack, swipe away, pause while hovered and reach screen readers.'),
     ],
   },

@@ -2,8 +2,8 @@
 
 import * as React from 'react';
 import {
-  AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Car, ChevronDown, Copy, Ellipsis, Eye, EyeOff, Footprints, Globe, Heart, LayoutGrid, List, LogOut, Mail,
-  Menu, Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2, User,
+  AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Calendar, Car, ChevronDown, Copy, Ellipsis, Eye, EyeOff, Folder, Footprints, Globe, Heart,
+  Inbox, LayoutGrid, List, LogOut, Mail, Menu, Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2, User, Users,
 } from 'lucide-react';
 import {
   Avatar, AvatarGroup, Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
@@ -11,7 +11,7 @@ import {
   SegmentedControl, SegmentedControlItem, Textarea,
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
   Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue,
-  Tabs, TabsContent, TabsList, TabsTrigger, toast,
+  Tabs, TabsContent, TabsList, TabsTrigger, toast, NavItem,
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@bilursag/solidui-react';
@@ -1341,6 +1341,125 @@ export function TabsSection() {
 
 // React Native: the same parts, with a selection tick; screen readers hear tabs.
 <TabsList accessibilityLabel="Order">…</TabsList>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── NavItem ──────────────────────────────────────────────────────────────────
+const sideLinks = [
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid },
+  { id: 'inbox', label: 'Inbox', icon: Inbox, badge: 3 },
+  { id: 'projects', label: 'Projects', icon: Folder },
+  { id: 'calendar', label: 'Calendar', icon: Calendar },
+  { id: 'team', label: 'Team', icon: Users },
+];
+const topLinks = ['Overview', 'Projects', 'Team', 'Settings'];
+
+function NavDemos() {
+  const [side, setSide] = React.useState('dashboard');
+  const [top, setTop] = React.useState('Overview');
+  const [pill, setPill] = React.useState('Overview');
+  return (
+    <>
+      <DemoRow label="A sidebar · size md, with icons and a count (click to move the current page)">
+        <nav aria-label="Main" className="flex w-60 flex-col gap-1">
+          {sideLinks.map(({ id, label, icon: Icon, badge }) => (
+            <NavItem
+              key={id}
+              href={`#${id}`}
+              active={side === id}
+              leading={<Icon />}
+              badge={badge}
+              onClick={(e) => {
+                e.preventDefault();
+                setSide(id);
+              }}
+            >
+              {label}
+            </NavItem>
+          ))}
+          <NavItem href="#reports" leading={<Settings />} disabled>Reports</NavItem>
+        </nav>
+      </DemoRow>
+      <DemoRow label='A navbar · size="sm"'>
+        <nav aria-label="Sections" className="flex flex-wrap gap-1">
+          {topLinks.map((label) => (
+            <NavItem
+              key={label}
+              size="sm"
+              href={`#${label.toLowerCase()}`}
+              active={top === label}
+              onClick={(e) => {
+                e.preventDefault();
+                setTop(label);
+              }}
+            >
+              {label}
+            </NavItem>
+          ))}
+        </nav>
+      </DemoRow>
+      <DemoRow label='shape="pill"'>
+        <nav aria-label="Sections, pill" className="flex flex-wrap gap-1">
+          {topLinks.map((label) => (
+            <NavItem
+              key={label}
+              size="sm"
+              shape="pill"
+              href={`#${label.toLowerCase()}`}
+              active={pill === label}
+              onClick={(e) => {
+                e.preventDefault();
+                setPill(label);
+              }}
+            >
+              {label}
+            </NavItem>
+          ))}
+        </nav>
+      </DemoRow>
+    </>
+  );
+}
+
+export function NavItemSection() {
+  return (
+    <Section
+      id="nav-item"
+      eyebrow="Components"
+      title="NavItem"
+      description='A link in a navigation: an icon, the label and an optional count. The current page sits on the gray fill in semibold and is marked aria-current="page", so screen readers say it. Put a few in a <nav>: in a row for a navbar, in a column for a sidebar or a menu drawer. With asChild it styles your router’s Link.'
+      importLine="import { NavItem } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <NavDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'active', type: 'boolean', default: 'false', description: 'The current page: gray fill, semibold and aria-current="page".' },
+          { name: 'leading', type: 'ReactNode', default: '—', description: 'An icon before the label. Gray until hovered, ink when active. On React Native: icon, as a component.' },
+          { name: 'badge', type: 'ReactNode', default: '—', description: 'A count or short text on the right. A number or string becomes a small pill on the brand tint; an element (a Badge) is shown as is.' },
+          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: '36 px for a navbar, or at least 44 px for a sidebar or a menu.' },
+          { name: 'shape', type: "'rounded' | 'pill'", default: "'rounded'", description: 'Corners of 10 px, or fully round ends.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'Dimmed, not clickable and out of the Tab order (aria-disabled).' },
+          { name: 'asChild', type: 'boolean', default: 'false', description: 'Renders the child (a router Link) with the item’s styles, icon and badge.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+// Next.js: the child Link gets the styles, icon and badge
+<nav aria-label="Main" className="flex flex-col gap-1">
+  <NavItem asChild active={pathname === '/inbox'} leading={<Inbox />} badge={unread}>
+    <Link href="/inbox">Inbox</Link>
+  </NavItem>
+</nav>
+
+// React Native + Expo Router: Link forwards the press
+<Link href="/inbox" asChild>
+  <NavItem icon={TrayIcon} active={pathname === '/inbox'} badge={unread}>Inbox</NavItem>
+</Link>
 `}
       />
     </Section>

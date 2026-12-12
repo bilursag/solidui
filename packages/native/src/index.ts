@@ -34,6 +34,7 @@ export {
   type DropdownMenuProps, type DropdownMenuContentProps, type DropdownMenuItemProps,
   type DropdownMenuCheckboxItemProps, type DropdownMenuRadioGroupProps, type DropdownMenuRadioItemProps,
 } from './dropdown-menu.js';
+export { NavItem, type NavItemProps, type NavItemRef } from './nav-item.js';
 export { Toaster, toast, type ToasterProps, type ToastOptions, type ToastVariant } from './toast.js';
 export {
   Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps, type TabsListProps, type TabsTriggerProps, type TabsContentProps,
