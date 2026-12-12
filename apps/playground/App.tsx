@@ -23,6 +23,7 @@ import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger, Progress, Slider,
   Alert, AlertActions, AlertDescription, AlertTitle,
   Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
+  Pagination,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -57,6 +58,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [volume, setVolume] = useState(60);
   const [price, setPrice] = useState([40, 160]);
   const [alertShown, setAlertShown] = useState(true);
+  const [resultsPage, setResultsPage] = useState(6);
   const [palette, setPalette] = useState(false);
   const { colors } = useTheme();
   const run = (what: string) => {
@@ -264,6 +266,17 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Pagination</CardTitle>
+            <CardDescription>Page {resultsPage} of 20. On a phone: small with no siblings, or compact.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Pagination size="sm" siblingCount={0} page={resultsPage} count={20} onPageChange={setResultsPage} />
+            <Pagination compact page={resultsPage} count={20} onPageChange={setResultsPage} />
           </CardContent>
         </Card>
 

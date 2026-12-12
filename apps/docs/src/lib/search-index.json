@@ -1331,6 +1331,76 @@
  },
  {
   "kind": "prop",
+  "page": "pagination",
+  "anchor": "pagination-prop-page-defaultpage",
+  "title": "page / defaultPage",
+  "text": "The current page, from 1. Controlled with onPageChange, or uncontrolled."
+ },
+ {
+  "kind": "prop",
+  "page": "pagination",
+  "anchor": "pagination-prop-count",
+  "title": "count",
+  "text": "How many pages. With it Pagination draws the whole control; without it, it’s the <nav> around your parts."
+ },
+ {
+  "kind": "prop",
+  "page": "pagination",
+  "anchor": "pagination-prop-onpagechange",
+  "title": "onPageChange",
+  "text": "Called with the page chosen (by a number or an arrow)."
+ },
+ {
+  "kind": "prop",
+  "page": "pagination",
+  "anchor": "pagination-prop-gethref",
+  "title": "getHref",
+  "text": "Makes the pages plain links (<a href>) instead of buttons."
+ },
+ {
+  "kind": "prop",
+  "page": "pagination",
+  "anchor": "pagination-prop-siblingcount-boundarycount",
+  "title": "siblingCount / boundaryCount",
+  "text": "Pages shown on each side of the current one, and always shown at each end."
+ },
+ {
+  "kind": "prop",
+  "page": "pagination",
+  "anchor": "pagination-prop-compact",
+  "title": "compact",
+  "text": "Only the arrows and “3 of 20” (a polite live region), for narrow spaces."
+ },
+ {
+  "kind": "prop",
+  "page": "pagination",
+  "anchor": "pagination-prop-size",
+  "title": "size",
+  "text": "Items of 36 or 44 px."
+ },
+ {
+  "kind": "prop",
+  "page": "pagination",
+  "anchor": "pagination-prop-disabled",
+  "title": "disabled",
+  "text": "Turns every page and arrow off."
+ },
+ {
+  "kind": "prop",
+  "page": "pagination",
+  "anchor": "pagination-prop-labels",
+  "title": "labels",
+  "text": "nav, previous, next, page(p) and status(page, count): what screen readers hear. Translate them here."
+ },
+ {
+  "kind": "prop",
+  "page": "pagination",
+  "anchor": "pagination-prop-isactive-aschild",
+  "title": "isActive / asChild",
+  "text": "On <PaginationLink>: the current page, and your router’s Link as the element. Previous and Next take asChild and label too."
+ },
+ {
+  "kind": "prop",
   "page": "toast",
   "anchor": "toast-prop-title-description",
   "title": "title / description",
