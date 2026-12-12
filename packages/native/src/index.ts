@@ -21,3 +21,11 @@ export {
 } from './dialog.js';
 export { cx } from './lib.js';
 export { createTheme, defaultTheme, checkContrast, type Theme, type ThemeOptions, type ColorScheme } from '@bilursag/solidui-tokens';
+export {
+  Select, SelectGroup, SelectTrigger, SelectValue, SelectContent, SelectItem, SelectLabel, SelectSeparator,
+  type SelectProps, type SelectTriggerProps, type SelectValueProps, type SelectContentProps, type SelectItemProps,
+} from './select.js';
+export { Toaster, toast, type ToasterProps, type ToastOptions, type ToastVariant } from './toast.js';
+export {
+  Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps, type TabsListProps, type TabsTriggerProps, type TabsContentProps,
+} from './tabs.js';

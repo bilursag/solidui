@@ -18,6 +18,8 @@ const dims = {
 const PAD = 4;
 
 type SegmentedCtx = {
+  /** radio for SegmentedControl, tab for TabsList: the roles screen readers hear. */
+  kind: 'radio' | 'tab';
   value: string | undefined;
   select: (value: string) => void;
   size: keyof typeof dims;
@@ -57,7 +59,13 @@ export interface SegmentedControlProps {
  * to the chosen segment, with a selection tick. Segments share the width
  * equally. Items must be direct children (an array from .map() is fine).
  */
-export function SegmentedControl({
+export function SegmentedControl(props: SegmentedControlProps) {
+  return <SegmentedTrack {...props} kind="radio" />;
+}
+
+/** The track behind SegmentedControl and TabsList. Internal. */
+export function SegmentedTrack({
+  kind,
   value: valueProp,
   defaultValue,
   onValueChange,
@@ -70,7 +78,7 @@ export function SegmentedControl({
   style,
   className,
   children,
-}: SegmentedControlProps) {
+}: SegmentedControlProps & { kind: SegmentedCtx['kind'] }) {
   const field = useField();
   const { colors, shadows } = useTheme();
   const [inner, setInner] = React.useState(defaultValue);
@@ -100,6 +108,7 @@ export function SegmentedControl({
   const thumbStyle = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
 
   const ctx: SegmentedCtx = {
+    kind,
     value,
     select: (v) => {
       if (v === value) return;
@@ -118,7 +127,7 @@ export function SegmentedControl({
   return (
     <SegmentedContext.Provider value={ctx}>
       <View
-        accessibilityRole="radiogroup"
+        accessibilityRole={kind === 'tab' ? 'tablist' : 'radiogroup'}
         accessibilityLabel={accessibilityLabel ?? field?.label}
         accessibilityHint={field?.hint}
         accessibilityState={{ disabled: !!disabled }}
@@ -169,10 +178,11 @@ export function SegmentedControlItem({ value, children, icon: Icon, disabled, ac
   const d = dims[ctx.size];
   return (
     <Pressable
-      accessibilityRole="radio"
+      accessibilityRole={ctx.kind}
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ checked, disabled: !!isDisabled }}
-      aria-checked={checked}
+      accessibilityState={ctx.kind === 'tab' ? { selected: checked, disabled: !!isDisabled } : { checked, disabled: !!isDisabled }}
+      aria-checked={ctx.kind === 'radio' ? checked : undefined}
+      aria-selected={ctx.kind === 'tab' ? checked : undefined}
       aria-disabled={!!isDisabled}
       disabled={isDisabled}
       onPress={() => ctx.select(value)}

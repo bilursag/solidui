@@ -2,32 +2,20 @@
 import * as React from 'react';
 import { cn } from './lib/cn.js';
 import { useField } from './input.js';
+import {
+  childValues, segmentClass, segmentRadius, thumbClass, trackClass, trackStyle, type SegmentedShape, type SegmentedSize,
+} from './lib/segmented.js';
 
 type SegmentedCtx = {
   name: string;
   value: string | undefined;
   select: (value: string) => void;
-  size: 'sm' | 'md';
+  size: SegmentedSize;
   /** The segments' radius (the thumb's too), so the focus ring follows the shape. */
   radius: string;
   disabled?: boolean;
 };
 const SegmentedContext = React.createContext<SegmentedCtx | null>(null);
-
-// Track height and padding; the thumb and segments fill the rest.
-const sizes = {
-  sm: 'h-control-xs p-1 text-label',
-  md: 'h-control-sm p-1 text-body-sm',
-} as const;
-
-// With shape="rounded" the segments' radius is the track's minus its 4 px padding, so the corners stay concentric.
-const shapes = {
-  pill: { track: 'rounded-pill', segment: 'rounded-pill' },
-  rounded: {
-    track: { sm: 'rounded-item', md: 'rounded-row' },
-    segment: { sm: 'rounded-[calc(var(--radius-item)-4px)]', md: 'rounded-[calc(var(--radius-row)-4px)]' },
-  },
-} as const;
 
 export interface SegmentedControlProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue' | 'dir'> {
@@ -39,9 +27,9 @@ export interface SegmentedControlProps
   /** The form field name. Generated when left out. */
   name?: string;
   /** Track of 36 (sm) or 44 px (md). */
-  size?: 'sm' | 'md';
+  size?: SegmentedSize;
   /** pill (default): fully round ends. rounded: rounded corners, like Button's shape="rounded". */
-  shape?: 'pill' | 'rounded';
+  shape?: SegmentedShape;
   /** Takes the full available width. */
   block?: boolean;
   disabled?: boolean;
@@ -78,13 +66,9 @@ export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedContro
     const value = valueProp ?? inner;
 
     // The thumb's position comes from the chosen item's index, so it renders on the server too.
-    const values = React.Children.toArray(children).flatMap((child) =>
-      React.isValidElement<{ value?: unknown }>(child) && typeof child.props.value === 'string' ? [child.props.value] : [],
-    );
-    const count = Math.max(values.length, 1);
+    const values = childValues(children);
     const index = value === undefined ? -1 : values.indexOf(value);
-
-    const radius = shape === 'pill' ? shapes.pill.segment : shapes.rounded.segment[size];
+    const radius = segmentRadius(shape, size);
     const ctx: SegmentedCtx = {
       name: name ?? `segmented-${autoName}`,
       value,
@@ -106,26 +90,14 @@ export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedContro
           data-disabled={disabled || undefined}
           aria-labelledby={props['aria-label'] ? undefined : field?.labelId}
           aria-describedby={field?.describedBy}
-          className={cn(
-            'relative isolate grid auto-cols-fr grid-flow-col bg-fill font-rounded font-semibold',
-            block ? 'w-full' : 'inline-grid',
-            'data-disabled:opacity-45',
-            sizes[size],
-            shape === 'pill' ? shapes.pill.track : shapes.rounded.track[size],
-            className,
-          )}
-          style={{ ...style, '--seg-n': count, '--seg-i': Math.max(index, 0) } as React.CSSProperties}
+          className={cn(trackClass(shape, size, block), className)}
+          style={trackStyle(values.length, index, style)}
           {...props}
         >
           <span
             aria-hidden
             data-slot="segmented-control-thumb"
-            className={cn(
-              'pointer-events-none absolute inset-y-1 left-1 -z-10 w-[calc((100%-8px)/var(--seg-n))] bg-surface shadow-raised',
-              'translate-x-[calc(var(--seg-i)*100%)] transition-[translate,opacity] duration-(--sui-dur-spring) ease-spring',
-              radius,
-              index < 0 && 'opacity-0',
-            )}
+            className={thumbClass(radius, index < 0)}
           />
           {children}
         </div>
@@ -157,14 +129,10 @@ export const SegmentedControlItem = React.forwardRef<HTMLInputElement, Segmented
         data-state={checked ? 'checked' : 'unchecked'}
         data-disabled={disabled || undefined}
         className={cn(
-          'press-spring relative flex min-w-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap px-3.5',
-          'text-ink-2 hover:text-ink data-[state=checked]:text-ink',
-          '[&:not(:has(:disabled)):active]:scale-[var(--sui-press-pill)]',
+          segmentClass(ctx.size, ctx.radius),
+          'data-[state=checked]:text-ink [&:not(:has(:disabled)):active]:scale-[var(--sui-press-pill)]',
           // A disabled item dims on its own; when the whole control is disabled, the track dims instead (once).
           'has-focus-visible:focus-ring has-disabled:cursor-not-allowed has-disabled:hover:text-ink-2 data-disabled:opacity-45',
-          ctx.size === 'sm' ? '[&_svg:not([class*=size-])]:size-4' : '[&_svg:not([class*=size-])]:size-4.5',
-          '[&_svg]:pointer-events-none [&_svg]:shrink-0',
-          ctx.radius,
           className,
         )}
       >
