@@ -66,7 +66,7 @@
     "url": "git+https://github.com/bilursag/solidui.git",
     "directory": "packages/native"
   },
-  "homepage": "https://github.com/bilursag/solidui#readme",
+  "homepage": "https://solidui.fmnzs.dev",
   "bugs": "https://github.com/bilursag/solidui/issues",
   "publishConfig": {
     "access": "public"

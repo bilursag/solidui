@@ -8,6 +8,10 @@ import { checkContrast, createTheme, DEFAULT_BRAND, defaultTheme } from '@bilurs
 import { CodeBlock, InstallTabs } from './code';
 import { Preview, Themed, useScheme } from './preview';
 import { Mark } from './site-header';
+import reactPackage from '@bilursag/solidui-react/package.json';
+
+// The published version, major.minor ("0.5").
+const version = reactPackage.version.split('.').slice(0, 2).join('.');
 
 // SolidUI's own ink first (the default theme, with its dark-mode pair), then a few brand colors.
 const swatches = [DEFAULT_BRAND, '#0053cc', '#0a7d5a', '#7c3aed', '#e11d48', '#f59e0b'];
@@ -56,7 +60,7 @@ export function Landing() {
       <section className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pt-12 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_1fr]">
         <div className="flex flex-col items-start gap-7">
           <span className="rounded-pill bg-brand-tint px-3 py-1 text-label font-semibold text-brand-ink">
-            v0.1 · React + React Native
+            v{version} · React + React Native
           </span>
           <h1 className="font-heading text-[2.75rem] leading-[1.05] font-extrabold tracking-heading text-ink sm:text-6xl">
             Soft components.

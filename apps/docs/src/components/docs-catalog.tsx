@@ -93,6 +93,8 @@ export function DocsCatalog() {
   return (
     <ViewModeContext.Provider value={mode}>
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 pb-8 pt-8 sm:px-6">
+        {/* The page's title for screen readers and search engines; the sections carry the visible headings. */}
+        <h1 className="sr-only">SolidUI docs: components and tokens for React and React Native</h1>
         {/* ── Controls + mobile navigation ── */}
         <div className="sticky top-16 z-20 -mx-4 flex flex-col gap-3 bg-canvas/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
           <nav aria-label="Sections" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 lg:hidden">
