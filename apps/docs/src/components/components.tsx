@@ -2,8 +2,8 @@
 
 import * as React from 'react';
 import {
-  AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Car, Eye, EyeOff, Footprints, Globe, Heart, LayoutGrid, List, Mail,
-  Menu, Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2,
+  AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Car, ChevronDown, Copy, Ellipsis, Eye, EyeOff, Footprints, Globe, Heart, LayoutGrid, List, LogOut, Mail,
+  Menu, Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2, User,
 } from 'lucide-react';
 import {
   Avatar, AvatarGroup, Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
@@ -12,6 +12,8 @@ import {
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
   Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue,
   Tabs, TabsContent, TabsList, TabsTrigger, toast,
+  DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
+  DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { DemoRow, PropsTable, Section, Showcase } from './parts';
@@ -1151,6 +1153,110 @@ export function SelectSection() {
 // React Native: the same parts. The list opens in a bottom sheet with the
 // chosen option ticked; pass a title to SelectContent for a heading.
 <SelectContent title="Country">…</SelectContent>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── DropdownMenu ─────────────────────────────────────────────────────────────
+/** Each menu is mounted inside its own demo pane (container) to take that pane's colors. */
+function PaneMenus() {
+  const [pane, setPane] = React.useState<HTMLDivElement | null>(null);
+  const [showDone, setShowDone] = React.useState(true);
+  const [showArchived, setShowArchived] = React.useState(false);
+  const [sort, setSort] = React.useState('new');
+  return (
+    <>
+      <div ref={setPane} className="contents" />
+      <DemoRow label="Actions · icons, shortcuts and a danger item">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="secondary" size="icon" aria-label="More actions"><Ellipsis /></Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent container={pane} align="start">
+            <DropdownMenuItem leading={<Pencil />} shortcut="⌘R">Rename</DropdownMenuItem>
+            <DropdownMenuItem leading={<Copy />} shortcut="⌘D">Duplicate</DropdownMenuItem>
+            <DropdownMenuItem leading={<Share2 />}>Share</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem variant="danger" leading={<Trash2 />} shortcut="⌘⌫">Delete</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="surface"><User /> María <ChevronDown /></Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent container={pane} align="start">
+            <DropdownMenuLabel>maria@acme.com</DropdownMenuLabel>
+            <DropdownMenuItem leading={<User />}>Profile</DropdownMenuItem>
+            <DropdownMenuItem leading={<Settings />} shortcut="⌘,">Settings</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem variant="danger" leading={<LogOut />}>Sign out</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </DemoRow>
+      <DemoRow label="Options · checkbox and radio items">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="tinted"><SlidersHorizontal /> View</Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent container={pane} align="start">
+            <DropdownMenuLabel>Show</DropdownMenuLabel>
+            <DropdownMenuCheckboxItem checked={showDone} onCheckedChange={setShowDone}>Completed tasks</DropdownMenuCheckboxItem>
+            <DropdownMenuCheckboxItem checked={showArchived} onCheckedChange={setShowArchived}>Archived lists</DropdownMenuCheckboxItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+            <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
+              <DropdownMenuRadioItem value="new">Newest first</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="old">Oldest first</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="name">Name</DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </DemoRow>
+    </>
+  );
+}
+
+export function DropdownMenuSection() {
+  return (
+    <Section
+      id="dropdown-menu"
+      eyebrow="Components"
+      title="DropdownMenu"
+      description="A list of actions that opens from a button, built on Radix DropdownMenu: arrow keys and typeahead move through it, Escape closes it and focus goes back to the trigger. It grows in on the spring like Select's list. On React Native it opens as a bottom sheet, like an action sheet. To choose a value for a form, use Select."
+      importLine="import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <PaneMenus />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'open / defaultOpen', type: 'boolean', default: 'false', description: 'On <DropdownMenu>: controlled or uncontrolled. Pair open with onOpenChange.' },
+          { name: 'align / side / sideOffset', type: "'start' | 'center' | 'end' / 'top' | 'right' | 'bottom' | 'left' / number", default: "'center' / 'bottom' / 6", description: 'On <DropdownMenuContent>: where the menu opens next to the trigger. It moves to stay on screen.' },
+          { name: 'container', type: 'HTMLElement | null', default: 'document.body', description: 'On <DropdownMenuContent>: where it mounts. Inside a .dark/.light area it takes that area’s colors.' },
+          { name: 'onSelect', type: '(event) => void', default: '—', description: 'On <DropdownMenuItem>: runs the action, then the menu closes (event.preventDefault() keeps it open). On React Native it runs once the sheet has closed.' },
+          { name: 'leading / shortcut', type: 'ReactNode / string', default: '—', description: 'On items: an icon before the text, and a keyboard shortcut on the right as a hint (it doesn’t bind the keys; web only).' },
+          { name: 'variant', type: "'default' | 'danger'", default: "'default'", description: "On <DropdownMenuItem>: red text and tint for deleting or leaving. 'destructive' is an alias." },
+          { name: 'checked / onCheckedChange', type: 'boolean / (checked) => void', default: 'false', description: 'On <DropdownMenuCheckboxItem>: an on/off option, ticked on the right.' },
+          { name: 'value / onValueChange', type: 'string / (value) => void', default: '—', description: 'On <DropdownMenuRadioGroup>: one choice out of its DropdownMenuRadioItems.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="secondary" size="icon" aria-label="More actions"><Ellipsis /></Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent align="end">
+    <DropdownMenuItem leading={<Pencil />} onSelect={rename}>Rename</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="danger" leading={<Trash2 />} onSelect={remove}>Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+
+// React Native: the same parts in a bottom sheet; icons as components
+<DropdownMenuItem icon={PencilIcon} onSelect={rename}>Rename</DropdownMenuItem>
 `}
       />
     </Section>

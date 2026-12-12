@@ -87,6 +87,7 @@ export const docsNav: DocsGroup[] = [
       component('textarea', 'Textarea', 'Multi-line text input with the look of Input, and autoResize to grow with its text up to a maximum.'),
       component('dialog', 'Dialog', 'A modal built on Radix Dialog: a bottom sheet on phones and a centered window on larger screens, with focus kept inside.'),
       component('select', 'Select', 'A select built on Radix Select, with typeahead, keyboard support, groups and icons, and a hidden native select so forms get the value.'),
+      component('dropdown-menu', 'DropdownMenu', 'A menu of actions built on Radix DropdownMenu, with icons, shortcuts, danger items, checkbox and radio items. A bottom sheet on React Native.'),
       component('tabs', 'Tabs', 'Tabs built on Radix Tabs with a sliding thumb, arrow-key navigation and panels that fade in.'),
       component('toast', 'Toast', 'Toast notifications built on Radix Toast: success, error and action toasts that stack, swipe away, pause while hovered and reach screen readers.'),
     ],

@@ -5,7 +5,7 @@ import { docsPages, findDocsPage } from '@/lib/docs-nav';
 import { InstallSection, ThemingSection } from '@/components/guides';
 import { ColorsSection, ElevationSection, MotionSection, ShapeSection, TypographySection } from '@/components/foundations';
 import {
-  AvatarSection, BadgeSection, ButtonSection, CardSection, CheckboxSection, CheckoutPattern, DialogSection, InputSection, QuantityStepperSection,
+  AvatarSection, BadgeSection, ButtonSection, CardSection, CheckboxSection, CheckoutPattern, DialogSection, DropdownMenuSection, InputSection, QuantityStepperSection,
   RadioGroupSection, SegmentedControlSection, SelectSection, SwitchSection, TabsSection, TextareaSection, ToastSection,
 } from '@/components/components';
 
@@ -30,6 +30,7 @@ const sections: Record<string, React.ComponentType> = {
   textarea: TextareaSection,
   dialog: DialogSection,
   select: SelectSection,
+  'dropdown-menu': DropdownMenuSection,
   tabs: TabsSection,
   toast: ToastSection,
   checkout: CheckoutPattern,

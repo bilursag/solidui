@@ -5,13 +5,16 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import {
-  ArrowRightIcon, EnvelopeSimpleIcon, GlobeIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon, BellIcon, GearIcon, TrayIcon, SlidersHorizontalIcon, SunIcon, TrashIcon,
+  ArrowRightIcon, CopyIcon, DotsThreeIcon, EnvelopeSimpleIcon, PencilSimpleIcon, GlobeIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon, BellIcon, GearIcon, TrayIcon,
+  SlidersHorizontalIcon, SunIcon, TrashIcon,
 } from 'phosphor-react-native';
 import {
   Avatar, AvatarGroup, Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
   Checkbox, Field, Input, QuantityStepper, RadioGroup, RadioGroupItem, Switch, Text, ThemeProvider, createTheme, cx, type ColorScheme,
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
   SegmentedControl, SegmentedControlItem, Textarea,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem,
+  DropdownMenuSeparator, DropdownMenuTrigger,
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Tabs, TabsContent, TabsList, TabsTrigger, Toaster, toast,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
@@ -27,6 +30,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [qty, setQty] = useState(2);
   const [range, setRange] = useState('week');
   const [country, setCountry] = useState<string | undefined>(undefined);
+  const [sort, setSort] = useState('new');
   return (
     <View className="flex-1 bg-canvas">
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
@@ -283,6 +287,39 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
           <CardFooter>
             <Button variant="surface" size="sm" rightIcon={ArrowRightIcon}>Continue</Button>
           </CardFooter>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>DropdownMenu</CardTitle>
+            <CardDescription>Actions in a bottom sheet, like an action sheet.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex-row flex-wrap gap-3">
+            <DropdownMenu>
+              <DropdownMenuTrigger>
+                <Button variant="secondary" size="icon" icon={DotsThreeIcon} accessibilityLabel="More actions" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent title="Weekend trip">
+                <DropdownMenuItem icon={PencilSimpleIcon} onSelect={() => toast({ title: 'Renamed' })}>Rename</DropdownMenuItem>
+                <DropdownMenuItem icon={CopyIcon} onSelect={() => toast({ title: 'Duplicated' })}>Duplicate</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem variant="danger" icon={TrashIcon} onSelect={() => toast({ title: 'Deleted' })}>Delete</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <DropdownMenu>
+              <DropdownMenuTrigger>
+                <Button variant="tinted" leftIcon={SlidersHorizontalIcon}>Sort</Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+                <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
+                  <DropdownMenuRadioItem value="new">Newest first</DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="old">Oldest first</DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="name">Name</DropdownMenuRadioItem>
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </CardContent>
         </Card>
 
         <View className="flex-row flex-wrap gap-2">
