@@ -1,0 +1,117 @@
+/**
+ * Every docs page, in reading order: its URL slug (/docs/<slug>), its label in
+ * the navigation, and the title and description search results and social cards show.
+ */
+export type DocsPage = {
+  slug: string;
+  label: string;
+  /** The <title>; defaults to the label. */
+  title?: string;
+  description: string;
+};
+
+export type DocsGroup = { group: string; pages: DocsPage[] };
+
+const component = (slug: string, label: string, description: string): DocsPage => ({
+  slug,
+  label,
+  title: `${label} component for React and React Native`,
+  description,
+});
+
+export const docsNav: DocsGroup[] = [
+  {
+    group: 'Getting started',
+    pages: [
+      {
+        slug: 'install',
+        label: 'Install',
+        title: 'Install SolidUI',
+        description:
+          'Install SolidUI for React with Tailwind CSS v4 or for React Native with NativeWind. Three packages share one set of design tokens.',
+      },
+      {
+        slug: 'theming',
+        label: 'Theming',
+        description:
+          'Re-brand SolidUI from one color: the brand tokens are derived from it and every text and background pair is checked against WCAG AA.',
+      },
+    ],
+  },
+  {
+    group: 'Foundations',
+    pages: [
+      {
+        slug: 'colors',
+        label: 'Colors',
+        title: 'Color tokens',
+        description: 'SolidUI color tokens in light and dark: surfaces, ink, brand and status colors, each pair checked for contrast.',
+      },
+      {
+        slug: 'typography',
+        label: 'Typography',
+        description: 'The SolidUI type scale: Montserrat for large titles, Open Runde for everything else, with size and line height together.',
+      },
+      {
+        slug: 'shape',
+        label: 'Radii and heights',
+        title: 'Radii and control heights',
+        description: 'Corner radius and control height tokens in SolidUI: generous corners and tall, touch-friendly controls.',
+      },
+      {
+        slug: 'elevation',
+        label: 'Elevation',
+        title: 'Elevation and shadows',
+        description: 'Shadow tokens instead of borders. In dark mode every level adds a 1 px ring of light so surfaces stay visible.',
+      },
+      {
+        slug: 'motion',
+        label: 'Motion',
+        description: 'Spring and fade motion tokens in SolidUI, and how they drop to zero with the reduce-motion setting.',
+      },
+    ],
+  },
+  {
+    group: 'Components',
+    pages: [
+      component('button', 'Button', 'A pill or rounded button with variants, sizes, icons and a spring press. Accessible, themeable, light and dark.'),
+      component('input', 'Input and Field', 'A borderless text input that becomes a raised surface on focus. Field wires the label, hint and error to screen readers.'),
+      component('card', 'Card', 'A surface with a large radius and a soft shadow: default, muted, brand and interactive cards with header, content and footer.'),
+      component('badge', 'Badge', 'Status pills that use the theme tokens, so they read well in light and dark.'),
+      component('quantity-stepper', 'QuantityStepper', 'A minus, value, plus control whose number rolls with each change and shakes at its limits.'),
+      component('switch', 'Switch', 'An on or off toggle applied at once, with a spring thumb and contrast-checked track colors.'),
+      component('checkbox', 'Checkbox', 'A styled native checkbox: forms, labels and required work as usual, and the tick draws itself.'),
+      component('radio-group', 'RadioGroup', 'One choice out of a few, with real radio inputs: Tab enters once and the arrow keys move the choice.'),
+      component('segmented-control', 'SegmentedControl', 'A few options side by side, one chosen, with a thumb that slides on a spring. Keyboard and form friendly.'),
+      component('textarea', 'Textarea', 'Multi-line text input with the look of Input, and autoResize to grow with its text up to a maximum.'),
+      component('dialog', 'Dialog', 'A modal built on Radix Dialog: a bottom sheet on phones and a centered window on larger screens, with focus kept inside.'),
+      component('select', 'Select', 'A select built on Radix Select, with typeahead, keyboard support, groups and icons, and a hidden native select so forms get the value.'),
+      component('tabs', 'Tabs', 'Tabs built on Radix Tabs with a sliding thumb, arrow-key navigation and panels that fade in.'),
+      component('toast', 'Toast', 'Toast notifications built on Radix Toast: success, error and action toasts that stack, swipe away, pause while hovered and reach screen readers.'),
+    ],
+  },
+  {
+    group: 'Patterns',
+    pages: [
+      {
+        slug: 'checkout',
+        label: 'Checkout',
+        title: 'Checkout pattern',
+        description: 'SolidUI components together in a checkout: a product card, a quantity stepper, a form and a total.',
+      },
+    ],
+  },
+];
+
+export const docsPages: DocsPage[] = docsNav.flatMap((g) => g.pages);
+
+export function findDocsPage(slug: string) {
+  const index = docsPages.findIndex((p) => p.slug === slug);
+  if (index < 0) return undefined;
+  return {
+    page: docsPages[index],
+    group: docsNav.find((g) => g.pages.includes(docsPages[index]))!.group,
+    prev: docsPages[index - 1],
+    next: docsPages[index + 1],
+  };
+}

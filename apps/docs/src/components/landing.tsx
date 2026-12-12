@@ -74,7 +74,7 @@ export function Landing() {
           <InstallTabs pkg="@bilursag/solidui-react" />
           <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link href="/docs">Get started <ArrowRight /></Link>
+              <Link href="/docs/install">Get started <ArrowRight /></Link>
             </Button>
             <Button asChild size="lg" variant="surface">
               <Link href="/theme"><Palette /> Build a theme</Link>
