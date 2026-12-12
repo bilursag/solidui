@@ -70,3 +70,7 @@ export { Slider, type SliderProps } from './slider.js';
 export {
   Alert, AlertTitle, AlertDescription, AlertActions, type AlertProps, type AlertTextProps,
 } from './alert.js';
+export {
+  Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis,
+  type BreadcrumbLinkProps, type BreadcrumbLinkRef, type BreadcrumbEllipsisProps,
+} from './breadcrumb.js';

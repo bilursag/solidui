@@ -7,7 +7,7 @@ import { useFonts } from 'expo-font';
 import {
   ArrowRightIcon, CopyIcon, DotsThreeIcon, EnvelopeSimpleIcon, FolderIcon, PencilSimpleIcon, GlobeIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon,
   BellIcon, GearIcon, TrayIcon, SlidersHorizontalIcon, SunIcon, TrashIcon,
-  MagnifyingGlassIcon, PackageIcon, PlusIcon, ReceiptIcon, UsersIcon,
+  MagnifyingGlassIcon, PackageIcon, PlusIcon, ReceiptIcon, UsersIcon, HouseIcon,
 } from 'phosphor-react-native';
 import {
   Avatar, AvatarGroup, Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
@@ -22,6 +22,7 @@ import {
   Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger,
   Accordion, AccordionContent, AccordionItem, AccordionTrigger, Progress, Slider,
   Alert, AlertActions, AlertDescription, AlertTitle,
+  Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -216,6 +217,53 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 </PopoverClose>
               </PopoverContent>
             </Popover>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Breadcrumb</CardTitle>
+            <CardDescription>Where the current screen sits; the middle levels fold into a menu.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink icon={HouseIcon} onPress={() => toast({ title: 'Home' })}>Home</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbLink onPress={() => toast({ title: 'Orders' })}>Orders</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>#1042</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink>Projects</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger>
+                      <BreadcrumbEllipsis />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent title="More pages">
+                      <DropdownMenuItem icon={FolderIcon}>Website redesign</DropdownMenuItem>
+                      <DropdownMenuItem icon={FolderIcon}>Design system</DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator>/</BreadcrumbSeparator>
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Setting up payments, taxes and invoices</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
           </CardContent>
         </Card>
 
