@@ -1,5 +1,11 @@
 # playground
 
+## 0.0.12
+
+### Patch Changes
+
+- @bilursag/solidui-native@0.9.0
+
 ## 0.0.11
 
 ### Patch Changes
