@@ -76,6 +76,7 @@ export const docsNav: DocsGroup[] = [
     pages: [
       component('button', 'Button', 'A pill or rounded button with variants, sizes, icons and a spring press. Accessible, themeable, light and dark.'),
       component('input', 'Input and Field', 'A borderless text input that becomes a raised surface on focus. Field wires the label, hint and error to screen readers.'),
+      component('field', 'Field and Fieldset', 'Field wires a label, a hint and an error to any control: inputs, selects, radio groups, steppers. Fieldset titles a group of checkboxes or fields.'),
       component('card', 'Card', 'A surface with a large radius and a soft shadow: default, muted, brand and interactive cards with header, content and footer.'),
       component('badge', 'Badge', 'Status pills that use the theme tokens, so they read well in light and dark.'),
       component('avatar', 'Avatar', 'A profile picture with initials as the fallback, an online status dot, and AvatarGroup to stack a few with a +N.'),

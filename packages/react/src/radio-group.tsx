@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { cn } from './lib/cn.js';
 import { controlSizes, controlWrapper, radioInput, type ControlSize } from './lib/control.js';
-import { useField } from './input.js';
+import { useFieldGroup, useFieldInvalid } from './input.js';
 
 type RadioCtx = {
   name: string;
@@ -57,11 +57,11 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
     },
     ref,
   ) => {
-    const field = useField();
+    const field = useFieldGroup();
     const autoName = React.useId();
     const [inner, setInner] = React.useState(defaultValue);
     const value = valueProp ?? inner;
-    const isInvalid = invalid ?? field?.invalid ?? false;
+    const isInvalid = useFieldInvalid(invalid);
     const ctx: RadioCtx = {
       name: name ?? `radio-${autoName}`,
       value,

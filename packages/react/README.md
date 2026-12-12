@@ -1,6 +1,6 @@
 # @bilursag/solidui-react
 
-[SolidUI](https://solidui.fmnzs.dev) for React and Tailwind CSS v4: Button, Input + Field, Card, Badge, Avatar, Spinner, Skeleton, QuantityStepper, Switch, Checkbox, RadioGroup, SegmentedControl, Textarea, Dialog, Select, DropdownMenu, Tabs, Tooltip, NavItem, Navbar, Sidebar, Toast, Command and Kbd. Soft surfaces, pill-shaped controls, spring motion and WCAG-checked themes.
+[SolidUI](https://solidui.fmnzs.dev) for React and Tailwind CSS v4: Button, Input + Field + Fieldset, Card, Badge, Avatar, Spinner, Skeleton, QuantityStepper, Switch, Checkbox, RadioGroup, SegmentedControl, Textarea, Dialog, Select, DropdownMenu, Tabs, Tooltip, NavItem, Navbar, Sidebar, Toast, Command and Kbd. Soft surfaces, pill-shaped controls, spring motion and WCAG-checked themes.
 
 ```bash
 npm install @bilursag/solidui-react

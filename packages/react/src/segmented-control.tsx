@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { cn } from './lib/cn.js';
-import { useField } from './input.js';
+import { useFieldGroup } from './input.js';
 import {
   childValues, segmentClass, segmentRadius, thumbClass, trackClass, trackStyle, type SegmentedShape, type SegmentedSize,
 } from './lib/segmented.js';
@@ -60,7 +60,7 @@ export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedContro
     },
     ref,
   ) => {
-    const field = useField();
+    const field = useFieldGroup();
     const autoName = React.useId();
     const [inner, setInner] = React.useState(defaultValue);
     const value = valueProp ?? inner;

@@ -2,7 +2,7 @@
 import * as React from 'react';
 import * as SelectPrimitive from '@radix-ui/react-select';
 import { cn } from './lib/cn.js';
-import { useField } from './input.js';
+import { useField, useFieldInvalid } from './input.js';
 
 /**
  * Pick one option from a list that opens over the page, built on Radix Select:
@@ -56,7 +56,7 @@ export interface SelectTriggerProps extends React.ComponentPropsWithoutRef<typeo
 export const SelectTrigger = React.forwardRef<React.ComponentRef<typeof SelectPrimitive.Trigger>, SelectTriggerProps>(
   ({ className, size = 'md', invalid, leading, children, ...props }, ref) => {
     const field = useField();
-    const isInvalid = invalid ?? field?.invalid ?? false;
+    const isInvalid = useFieldInvalid(invalid);
     return (
       <SelectPrimitive.Trigger
         ref={ref}
@@ -68,9 +68,10 @@ export const SelectTrigger = React.forwardRef<React.ComponentRef<typeof SelectPr
           'group/select press-spring flex w-full cursor-pointer items-center gap-2.5 rounded-row bg-fill px-4 text-left',
           'font-rounded text-body font-medium text-ink outline-none',
           'hover:bg-fill-strong',
-          'focus-visible:bg-surface focus-visible:shadow-raised focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-0',
+          // outline-solid as well: outline-none above leaves the style at none, and a width alone draws nothing.
+          'focus-visible:bg-surface focus-visible:shadow-raised focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-offset-0',
           'data-[state=open]:bg-surface data-[state=open]:shadow-raised',
-          'aria-invalid:outline-2 aria-invalid:outline-danger aria-invalid:outline-offset-0',
+          'aria-invalid:outline-2 aria-invalid:outline-solid aria-invalid:outline-danger aria-invalid:outline-offset-0',
           'disabled:pointer-events-none disabled:opacity-45',
           // The placeholder is lighter, like Input's.
           'data-placeholder:text-ink-3',

@@ -7,7 +7,7 @@ import {
   Archive, FileDown, Package, Receipt, Send, UserPlus, Bold, Italic, Underline, Link2,
 } from 'lucide-react';
 import {
-  Avatar, AvatarGroup, Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
+  Avatar, AvatarGroup, Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Fieldset, Input,
   Checkbox, QuantityStepper, RadioGroup, RadioGroupItem, Switch, cn,
   SegmentedControl, SegmentedControlItem, Textarea,
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
@@ -175,6 +175,138 @@ export function InputSection() {
 <Field label="Código" optional="(opcional)">
   <Input />
 </Field>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Field and Fieldset ───────────────────────────────────────────────────────
+function FieldDemos() {
+  const [pane, setPane] = React.useState<HTMLDivElement | null>(null);
+  const [errors, setErrors] = React.useState(false);
+  const [locked, setLocked] = React.useState(false);
+  return (
+    <>
+      <div ref={setPane} className="contents" />
+      <DemoRow label="Show the errors">
+        <Switch checked={errors} onCheckedChange={setErrors} aria-label="Show the errors" />
+      </DemoRow>
+      <DemoRow label="Every control takes the Field’s label, hint and error" className="block">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="Country" hint="Where we ship the order." error={errors ? 'Choose a country.' : undefined}>
+            <Select>
+              <SelectTrigger leading={<Globe />}>
+                <SelectValue placeholder="Choose one" />
+              </SelectTrigger>
+              <SelectContent container={pane}>
+                <SelectItem value="cl">Chile</SelectItem>
+                <SelectItem value="ar">Argentina</SelectItem>
+                <SelectItem value="pe">Peru</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field label="Tickets" hint="Up to 6 per order." error={errors ? 'Only 4 are left.' : undefined}>
+            <QuantityStepper defaultValue={2} max={6} size="sm" />
+          </Field>
+          <Field label="Delivery" error={errors ? 'Express isn’t available for this address.' : undefined}>
+            <RadioGroup defaultValue="express">
+              <Option control={<RadioGroupItem value="standard" />} title="Standard" description="3 to 5 days, free." />
+              <Option control={<RadioGroupItem value="express" />} title="Express" description="Tomorrow, $9." />
+            </RadioGroup>
+          </Field>
+          <div className="flex flex-col gap-5">
+            <Field label="Size" hint="It runs small: take one up.">
+              <SegmentedControl defaultValue="m" block>
+                {['S', 'M', 'L', 'XL'].map((t) => (
+                  <SegmentedControlItem key={t} value={t.toLowerCase()}>{t}</SegmentedControlItem>
+                ))}
+              </SegmentedControl>
+            </Field>
+            <Field label="Gift note" optional error={errors ? 'Keep it under 120 characters.' : undefined}>
+              <Textarea placeholder="Happy birthday!" rows={2} />
+            </Field>
+          </div>
+        </div>
+      </DemoRow>
+      <DemoRow label="Fieldset: a titled group of controls that each have their own label" className="block">
+        <div className="grid gap-8 sm:grid-cols-2">
+          <Fieldset
+            legend="Notify me about"
+            hint="We never send more than one email a week."
+            error={errors ? 'Choose at least one.' : undefined}
+            disabled={locked}
+          >
+            <Option control={<Checkbox defaultChecked />} title="Orders and deliveries" />
+            <Option control={<Checkbox />} title="Offers" />
+            <Option control={<Checkbox />} title="News from the shop" />
+          </Fieldset>
+          <Fieldset legend="Shipping address" disabled={locked}>
+            <Field label="Street">
+              <Input placeholder="Av. Providencia 1234" />
+            </Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="City">
+                <Input placeholder="Santiago" />
+              </Field>
+              <Field label="Postcode">
+                <Input placeholder="7500000" />
+              </Field>
+            </div>
+          </Fieldset>
+        </div>
+      </DemoRow>
+      <DemoRow label="disabled on the Fieldset disables everything inside">
+        <Switch checked={locked} onCheckedChange={setLocked} aria-label="Disable the fieldsets" />
+      </DemoRow>
+    </>
+  );
+}
+
+export function FieldSection() {
+  return (
+    <Section
+      id="field"
+      eyebrow="Components"
+      title="Field and Fieldset"
+      description="Field puts a label over a control and a hint or an error under it, and wires them up: the label names the control, the message describes it, and an error turns the control’s ring red. It works the same with every control: Input, Textarea, Select, RadioGroup, SegmentedControl, QuantityStepper, Switch and Checkbox. Fieldset titles a group of controls that each have their own label, like a few checkboxes or an address."
+      importLine="import { Field, Fieldset } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <FieldDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'label', type: 'ReactNode', default: '—', description: 'On <Field>: names the control. For one input it’s a <label for>; a group (RadioGroup, SegmentedControl, QuantityStepper) takes it by aria-labelledby.' },
+          { name: 'hint / error', type: 'ReactNode', default: '—', description: 'On <Field> and <Fieldset>: the message under it, linked with aria-describedby. An error replaces the hint, is announced, and marks the controls inside as invalid.' },
+          { name: 'optional', type: 'boolean | ReactNode', default: '—', description: 'On <Field> and <Fieldset>: true shows “(optional)”; pass text to translate it.' },
+          { name: 'id', type: 'string', default: 'generated', description: 'On <Field>: the control’s id.' },
+          { name: 'legend', type: 'ReactNode', default: '—', description: 'On <Fieldset>: the group’s title, a <legend> that screen readers read before each control inside.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'On <Fieldset>: disables every control inside, and forms skip their values. Web only; on React Native disable each control.' },
+          { name: 'orientation', type: "'vertical' | 'horizontal'", default: "'vertical'", description: 'On <Fieldset>: a column, or a row that wraps.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Field label="Country" hint="Where we ship the order." error={errors.country}>
+  <Select value={country} onValueChange={setCountry}>
+    <SelectTrigger><SelectValue placeholder="Choose one" /></SelectTrigger>
+    <SelectContent>…</SelectContent>
+  </Select>
+</Field>
+
+<Field label="Tickets" hint="Up to 6 per order.">
+  <QuantityStepper value={tickets} onValueChange={setTickets} max={6} />
+</Field>
+
+<Fieldset legend="Notify me about" error={errors.topics}>
+  <label><Checkbox name="topics" value="orders" /> Orders and deliveries</label>
+  <label><Checkbox name="topics" value="offers" /> Offers</label>
+</Fieldset>
+
+// React Native: the same parts. The label and the message become the
+// control's accessibilityLabel and accessibilityHint; the legend is a header.
+<Field label="Tickets"><QuantityStepper /></Field>
 `}
       />
     </Section>

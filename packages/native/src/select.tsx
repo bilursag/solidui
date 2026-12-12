@@ -3,7 +3,7 @@ import { Pressable, ScrollView, View, useWindowDimensions, type ViewProps } from
 import * as Haptics from 'expo-haptics';
 import { cx } from './lib.js';
 import { Text } from './text.js';
-import { useField } from './input.js';
+import { useField, useFieldInvalid } from './input.js';
 import { useTheme } from './theme.js';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './dialog.js';
 import type { IconComponent } from './button.js';
@@ -139,7 +139,7 @@ export function SelectTrigger({ size = 'md', invalid, leftIcon: Left, accessibil
   const ctx = useSelect('SelectTrigger');
   const field = useField();
   const { colors, shadows } = useTheme();
-  const isInvalid = invalid ?? field?.invalid ?? false;
+  const isInvalid = useFieldInvalid(invalid);
   const chosen = ctx.value === undefined ? undefined : ctx.labels.get(ctx.value);
   return (
     <Pressable

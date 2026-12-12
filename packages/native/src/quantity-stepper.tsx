@@ -15,6 +15,7 @@ import Animated, {
 import * as Haptics from 'expo-haptics';
 import { motion, typeScale } from '@bilursag/solidui-tokens';
 import { Button, type IconComponent } from './button.js';
+import { useField } from './input.js';
 import { Text } from './text.js';
 
 export interface QuantityStepperProps extends Omit<ViewProps, 'children'> {
@@ -33,7 +34,7 @@ export interface QuantityStepperProps extends Omit<ViewProps, 'children'> {
   /** Button style. Use `surface` on gray backgrounds (a muted card), where `secondary` blends in. */
   variant?: 'secondary' | 'surface';
   disabled?: boolean;
-  /** Name read by screen readers for the whole control ("Quantity" by default). */
+  /** Name read by screen readers for the whole control: the surrounding Field's label, else "Quantity". */
   accessibilityLabel?: string;
   /** Replaces the − icon. */
   decrementIcon?: IconComponent;
@@ -64,7 +65,7 @@ export function QuantityStepper({
   size = 'md',
   variant = 'secondary',
   disabled = false,
-  accessibilityLabel = 'Quantity',
+  accessibilityLabel,
   decrementIcon = MinusIcon,
   incrementIcon = PlusIcon,
   haptics = true,
@@ -72,6 +73,7 @@ export function QuantityStepper({
   style,
   ...props
 }: QuantityStepperProps) {
+  const field = useField();
   const [inner, setInner] = React.useState(() => clamp(defaultValue ?? min, min, max));
   const value = valueProp ?? inner;
   const atMin = value <= min;
@@ -128,7 +130,8 @@ export function QuantityStepper({
     <View
       accessible
       accessibilityRole="adjustable"
-      accessibilityLabel={accessibilityLabel}
+      accessibilityLabel={accessibilityLabel ?? field?.label ?? 'Quantity'}
+      accessibilityHint={props.accessibilityHint ?? field?.hint}
       accessibilityState={{ disabled }}
       aria-valuemin={Number.isFinite(min) ? min : undefined}
       aria-valuemax={Number.isFinite(max) ? max : undefined}

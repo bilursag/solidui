@@ -4,7 +4,7 @@ import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withSprin
 import * as Haptics from 'expo-haptics';
 import { motion } from '@bilursag/solidui-tokens';
 import { cx } from './lib.js';
-import { useField } from './input.js';
+import { useField, useFieldInvalid } from './input.js';
 import { useTheme } from './theme.js';
 
 // Track width and height, thumb and pressed-thumb width (px). The thumb sits 3 px from the edge.
@@ -57,7 +57,7 @@ export function Switch({
   const { colors, shadows } = useTheme();
   const [inner, setInner] = React.useState(defaultChecked);
   const checked = checkedProp ?? inner;
-  const isInvalid = invalid ?? field?.invalid ?? false;
+  const isInvalid = useFieldInvalid(invalid);
   const d = dims[size];
 
   // Position rides the spring (it overshoots a little); color fades, so it never overshoots.

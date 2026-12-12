@@ -8,6 +8,15 @@ import type { IconComponent } from './button.js';
 
 type FieldCtx = { label?: string; hint?: string; invalid: boolean };
 const FieldContext = React.createContext<FieldCtx | null>(null);
+/** Set by <Fieldset error>: every control inside shows as invalid. */
+const FieldsetContext = React.createContext<{ invalid: boolean } | null>(null);
+
+/** Whether a control shows as invalid: its own prop, else its Field's or its Fieldset's error. Internal. */
+export function useFieldInvalid(invalid?: boolean) {
+  const field = React.useContext(FieldContext);
+  const fieldset = React.useContext(FieldsetContext);
+  return invalid ?? (!!field?.invalid || !!fieldset?.invalid);
+}
 
 /** The surrounding <Field>'s label, hint and error state, for other controls (Switch…). Internal. */
 export function useField() {
@@ -42,7 +51,7 @@ export const Input: React.ForwardRefExoticComponent<InputProps & React.RefAttrib
   const field = React.useContext(FieldContext);
   const { colors, shadows } = useTheme();
   const [focused, setFocused] = React.useState(false);
-  const isInvalid = invalid ?? field?.invalid ?? false;
+  const isInvalid = useFieldInvalid(invalid);
   return (
     <View
       className={cx(
@@ -114,5 +123,48 @@ export function Field({ label, hint, error, optional, className, children }: Fie
         )}
       </View>
     </FieldContext.Provider>
+  );
+}
+
+export interface FieldsetProps {
+  /** The group's title, shown on top. Screen readers reach it as a heading. */
+  legend: string;
+  hint?: string;
+  /** Error message; also marks every control inside as invalid. */
+  error?: string;
+  /** Marks the group as optional. `true` shows "(optional)"; pass text to translate it. */
+  optional?: boolean | string;
+  /** How the controls inside are laid out: a column (default) or a row that wraps. */
+  orientation?: 'vertical' | 'horizontal';
+  className?: string;
+  children: React.ReactNode;
+}
+
+/**
+ * A titled group of controls that each have their own label: a few Checkboxes or
+ * Switches, or several Fields that belong together. Same API as on the web, except
+ * `disabled`: React Native has no fieldset, so disable each control instead.
+ */
+export function Fieldset({ legend, hint, error, optional, orientation = 'vertical', className, children }: FieldsetProps) {
+  const message = error ?? hint;
+  return (
+    <FieldsetContext.Provider value={{ invalid: !!error }}>
+      <View className={cx('gap-3', className)}>
+        <Text variant="label" tone="ink" className="px-1" accessibilityRole="header">
+          {legend}
+          {optional && (
+            <Text variant="label" weight="medium" tone="ink-2">
+              {' '}{optional === true ? '(optional)' : optional}
+            </Text>
+          )}
+        </Text>
+        <View className={orientation === 'vertical' ? 'gap-3' : 'flex-row flex-wrap gap-x-6 gap-y-3'}>{children}</View>
+        {message && (
+          <Text variant="caption" tone={error ? 'danger' : 'ink-2'} className="px-1" accessibilityRole={error ? 'alert' : undefined}>
+            {message}
+          </Text>
+        )}
+      </View>
+    </FieldsetContext.Provider>
   );
 }

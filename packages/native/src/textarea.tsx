@@ -2,7 +2,7 @@ import * as React from 'react';
 import { TextInput, type TextInputProps } from 'react-native';
 import { typeScale } from '@bilursag/solidui-tokens';
 import { cx } from './lib.js';
-import { useField, type InputRef } from './input.js';
+import { useField, useFieldInvalid, type InputRef } from './input.js';
 import { useTheme } from './theme.js';
 
 // Vertical padding (py-3) and the always-there 2 px border, added to the lines' height.
@@ -34,7 +34,7 @@ export const Textarea: React.ForwardRefExoticComponent<TextareaProps & React.Ref
   const field = useField();
   const { colors, shadows } = useTheme();
   const [focused, setFocused] = React.useState(false);
-  const isInvalid = invalid ?? field?.invalid ?? false;
+  const isInvalid = useFieldInvalid(invalid);
   return (
     <TextInput
       ref={ref}

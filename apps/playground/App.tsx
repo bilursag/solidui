@@ -11,7 +11,7 @@ import {
 } from 'phosphor-react-native';
 import {
   Avatar, AvatarGroup, Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
-  Checkbox, Field, Input, QuantityStepper, RadioGroup, RadioGroupItem, Switch, Text, ThemeProvider, createTheme, cx, type ColorScheme,
+  Checkbox, Field, Fieldset, Input, QuantityStepper, RadioGroup, RadioGroupItem, Switch, Text, ThemeProvider, createTheme, cx, type ColorScheme,
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
   SegmentedControl, SegmentedControlItem, Textarea, NavItem, Tooltip, TooltipContent, TooltipTrigger, Navbar, NavbarActions, NavbarBrand, NavbarLinks, NavbarMenu,
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem,
@@ -275,6 +275,13 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
           <Field label="Delivery notes" optional hint="It grows from 2 to 5 lines.">
             <Textarea rows={2} maxRows={5} placeholder="Leave it with the doorman." />
           </Field>
+          <Field label="Tickets" hint="Up to 6 per order.">
+            <QuantityStepper size="sm" defaultValue={2} max={6} />
+          </Field>
+          <Fieldset legend="Notify me about" error="Choose at least one.">
+            <Checkbox label="Orders and deliveries" />
+            <Checkbox label="Offers" />
+          </Fieldset>
         </Card>
 
         <Card>

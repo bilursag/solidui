@@ -2,6 +2,7 @@
 import * as React from 'react';
 import { Button } from './button.js';
 import { cn } from './lib/cn.js';
+import { useFieldGroup } from './input.js';
 
 export interface QuantityStepperProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
@@ -38,7 +39,8 @@ const buttonSize = { sm: 'icon-sm', md: 'icon' } as const;
  * shrinks. At a limit the button looks disabled but still answers: the number
  * gives a short shake, so it is clear why it does not change. Each digit has the
  * same width and the box fits the largest value, so the layout never jumps.
- * Every motion turns instant under prefers-reduced-motion.
+ * Every motion turns instant under prefers-reduced-motion. Inside <Field label>
+ * the field's label names the group and its hint describes it.
  */
 export const QuantityStepper = React.forwardRef<HTMLDivElement, QuantityStepperProps>(
   (
@@ -61,6 +63,7 @@ export const QuantityStepper = React.forwardRef<HTMLDivElement, QuantityStepperP
     },
     ref,
   ) => {
+    const field = useFieldGroup();
     const [inner, setInner] = React.useState(() => clamp(defaultValue ?? min, min, max));
     const value = valueProp ?? inner;
     const numberRef = React.useRef<HTMLOutputElement>(null);
@@ -95,6 +98,8 @@ export const QuantityStepper = React.forwardRef<HTMLDivElement, QuantityStepperP
         role="group"
         data-slot="quantity-stepper"
         data-disabled={disabled || undefined}
+        aria-labelledby={props['aria-label'] ? undefined : field?.labelId}
+        aria-describedby={field?.describedBy}
         className={cn('inline-flex items-center gap-3', className)}
         {...props}
       >

@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { cn } from './lib/cn.js';
-import { useField } from './input.js';
+import { useField, useFieldInvalid } from './input.js';
 
 export interface SwitchProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange' | 'value' | 'defaultValue' | 'type'> {
@@ -52,7 +52,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
     const field = useField();
     const [inner, setInner] = React.useState(defaultChecked);
     const checked = checkedProp ?? inner;
-    const isInvalid = invalid ?? field?.invalid ?? false;
+    const isInvalid = useFieldInvalid(invalid);
 
     return (
       <>

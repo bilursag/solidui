@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { cn } from './lib/cn.js';
 import { checkboxInput, controlSizes, controlWrapper, type ControlSize } from './lib/control.js';
-import { useField } from './input.js';
+import { useField, useFieldInvalid } from './input.js';
 
 export type CheckedState = boolean | 'indeterminate';
 
@@ -41,7 +41,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
     React.useEffect(() => {
       if (inner.current) inner.current.indeterminate = checked === 'indeterminate';
     }, [checked]);
-    const isInvalid = invalid ?? field?.invalid ?? false;
+    const isInvalid = useFieldInvalid(invalid);
 
     return (
       <span data-slot="checkbox" className={cn(controlWrapper, controlSizes[size], className)}>

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { View, type ViewProps } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { ControlRow, controlDims, useSpringFlag, type ControlProps, type ControlSize } from './control.js';
-import { useField } from './input.js';
+import { useField, useFieldInvalid } from './input.js';
 import { cx } from './lib.js';
 import { useTheme } from './theme.js';
 
@@ -48,6 +48,7 @@ export function RadioGroup({
   ...props
 }: RadioGroupProps) {
   const field = useField();
+  const isInvalid = useFieldInvalid(invalid);
   const [inner, setInner] = React.useState(defaultValue);
   const value = valueProp ?? inner;
   const ctx: RadioCtx = {
@@ -58,7 +59,7 @@ export function RadioGroup({
     },
     size,
     disabled,
-    invalid: invalid ?? field?.invalid,
+    invalid: isInvalid,
     haptics,
   };
   return (
