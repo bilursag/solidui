@@ -14,6 +14,7 @@ import {
   Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue,
   Tabs, TabsContent, TabsList, TabsTrigger, toast, NavItem,
   Navbar, NavbarActions, NavbarBrand, NavbarLinks, NavbarMenu,
+  SidebarLayout, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarFooter, SidebarInset, SidebarTrigger,
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator,
@@ -1603,6 +1604,151 @@ const links = (
     </NavbarLinks>
   </NavbarMenu>
 </Navbar>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Sidebar ──────────────────────────────────────────────────────────────────
+const sidebarPages = [
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid },
+  { id: 'inbox', label: 'Inbox', icon: Inbox, badge: 3 },
+  { id: 'orders', label: 'Orders', icon: Receipt },
+  { id: 'customers', label: 'Customers', icon: Users },
+];
+const sidebarProjects = [
+  { id: 'website', label: 'Website' },
+  { id: 'mobile-app', label: 'Mobile app' },
+];
+
+/** One demo app. Its drawer mounts in the pane (container) to take the pane's colors. */
+function DemoSidebarApp({ pane }: { pane: HTMLDivElement | null }) {
+  const [page, setPage] = React.useState('inbox');
+  const all = [...sidebarPages, ...sidebarProjects];
+  const go = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    setPage(id);
+  };
+  return (
+    <SidebarLayout className="h-[34rem]">
+      <Sidebar container={pane} className="h-full" size="sm">
+        <SidebarHeader>
+          <span className="flex size-8 items-center justify-center rounded-item bg-brand text-on-brand">
+            <Package className="size-4" />
+          </span>
+          Acme
+        </SidebarHeader>
+        <SidebarContent aria-label="Demo">
+          <SidebarGroup>
+            {sidebarPages.map(({ id, label, icon: Icon, badge }) => (
+              <NavItem key={id} href={`#${id}`} active={page === id} leading={<Icon />} badge={badge} onClick={go(id)}>
+                {label}
+              </NavItem>
+            ))}
+          </SidebarGroup>
+          <SidebarGroup label="Projects">
+            {sidebarProjects.map(({ id, label }) => (
+              <NavItem key={id} href={`#${id}`} active={page === id} leading={<Folder />} onClick={go(id)}>
+                {label}
+              </NavItem>
+            ))}
+          </SidebarGroup>
+        </SidebarContent>
+        <SidebarFooter>
+          <NavItem href="#settings" active={page === 'settings'} leading={<Settings />} onClick={go('settings')}>
+            Settings
+          </NavItem>
+          <div className="flex items-center gap-2.5 px-3 py-2">
+            <Avatar size="sm" name={people[0].name} src={people[0].src} />
+            <span className="truncate text-label font-semibold text-ink">{people[0].name}</span>
+          </div>
+        </SidebarFooter>
+      </Sidebar>
+      <SidebarInset className="m-2 rounded-card bg-surface shadow-soft">
+        <div className="flex h-14 shrink-0 items-center gap-2 px-3">
+          <SidebarTrigger />
+          <span className="text-label font-semibold text-ink">{all.find((p) => p.id === page)?.label ?? 'Settings'}</span>
+        </div>
+        <div className="flex flex-col gap-2 px-4 pt-2" aria-hidden>
+          <div className="h-3 w-2/5 rounded-pill bg-fill" />
+          <div className="h-3 w-4/5 rounded-pill bg-fill" />
+          <div className="h-3 w-3/5 rounded-pill bg-fill" />
+        </div>
+      </SidebarInset>
+    </SidebarLayout>
+  );
+}
+
+function SidebarDemos() {
+  const [pane, setPane] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <>
+      <div ref={setPane} className="contents" />
+      <DemoRow label="The button folds the column away. Drag the corner to make it narrower: under 768 px it becomes a drawer" className="block">
+        <div className="w-full min-w-72 max-w-full resize-x overflow-hidden rounded-card bg-canvas shadow-soft">
+          <DemoSidebarApp pane={pane} />
+        </div>
+      </DemoRow>
+      <DemoRow label="On a phone (360 px): the button opens the same content in a drawer" className="block">
+        <div className="w-[22.5rem] max-w-full overflow-hidden rounded-card bg-canvas shadow-soft">
+          <DemoSidebarApp pane={pane} />
+        </div>
+      </DemoRow>
+    </>
+  );
+}
+
+export function SidebarSection() {
+  return (
+    <Section
+      id="sidebar"
+      eyebrow="Components"
+      title="Sidebar"
+      description="A column of navigation beside the page, for apps and dashboards. You write its content once: when there’s room it’s a sticky column that SidebarTrigger folds away, and below the collapse width the same content opens in a drawer. Like Navbar it goes by the layout’s own width, and following a link in the drawer closes it. Web only: on React Native, Expo Router and React Navigation already give you drawers and tabs."
+      importLine="import { SidebarLayout, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarFooter, SidebarInset, SidebarTrigger, NavItem } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <SidebarDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'collapse', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'On <SidebarLayout>: below which width of the layout the sidebar becomes a drawer: 640, 768 or 1024 px.' },
+          { name: 'open / defaultOpen / onOpenChange', type: 'boolean / boolean / (open) => void', default: '— / true / —', description: 'On <SidebarLayout>: whether the column is shown when there’s room. Controlled or uncontrolled.' },
+          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'On <Sidebar>: the column’s width, 240, 256 or 288 px. The drawer is 320 px.' },
+          { name: 'side', type: "'left' | 'right'", default: "'left'", description: 'On <Sidebar>: the edge the drawer comes from. For a column on the right, also put the Sidebar after the SidebarInset.' },
+          { name: 'label / closeLabel', type: 'string', default: "'Sidebar' / 'Close'", description: 'On <Sidebar>: the landmark’s and the drawer’s accessible name, and the close button’s. Translate them here.' },
+          { name: 'className', type: 'string', default: 'sticky, 100dvh', description: 'On <Sidebar>: it sticks to the top at the viewport’s height. Under a sticky Navbar, use top-16 h-[calc(100dvh-4rem)].' },
+          { name: 'container', type: 'HTMLElement | null', default: 'document.body', description: 'On <Sidebar>: where the drawer mounts, as on DialogContent.' },
+          { name: 'group label', type: 'ReactNode', default: '—', description: 'On <SidebarGroup>: a small heading over its links, which also names the group for screen readers.' },
+          { name: 'trigger label', type: 'string', default: "'Toggle sidebar'", description: 'On <SidebarTrigger>: its accessible name. It says whether the sidebar is expanded.' },
+          { name: 'useSidebar()', type: '{ open, narrow, toggle, … }', default: '—', description: 'The state, for your own trigger or a keyboard shortcut.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<SidebarLayout>
+  <Sidebar>
+    <SidebarHeader><Logo /> Acme</SidebarHeader>
+    <SidebarContent aria-label="Main">
+      <SidebarGroup>
+        <NavItem asChild active={pathname === '/inbox'} leading={<Inbox />} badge={3}>
+          <Link href="/inbox">Inbox</Link>
+        </NavItem>
+      </SidebarGroup>
+      <SidebarGroup label="Projects">…</SidebarGroup>
+    </SidebarContent>
+    <SidebarFooter>…</SidebarFooter>
+  </Sidebar>
+  <SidebarInset>
+    <header><SidebarTrigger /></header>
+    <main>…</main>
+  </SidebarInset>
+</SidebarLayout>
+
+// ⌘B to fold it, with Kbd's useShortcut
+const { toggle } = useSidebar();
+useShortcut('mod+b', toggle);
 `}
       />
     </Section>

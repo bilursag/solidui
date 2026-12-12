@@ -2,6 +2,7 @@
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cn } from './lib/cn.js';
+import { closeOnLinkClick } from './lib/close-on-link.js';
 import { buttonVariants } from './button.js';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './dialog.js';
 import { NavItemSizeContext } from './nav-item.js';
@@ -232,12 +233,6 @@ export function NavbarMenu({
     return () => observer.disconnect();
   }, [open, element, collapse, setOpen]);
 
-  // A plain click on a link closes the drawer: client-side routers change the page without reloading it.
-  const closeOnLink = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const link = (e.target as Element).closest('a[href]');
-    if (link && e.currentTarget.contains(link) && link.getAttribute('aria-disabled') !== 'true') setOpen(false);
-  };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -275,7 +270,7 @@ export function NavbarMenu({
           {description && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
         <MenuContext.Provider value={true}>
-          <div data-slot="navbar-menu-body" onClick={closeOnLink} className="flex flex-1 flex-col gap-5">
+          <div data-slot="navbar-menu-body" onClick={(e) => closeOnLinkClick(e, () => setOpen(false))} className="flex flex-1 flex-col gap-5">
             {children}
           </div>
         </MenuContext.Provider>
