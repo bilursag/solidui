@@ -1289,6 +1289,48 @@
  },
  {
   "kind": "prop",
+  "page": "breadcrumb",
+  "anchor": "breadcrumb-prop-aria-label",
+  "title": "aria-label",
+  "text": "On <Breadcrumb>: the nav’s name. Translate it here."
+ },
+ {
+  "kind": "prop",
+  "page": "breadcrumb",
+  "anchor": "breadcrumb-prop-aschild",
+  "title": "asChild",
+  "text": "On <BreadcrumbLink>: renders your router’s Link (with its href) with these styles."
+ },
+ {
+  "kind": "prop",
+  "page": "breadcrumb",
+  "anchor": "breadcrumb-prop-breadcrumbpage",
+  "title": "BreadcrumbPage",
+  "text": "The current page: ink, semibold, aria-current=\"page\". Not a link."
+ },
+ {
+  "kind": "prop",
+  "page": "breadcrumb",
+  "anchor": "breadcrumb-prop-children",
+  "title": "children",
+  "text": "On <BreadcrumbSeparator>: your own separator (“/”, “·”). Hidden from screen readers."
+ },
+ {
+  "kind": "prop",
+  "page": "breadcrumb",
+  "anchor": "breadcrumb-prop-label",
+  "title": "label",
+  "text": "On <BreadcrumbEllipsis>: its name. It’s a button: put it in a DropdownMenuTrigger (asChild)."
+ },
+ {
+  "kind": "prop",
+  "page": "breadcrumb",
+  "anchor": "breadcrumb-prop-onpress",
+  "title": "onPress",
+  "text": "React Native, on <BreadcrumbLink> and <BreadcrumbEllipsis>. With Expo Router, wrap the link in <Link asChild>."
+ },
+ {
+  "kind": "prop",
   "page": "toast",
   "anchor": "toast-prop-title-description",
   "title": "title / description",

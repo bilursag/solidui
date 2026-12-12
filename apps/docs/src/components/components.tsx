@@ -4,7 +4,7 @@ import * as React from 'react';
 import {
   AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Calendar, Car, ChevronDown, Copy, Ellipsis, Eye, EyeOff, Folder, Footprints, Globe, Heart,
   Inbox, LayoutGrid, List, LogOut, Mail, Menu, Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2, User, Users,
-  Archive, FileDown, Package, Receipt, Send, UserPlus, Bold, Italic, Underline, Link2,
+  Archive, FileDown, Package, Receipt, Send, UserPlus, Bold, Italic, Underline, Link2, House,
 } from 'lucide-react';
 import {
   Avatar, AvatarGroup, Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Fieldset, Input,
@@ -23,6 +23,7 @@ import {
   Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger,
   Accordion, AccordionContent, AccordionItem, AccordionTrigger, Progress, Slider,
   Alert, AlertActions, AlertDescription, AlertTitle,
+  Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -2755,6 +2756,137 @@ export function AlertSection() {
   <AlertTitle>We couldn’t save your changes</AlertTitle>
   <AlertDescription>Check your connection and try again.</AlertDescription>
 </Alert>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Breadcrumb ───────────────────────────────────────────────────────────────
+/** The dropdown mounts in the pane (container) to take the pane's colors. */
+function BreadcrumbDemos() {
+  const [pane, setPane] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <>
+      <div ref={setPane} className="contents" />
+      <DemoRow label="A trail with an icon on the first level; the last item is the current page">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#breadcrumb"><House />Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#breadcrumb">Orders</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>#1042</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </DemoRow>
+      <DemoRow label="A long trail: the middle levels fold into a menu">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#breadcrumb">Projects</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <BreadcrumbEllipsis />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent container={pane} align="start">
+                  <DropdownMenuItem>Website redesign</DropdownMenuItem>
+                  <DropdownMenuItem>Design system</DropdownMenuItem>
+                  <DropdownMenuItem>Components</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#breadcrumb">Forms</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Slider</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </DemoRow>
+      <DemoRow label="Your own separator, and a long label cut short">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#breadcrumb">Docs</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator>/</BreadcrumbSeparator>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#breadcrumb">Guides</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator>/</BreadcrumbSeparator>
+            <BreadcrumbItem>
+              <BreadcrumbPage>Setting up payments, taxes and invoices for a new store</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </DemoRow>
+    </>
+  );
+}
+
+export function BreadcrumbSection() {
+  return (
+    <Section
+      id="breadcrumb"
+      eyebrow="Components"
+      title="Breadcrumb"
+      description="Where the current page sits in the site: Home › Orders › #1042. It’s a nav named “Breadcrumb” around an ordered list, so screen readers say how many levels there are. The last item is the current page (aria-current=“page”). Links highlight on hover. Long labels end in an ellipsis, and the middle of a long trail can fold into a menu."
+      importLine="import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <BreadcrumbDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'aria-label', type: 'string', default: "'Breadcrumb'", description: 'On <Breadcrumb>: the nav’s name. Translate it here.' },
+          { name: 'asChild', type: 'boolean', default: 'false', description: 'On <BreadcrumbLink>: renders your router’s Link (with its href) with these styles.' },
+          { name: 'BreadcrumbPage', type: 'component', default: '—', description: 'The current page: ink, semibold, aria-current="page". Not a link.' },
+          { name: 'children', type: 'ReactNode', default: 'a chevron', description: 'On <BreadcrumbSeparator>: your own separator (“/”, “·”). Hidden from screen readers.' },
+          { name: 'label', type: 'string', default: "'More pages'", description: 'On <BreadcrumbEllipsis>: its name. It’s a button: put it in a DropdownMenuTrigger (asChild).' },
+          { name: 'onPress', type: '() => void', default: '—', description: 'React Native, on <BreadcrumbLink> and <BreadcrumbEllipsis>. With Expo Router, wrap the link in <Link asChild>.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink asChild><Link href="/"><House /> Home</Link></BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbLink asChild><Link href="/orders">Orders</Link></BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>#1042</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+
+// The middle levels in a menu
+<BreadcrumbItem>
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild><BreadcrumbEllipsis /></DropdownMenuTrigger>
+    <DropdownMenuContent align="start">…</DropdownMenuContent>
+  </DropdownMenu>
+</BreadcrumbItem>
+
+// React Native: the same parts; links take onPress (or <Link asChild> with Expo Router)
+<BreadcrumbLink icon={HomeIcon} onPress={() => router.push('/')}>Home</BreadcrumbLink>
 `}
       />
     </Section>

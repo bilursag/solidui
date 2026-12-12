@@ -100,6 +100,7 @@ export const docsNav: DocsGroup[] = [
       component('nav-item', 'NavItem', 'A navigation link with an icon, a count and a current-page state, for navbars, sidebars and menu drawers. Works with your router’s Link.'),
       component('navbar', 'Navbar', 'The bar at the top of a site or an app: brand, links and actions, with a menu button and a drawer on narrow screens. Folds by its own width.'),
       component('sidebar', 'Sidebar', 'A column of navigation beside the page for apps and dashboards: it folds away, and becomes a drawer on narrow screens. Web only.'),
+      component('breadcrumb', 'Breadcrumb', 'Where the current page sits in the site: a nav with an ordered list of links, the current page marked, and the middle of a long trail folded into a menu.'),
       component('command', 'Command', 'A search field over a list of places and actions, filtered as you type and run with the arrow keys and Enter. In a dialog, it is the ⌘K palette.'),
       component('kbd', 'Kbd', 'Keyboard keys and shortcuts as hints: mod+k becomes ⌘ K on a Mac and Ctrl K elsewhere. useShortcut binds them.'),
       component('alert', 'Alert', 'A message that stays in the page: info, success, warning or danger, with a title, a description, actions and an optional close button.'),
