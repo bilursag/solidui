@@ -78,6 +78,7 @@ export const docsNav: DocsGroup[] = [
       component('input', 'Input and Field', 'A borderless text input that becomes a raised surface on focus. Field wires the label, hint and error to screen readers.'),
       component('card', 'Card', 'A surface with a large radius and a soft shadow: default, muted, brand and interactive cards with header, content and footer.'),
       component('badge', 'Badge', 'Status pills that use the theme tokens, so they read well in light and dark.'),
+      component('avatar', 'Avatar', 'A profile picture with initials as the fallback, an online status dot, and AvatarGroup to stack a few with a +N.'),
       component('quantity-stepper', 'QuantityStepper', 'A minus, value, plus control whose number rolls with each change and shakes at its limits.'),
       component('switch', 'Switch', 'An on or off toggle applied at once, with a spring thumb and contrast-checked track colors.'),
       component('checkbox', 'Checkbox', 'A styled native checkbox: forms, labels and required work as usual, and the tick draws itself.'),

@@ -2,6 +2,9 @@ export { ThemeProvider, useTheme, type ThemeProviderProps, type ThemeValue } fro
 export { Text, type TextProps, type TextTone } from './text.js';
 export { Button, type ButtonProps, type IconComponent } from './button.js';
 export { Badge, type BadgeProps } from './badge.js';
+export {
+  Avatar, AvatarGroup, initials, type AvatarProps, type AvatarGroupProps, type AvatarStatus,
+} from './avatar.js';
 export { QuantityStepper, type QuantityStepperProps } from './quantity-stepper.js';
 export { Switch, type SwitchProps } from './switch.js';
 export { Checkbox, type CheckboxProps, type CheckedState } from './checkbox.js';

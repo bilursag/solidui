@@ -1,5 +1,8 @@
 export { Button, buttonVariants, type ButtonProps } from './button.js';
 export { Badge, badgeVariants, type BadgeProps } from './badge.js';
+export {
+  Avatar, AvatarGroup, avatarVariants, initials, type AvatarProps, type AvatarGroupProps, type AvatarStatus,
+} from './avatar.js';
 export { Input, Field, type InputProps, type FieldProps } from './input.js';
 export {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,

@@ -8,7 +8,7 @@ import {
   ArrowRightIcon, EnvelopeSimpleIcon, GlobeIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon, BellIcon, GearIcon, TrayIcon, SlidersHorizontalIcon, SunIcon, TrashIcon,
 } from 'phosphor-react-native';
 import {
-  Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
+  Avatar, AvatarGroup, Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
   Checkbox, Field, Input, QuantityStepper, RadioGroup, RadioGroupItem, Switch, Text, ThemeProvider, createTheme, cx, type ColorScheme,
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
   SegmentedControl, SegmentedControlItem, Textarea,
@@ -290,6 +290,34 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
             <Badge key={v} variant={v}>{v}</Badge>
           ))}
         </View>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Avatar</CardTitle>
+            <CardDescription>Initials until the picture loads, a status dot, and a group with +N.</CardDescription>
+          </CardHeader>
+          <CardContent className="gap-4">
+            <View className="flex-row flex-wrap items-center gap-3">
+              {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (
+                <Avatar key={size} size={size} name="Ana Pérez" />
+              ))}
+            </View>
+            <View className="flex-row flex-wrap items-center gap-3">
+              <Avatar size="lg" name="Tomás Rivas" status="online" />
+              <Avatar size="lg" name="Lucía Mendoza" status="away" />
+              <Avatar size="lg" name="Diego Fuentes" shape="rounded" status="busy" />
+              <Avatar size="lg" status="offline" />
+              <Avatar size="lg" name="Sofía Herrera" src="https://invalid.example/photo.jpg" />
+            </View>
+            <AvatarGroup max={3}>
+              <Avatar name="Ana Pérez" />
+              <Avatar name="Tomás Rivas" />
+              <Avatar name="Lucía Mendoza" />
+              <Avatar name="Diego Fuentes" />
+              <Avatar name="Sofía Herrera" />
+            </AvatarGroup>
+          </CardContent>
+        </Card>
       </ScrollView>
       <Toaster />
     </View>
