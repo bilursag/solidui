@@ -21,6 +21,7 @@ import {
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator,
   Kbd, useShortcut, Spinner, Skeleton, SkeletonText,
   Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger,
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -2325,6 +2326,120 @@ export function TooltipSection() {
   </TooltipTrigger>
   <TooltipContent>Copy link</TooltipContent>
 </Tooltip>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Accordion ────────────────────────────────────────────────────────────────
+const faq = [
+  {
+    value: 'arrival',
+    question: 'When will my order arrive?',
+    answer: 'In two to four working days. You get an email with the tracking link as soon as it leaves the warehouse.',
+  },
+  {
+    value: 'returns',
+    question: 'Can I return something?',
+    answer: 'Yes, within 30 days and for free. Start the return from your orders and drop the parcel at any pickup point.',
+  },
+  {
+    value: 'payment',
+    question: 'Which payment methods do you take?',
+    answer: 'Cards, Apple Pay and Google Pay, and bank transfers for orders over $500.',
+  },
+];
+
+function AccordionDemos() {
+  const [alerts, setAlerts] = React.useState({ orders: true, offers: false });
+  return (
+    <>
+      <DemoRow label='type="single" collapsible: one open at a time, and it can close again'>
+        <Accordion type="single" collapsible defaultValue="arrival" className="w-full max-w-lg">
+          {faq.map(({ value, question, answer }) => (
+            <AccordionItem key={value} value={value}>
+              <AccordionTrigger>{question}</AccordionTrigger>
+              <AccordionContent>{answer}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </DemoRow>
+      <DemoRow label='variant="plain" in a Card, type="multiple": each opens on its own'>
+        <Card className="w-full max-w-lg py-2">
+          <Accordion type="multiple" variant="plain" defaultValue={['notifications']}>
+            <AccordionItem value="notifications">
+              <AccordionTrigger leading={<Bell />}>Notifications</AccordionTrigger>
+              <AccordionContent className="flex flex-col gap-3">
+                <label className="flex items-center justify-between gap-4 text-body font-medium text-ink">
+                  Order updates
+                  <Switch checked={alerts.orders} onCheckedChange={(orders) => setAlerts((a) => ({ ...a, orders }))} />
+                </label>
+                <label className="flex items-center justify-between gap-4 text-body font-medium text-ink">
+                  Offers and news
+                  <Switch checked={alerts.offers} onCheckedChange={(offers) => setAlerts((a) => ({ ...a, offers }))} />
+                </label>
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="shipping">
+              <AccordionTrigger leading={<Package />}>Shipping address</AccordionTrigger>
+              <AccordionContent>Av. Providencia 1208, Santiago. Change it at checkout or in your profile.</AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="billing" disabled>
+              <AccordionTrigger leading={<Receipt />}>Billing (disabled)</AccordionTrigger>
+              <AccordionContent>Invoices for your company.</AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </Card>
+      </DemoRow>
+    </>
+  );
+}
+
+export function AccordionSection() {
+  return (
+    <Section
+      id="accordion"
+      eyebrow="Components"
+      title="Accordion"
+      description="Sections that open and close under their headings: questions and answers, settings, the details of an order. Built on Radix Accordion: each heading is a button that says whether it’s expanded, the arrow keys move between headings, and each panel is a region named by its heading. The panel’s height grows in and the chevron turns over on the spring, instantly under reduced motion. For panels that replace each other under a row of labels, use Tabs."
+      importLine="import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <AccordionDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'type', type: "'single' | 'multiple'", default: '—', description: 'On <Accordion>: one item open at a time, or each on its own. Required.' },
+          { name: 'collapsible', type: 'boolean', default: 'false', description: 'On <Accordion type="single">: the open item can close again, leaving none open.' },
+          { name: 'value / defaultValue / onValueChange', type: 'string (single) or string[] (multiple)', default: '—', description: 'On <Accordion>: the open item(s), controlled or uncontrolled. None open is \'\' for single.' },
+          { name: 'variant', type: "'filled' | 'plain'", default: "'filled'", description: 'On <Accordion>: gray tiles with a gap, or no fill with a hairline between items (inside a Card).' },
+          { name: 'headingLevel', type: '2 | 3 | 4 | 5 | 6', default: '3', description: 'Web, on <Accordion>: the heading each trigger sits in, to fit the page’s outline.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'On <Accordion> or <AccordionItem>: it can’t be opened or closed.' },
+          { name: 'value', type: 'string', default: '—', description: 'On <AccordionItem>: its unique value. Required.' },
+          { name: 'leading', type: 'ReactNode', default: '—', description: 'On <AccordionTrigger>: an icon before the label. On React Native, icon (a component).' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Accordion type="single" collapsible defaultValue="arrival">
+  <AccordionItem value="arrival">
+    <AccordionTrigger>When will my order arrive?</AccordionTrigger>
+    <AccordionContent>In two to four working days.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="returns">…</AccordionItem>
+</Accordion>
+
+// In a Card: no fill, a hairline between items
+<Card className="py-2">
+  <Accordion type="multiple" variant="plain">…</Accordion>
+</Card>
+
+// React Native: the same parts and props; put Text in the content
+<AccordionItem value="arrival">
+  <AccordionTrigger icon={TruckIcon}>When will my order arrive?</AccordionTrigger>
+  <AccordionContent><Text variant="body-sm">In two to four working days.</Text></AccordionContent>
+</AccordionItem>
 `}
       />
     </Section>

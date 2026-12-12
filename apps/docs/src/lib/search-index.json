@@ -1065,6 +1065,62 @@
  },
  {
   "kind": "prop",
+  "page": "accordion",
+  "anchor": "accordion-prop-type",
+  "title": "type",
+  "text": "On <Accordion>: one item open at a time, or each on its own. Required."
+ },
+ {
+  "kind": "prop",
+  "page": "accordion",
+  "anchor": "accordion-prop-collapsible",
+  "title": "collapsible",
+  "text": "On <Accordion type=\"single\">: the open item can close again, leaving none open."
+ },
+ {
+  "kind": "prop",
+  "page": "accordion",
+  "anchor": "accordion-prop-value-defaultvalue-onvaluechange",
+  "title": "value / defaultValue / onValueChange",
+  "text": "On <Accordion>: the open item(s), controlled or uncontrolled. None open is '' for single."
+ },
+ {
+  "kind": "prop",
+  "page": "accordion",
+  "anchor": "accordion-prop-variant",
+  "title": "variant",
+  "text": "On <Accordion>: gray tiles with a gap, or no fill with a hairline between items (inside a Card)."
+ },
+ {
+  "kind": "prop",
+  "page": "accordion",
+  "anchor": "accordion-prop-headinglevel",
+  "title": "headingLevel",
+  "text": "Web, on <Accordion>: the heading each trigger sits in, to fit the page’s outline."
+ },
+ {
+  "kind": "prop",
+  "page": "accordion",
+  "anchor": "accordion-prop-disabled",
+  "title": "disabled",
+  "text": "On <Accordion> or <AccordionItem>: it can’t be opened or closed."
+ },
+ {
+  "kind": "prop",
+  "page": "accordion",
+  "anchor": "accordion-prop-value",
+  "title": "value",
+  "text": "On <AccordionItem>: its unique value. Required."
+ },
+ {
+  "kind": "prop",
+  "page": "accordion",
+  "anchor": "accordion-prop-leading",
+  "title": "leading",
+  "text": "On <AccordionTrigger>: an icon before the label. On React Native, icon (a component)."
+ },
+ {
+  "kind": "prop",
   "page": "toast",
   "anchor": "toast-prop-title-description",
   "title": "title / description",

@@ -20,6 +20,7 @@ import {
   CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, Kbd, useTheme,
   Spinner, Skeleton, SkeletonText,
   Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger,
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -210,6 +211,52 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 </PopoverClose>
               </PopoverContent>
             </Popover>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Accordion</CardTitle>
+            <CardDescription>One open at a time; the height grows in and the chevron turns over.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Accordion type="single" collapsible defaultValue="arrival">
+              <AccordionItem value="arrival">
+                <AccordionTrigger>When will my order arrive?</AccordionTrigger>
+                <AccordionContent>
+                  <Text variant="body-sm">In two to four working days. You get an email with the tracking link.</Text>
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="returns">
+                <AccordionTrigger>Can I return something?</AccordionTrigger>
+                <AccordionContent>
+                  <Text variant="body-sm">Yes, within 30 days and for free, at any pickup point.</Text>
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="payment" disabled>
+                <AccordionTrigger>Payment (disabled)</AccordionTrigger>
+                <AccordionContent>
+                  <Text variant="body-sm">Cards, Apple Pay and Google Pay.</Text>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+            <Accordion type="multiple" variant="plain" defaultValue={['alerts']}>
+              <AccordionItem value="alerts">
+                <AccordionTrigger icon={SlidersHorizontalIcon}>Notifications</AccordionTrigger>
+                <AccordionContent>
+                  <View className="flex-row items-center justify-between">
+                    <Text>Order updates</Text>
+                    <Switch defaultChecked accessibilityLabel="Order updates" />
+                  </View>
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="address">
+                <AccordionTrigger>Shipping address</AccordionTrigger>
+                <AccordionContent>
+                  <Text variant="body-sm">Av. Providencia 1208, Santiago.</Text>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </CardContent>
         </Card>
 

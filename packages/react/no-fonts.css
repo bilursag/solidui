@@ -71,6 +71,21 @@
     to { translate: calc(var(--sui-side, -1) * 100%) 0; }
   }
 
+  /* Accordion: the panel's height grows from 0 to its own (Radix measures it) and
+     back. No overshoot on a height, and no fill after opening, so the open panel
+     goes back to its natural height and can still grow (a nested accordion). */
+  --animate-sui-accordion-down: sui-accordion-down calc(var(--sui-dur-spring) * 0.6) var(--sui-ease-fade);
+  --animate-sui-accordion-up: sui-accordion-up var(--sui-dur-fade) var(--sui-ease-fade) both;
+
+  @keyframes sui-accordion-down {
+    from { height: 0; opacity: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes sui-accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; opacity: 0; }
+  }
+
   /* Select's list grows in from the trigger on the spring and fades out quickly. */
   --animate-sui-popover-in: sui-popover-in var(--sui-dur-spring) var(--sui-ease-spring) both;
   --animate-sui-popover-out: sui-popover-out var(--sui-dur-fast) var(--sui-ease-fade) both;
