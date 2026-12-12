@@ -13,7 +13,7 @@ import {
   Avatar, AvatarGroup, Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
   Checkbox, Field, Input, QuantityStepper, RadioGroup, RadioGroupItem, Switch, Text, ThemeProvider, createTheme, cx, type ColorScheme,
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
-  SegmentedControl, SegmentedControlItem, Textarea, NavItem, Navbar, NavbarActions, NavbarBrand, NavbarLinks, NavbarMenu,
+  SegmentedControl, SegmentedControlItem, Textarea, NavItem, Tooltip, TooltipContent, TooltipTrigger, Navbar, NavbarActions, NavbarBrand, NavbarLinks, NavbarMenu,
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem,
   DropdownMenuSeparator, DropdownMenuTrigger,
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Tabs, TabsContent, TabsList, TabsTrigger, Toaster, toast,
@@ -381,6 +381,28 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 </DropdownMenuRadioGroup>
               </DropdownMenuContent>
             </DropdownMenu>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Tooltip</CardTitle>
+            <CardDescription>Long-press a button to see its name.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex-row gap-2">
+            {([
+              ['Copy link', CopyIcon],
+              ['Add to favorites', HeartIcon],
+              ['Edit', PencilSimpleIcon],
+              ['Delete', TrashIcon],
+            ] as const).map(([label, Icon]) => (
+              <Tooltip key={label}>
+                <TooltipTrigger>
+                  <Button variant="secondary" size="icon-sm" icon={Icon} accessibilityLabel={label} onPress={() => toast({ title: label })} />
+                </TooltipTrigger>
+                <TooltipContent>{label}</TooltipContent>
+              </Tooltip>
+            ))}
           </CardContent>
         </Card>
 
