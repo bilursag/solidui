@@ -34,3 +34,10 @@ export {
 } from './dropdown-menu.js';
 export { NavItem, navItemVariants, type NavItemProps } from './nav-item.js';
 export { Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps, type TabsListProps } from './tabs.js';
+export { Kbd, useShortcut, useIsApple, matchesShortcut, type KbdProps, type UseShortcutOptions } from './kbd.js';
+export {
+  Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator, CommandDialog,
+  defaultCommandFilter,
+  type CommandProps, type CommandInputProps, type CommandGroupProps, type CommandItemProps,
+  type CommandSeparatorProps, type CommandDialogProps,
+} from './command.js';

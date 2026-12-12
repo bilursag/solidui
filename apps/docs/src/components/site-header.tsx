@@ -7,6 +7,7 @@ import { useTheme } from 'next-themes';
 import { Github, Moon, Sun } from 'lucide-react';
 import { Button, cn } from '@bilursag/solidui-react';
 import { nav, site } from '@/lib/site';
+import { DocsSearch } from './docs-search';
 
 /** The two capsules of the SolidUI "S" (brand/isotipo.svg), in a 343×343 box. */
 function MarkPaths() {
@@ -82,31 +83,34 @@ export function SiteHeader() {
         <Link href="/" className="rounded-item p-1 focus-visible:focus-ring" aria-label={`${site.name} home`}>
           <Logo className="h-7" />
         </Link>
-        <nav aria-label="Main" className="flex items-center gap-1">
-          {nav.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? 'page' : undefined}
-                className={cn(
-                  'whitespace-nowrap rounded-pill px-3 py-1.5 text-label font-semibold transition-colors focus-visible:focus-ring',
-                  active ? 'bg-fill text-ink' : 'text-ink-2 hover:text-ink',
-                )}
-              >
-                <span className="sm:hidden">{item.short}</span>
-                <span className="hidden sm:inline">{item.label}</span>
-              </Link>
-            );
-          })}
-          <Button asChild variant="ghost" size="icon-sm" className="ml-1">
-            <a href={site.github} target="_blank" rel="noreferrer" aria-label="SolidUI on GitHub">
-              <Github />
-            </a>
-          </Button>
-          <ThemeSwitch />
-        </nav>
+        <div className="flex items-center gap-1">
+          <DocsSearch />
+          <nav aria-label="Main" className="flex items-center gap-1">
+            {nav.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'whitespace-nowrap rounded-pill px-3 py-1.5 text-label font-semibold transition-colors focus-visible:focus-ring',
+                    active ? 'bg-fill text-ink' : 'text-ink-2 hover:text-ink',
+                  )}
+                >
+                  <span className="sm:hidden">{item.short}</span>
+                  <span className="hidden sm:inline">{item.label}</span>
+                </Link>
+              );
+            })}
+            <Button asChild variant="ghost" size="icon-sm" className="ml-1 hidden sm:inline-flex">
+              <a href={site.github} target="_blank" rel="noreferrer" aria-label="SolidUI on GitHub">
+                <Github />
+              </a>
+            </Button>
+            <ThemeSwitch />
+          </nav>
+        </div>
       </div>
     </header>
   );

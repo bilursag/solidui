@@ -90,6 +90,8 @@ export const docsNav: DocsGroup[] = [
       component('dropdown-menu', 'DropdownMenu', 'A menu of actions built on Radix DropdownMenu, with icons, shortcuts, danger items, checkbox and radio items. A bottom sheet on React Native.'),
       component('tabs', 'Tabs', 'Tabs built on Radix Tabs with a sliding thumb, arrow-key navigation and panels that fade in.'),
       component('nav-item', 'NavItem', 'A navigation link with an icon, a count and a current-page state, for navbars, sidebars and menu drawers. Works with your router’s Link.'),
+      component('command', 'Command', 'A search field over a list of places and actions, filtered as you type and run with the arrow keys and Enter. In a dialog, it is the ⌘K palette.'),
+      component('kbd', 'Kbd', 'Keyboard keys and shortcuts as hints: mod+k becomes ⌘ K on a Mac and Ctrl K elsewhere. useShortcut binds them.'),
       component('toast', 'Toast', 'Toast notifications built on Radix Toast: success, error and action toasts that stack, swipe away, pause while hovered and reach screen readers.'),
     ],
   },
