@@ -13,6 +13,7 @@ import {
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
   Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue,
   Tabs, TabsContent, TabsList, TabsTrigger, toast, NavItem,
+  Navbar, NavbarActions, NavbarBrand, NavbarLinks, NavbarMenu,
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator,
@@ -1463,6 +1464,145 @@ export function NavItemSection() {
 <Link href="/inbox" asChild>
   <NavItem icon={TrayIcon} active={pathname === '/inbox'} badge={unread}>Inbox</NavItem>
 </Link>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Navbar ───────────────────────────────────────────────────────────────────
+const shopLinks = ['Overview', 'Orders', 'Customers', 'Reports'];
+
+/** One demo navbar. Its drawer mounts in the pane (container) to take the pane's colors. */
+function DemoNavbar({ pane }: { pane: HTMLDivElement | null }) {
+  const [page, setPage] = React.useState('Overview');
+  const links = (
+    <NavbarLinks aria-label="Demo">
+      {shopLinks.map((label) => (
+        <NavItem
+          key={label}
+          href={`#${label.toLowerCase()}`}
+          active={page === label}
+          onClick={(e) => {
+            e.preventDefault();
+            setPage(label);
+          }}
+        >
+          {label}
+        </NavItem>
+      ))}
+    </NavbarLinks>
+  );
+  return (
+    <Navbar sticky={false} className="bg-transparent backdrop-blur-none" containerClassName="h-14 px-3 @min-[40rem]/navbar:px-4">
+      <NavbarBrand href="#" onClick={(e) => e.preventDefault()}>
+        <span className="flex size-8 items-center justify-center rounded-item bg-brand text-on-brand">
+          <Package className="size-4" />
+        </span>
+        Acme
+      </NavbarBrand>
+      {links}
+      <NavbarActions>
+        <Button variant="ghost" size="icon-sm" aria-label="Search">
+          <Search />
+        </Button>
+        <Avatar size="sm" name={people[0].name} src={people[0].src} />
+      </NavbarActions>
+      <NavbarMenu container={pane} title="Acme" description="Signed in as ana@acme.com">
+        {links}
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="secondary"><LogOut /> Sign out</Button>
+          </DialogClose>
+        </DialogFooter>
+      </NavbarMenu>
+    </Navbar>
+  );
+}
+
+function NavbarDemos() {
+  const [pane, setPane] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <>
+      <div ref={setPane} className="contents" />
+      <DemoRow label="Drag the corner to make it narrower: under 768 px the links fold into the menu" className="block">
+        <div className="w-full min-w-72 max-w-full resize-x overflow-hidden rounded-card bg-surface shadow-soft">
+          <DemoNavbar pane={pane} />
+          <div className="flex flex-col gap-2 px-4 pb-5 pt-2" aria-hidden>
+            <div className="h-3 w-2/5 rounded-pill bg-fill" />
+            <div className="h-3 w-4/5 rounded-pill bg-fill" />
+            <div className="h-3 w-3/5 rounded-pill bg-fill" />
+          </div>
+        </div>
+      </DemoRow>
+      <DemoRow label="On a phone (360 px): the menu button opens a drawer with the same links" className="block">
+        <div className="w-[22.5rem] max-w-full overflow-hidden rounded-card bg-surface shadow-soft">
+          <DemoNavbar pane={pane} />
+        </div>
+      </DemoRow>
+    </>
+  );
+}
+
+export function NavbarSection() {
+  return (
+    <Section
+      id="navbar"
+      eyebrow="Components"
+      title="Navbar"
+      description="The bar at the top of a site or an app: the brand, the links, the actions and, on narrow screens, a menu button that opens a drawer with the links. It folds by its own width (a container query), not the window’s, so it also works in a narrow panel. Following a link in the drawer closes it, and so does widening past the fold."
+      importLine="import { Navbar, NavbarBrand, NavbarLinks, NavbarActions, NavbarMenu, NavItem } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <NavbarDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'collapse', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'On <Navbar>: below which width of the navbar the links fold into the menu: 640, 768 or 1024 px.' },
+          { name: 'sticky', type: 'boolean', default: 'true', description: 'On <Navbar>: stays at the top while the page scrolls, on the canvas color, slightly see-through and blurred.' },
+          { name: 'containerClassName', type: 'string', default: '—', description: 'On <Navbar>: classes for the inner row (most width 1280 px, 64 px tall, centered).' },
+          { name: 'asChild', type: 'boolean', default: 'false', description: 'On <NavbarBrand>: renders your router’s Link with the brand’s styles.' },
+          { name: 'NavbarLinks', type: '<nav>', default: '—', description: 'NavItems in a row of size sm in the bar, or a column of size md inside NavbarMenu. Give it an aria-label.' },
+          { name: 'NavbarActions', type: '<div>', default: '—', description: 'The buttons on the right. It stays in the bar at every width.' },
+          { name: 'side / size', type: "'left' | 'right' / 'sm' | 'md' | 'lg'", default: "'right' / 'sm'", description: 'On <NavbarMenu>: the edge the drawer comes from and its width (320, 384 or 448 px).' },
+          { name: 'title / description', type: 'ReactNode', default: "'Menu' / —", description: 'On <NavbarMenu>: the drawer’s heading and a line under it.' },
+          { name: 'label / closeLabel', type: 'string', default: "'Open menu' / 'Close'", description: 'On <NavbarMenu>: the accessible names of the menu and close buttons; translate them here.' },
+          { name: 'open / onOpenChange', type: 'boolean / (open) => void', default: '—', description: 'On <NavbarMenu>: controlled state, if you need it.' },
+          { name: 'container', type: 'HTMLElement | null', default: 'document.body', description: 'On <NavbarMenu>: where the drawer mounts, as on DialogContent.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+// Next.js: write the links once, use them in the bar and in the menu
+const links = (
+  <NavbarLinks aria-label="Main">
+    <NavItem asChild active={pathname === '/docs'}><Link href="/docs">Docs</Link></NavItem>
+    <NavItem asChild active={pathname === '/blog'}><Link href="/blog">Blog</Link></NavItem>
+  </NavbarLinks>
+);
+
+<Navbar>
+  <NavbarBrand asChild><Link href="/"><Logo /> Acme</Link></NavbarBrand>
+  {links}
+  <NavbarActions>
+    <Button size="sm">Sign in</Button>
+  </NavbarActions>
+  <NavbarMenu>
+    {links}
+    <DialogFooter><Button>Sign in</Button></DialogFooter>
+  </NavbarMenu>
+</Navbar>
+
+// React Native: the same parts. It sits under the status bar (safe area) and
+// folds by its measured width. Inside NavbarMenu, pressing a NavItem closes it.
+<Navbar>
+  <NavbarBrand>Acme</NavbarBrand>
+  <NavbarMenu>
+    <NavbarLinks>
+      <Link href="/orders" asChild><NavItem icon={ReceiptIcon}>Orders</NavItem></Link>
+    </NavbarLinks>
+  </NavbarMenu>
+</Navbar>
 `}
       />
     </Section>

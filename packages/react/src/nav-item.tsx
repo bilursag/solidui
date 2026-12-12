@@ -37,6 +37,12 @@ export const navItemVariants = cva(
   },
 );
 
+/**
+ * The size NavItems take when they don't set one: NavbarLinks gives sm in the
+ * bar and md in the menu drawer. Internal; not exported from the package.
+ */
+export const NavItemSizeContext = React.createContext<'sm' | 'md' | undefined>(undefined);
+
 export interface NavItemProps extends React.AnchorHTMLAttributes<HTMLAnchorElement>, VariantProps<typeof navItemVariants> {
   /** The current page: gray fill, semibold, and aria-current="page". */
   active?: boolean;
@@ -53,6 +59,7 @@ export interface NavItemProps extends React.AnchorHTMLAttributes<HTMLAnchorEleme
 export const NavItem = React.forwardRef<HTMLAnchorElement, NavItemProps>(
   ({ className, size, shape, active, leading, badge, disabled, asChild = false, children, onClick, ...props }, ref) => {
     const Comp = asChild ? Slot : 'a';
+    const contextSize = React.useContext(NavItemSizeContext);
     const showBadge = badge !== undefined && badge !== null && badge !== false;
     return (
       <Comp
@@ -66,7 +73,7 @@ export const NavItem = React.forwardRef<HTMLAnchorElement, NavItemProps>(
             ? (e: React.MouseEvent<HTMLAnchorElement>) => e.preventDefault()
             : onClick
         }
-        className={cn(navItemVariants({ size, shape }), className)}
+        className={cn(navItemVariants({ size: size ?? contextSize, shape }), className)}
         {...props}
       >
         {leading && (
