@@ -50,14 +50,33 @@ const responsive = [
   'sm:inset-0 sm:m-auto sm:h-fit sm:w-[calc(100%-2rem)] sm:rounded-sheet sm:p-6 sm:before:hidden',
   'sm:data-[state=open]:animate-sui-dialog-in sm:data-[state=closed]:animate-sui-dialog-out',
 ].join(' ');
+// A drawer from the left or right edge, full height. --sui-side (-1 left, 1 right)
+// tells the slide animation which way to go.
+const side = [
+  'inset-y-0 h-dvh max-w-[calc(100%-3rem)]',
+  'pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]',
+  'data-[state=open]:animate-sui-drawer-in data-[state=closed]:animate-sui-drawer-out',
+].join(' ');
+const left = 'left-0 rounded-r-sheet pl-[max(1.5rem,env(safe-area-inset-left))] pr-6 [--sui-side:-1]';
+const right = 'right-0 rounded-l-sheet pl-6 pr-[max(1.5rem,env(safe-area-inset-right))] [--sui-side:1]';
+const sideWidths = { sm: 'w-80', md: 'w-96', lg: 'w-[28rem]' } as const;
+
+type Placement = 'responsive' | 'center' | 'bottom' | 'left' | 'right';
+// Lets DialogFooter lay its actions out for the drawer.
+const PlacementContext = React.createContext<Placement>('responsive');
 
 export interface DialogContentProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
   /**
    * responsive (default): a bottom sheet on small screens, centered from 640 px up.
    * center: always centered. bottom: always a bottom sheet.
+   * left / right: a full-height drawer from that edge (a menu or a side panel).
    */
-  placement?: 'responsive' | 'center' | 'bottom';
-  /** Most width when centered: 384 (sm), 448 (md) or 576 px (lg). A bottom sheet takes the full width. */
+  placement?: Placement;
+  /**
+   * Centered: most width, 384 (sm), 448 (md) or 576 px (lg). A drawer: its width,
+   * 320 (sm), 384 (md) or 448 px (lg), leaving 48 px of scrim on narrow screens.
+   * A bottom sheet takes the full width.
+   */
   size?: keyof typeof widths;
   /** The round close button in the corner (on by default). */
   showClose?: boolean;
@@ -75,42 +94,55 @@ export const DialogContent = React.forwardRef<React.ComponentRef<typeof DialogPr
   (
     { className, children, placement = 'responsive', size = 'md', showClose = true, closeLabel = 'Close', container, ...props },
     ref,
-  ) => (
-    <DialogPrimitive.Portal container={container}>
-      <DialogPrimitive.Overlay
-        data-slot="dialog-overlay"
-        className="fixed inset-0 z-50 bg-scrim data-[state=open]:animate-sui-fade-in data-[state=closed]:animate-sui-fade-out"
-      />
-      <DialogPrimitive.Content
-        ref={ref}
-        data-slot="dialog-content"
-        data-placement={placement}
-        className={cn(
-          'fixed z-50 flex flex-col gap-5 overflow-y-auto overscroll-contain bg-surface font-rounded text-ink shadow-overlay outline-none',
-          placement === 'center' ? center : placement === 'bottom' ? cn(sheet, sheetHandle) : responsive,
-          placement !== 'bottom' && widths[size],
-          className,
-        )}
-        {...props}
-      >
-        {children}
-        {showClose && (
-          <DialogPrimitive.Close
-            data-slot="dialog-close"
-            aria-label={closeLabel}
+  ) => {
+    const isSide = placement === 'left' || placement === 'right';
+    return (
+      <PlacementContext.Provider value={placement}>
+        <DialogPrimitive.Portal container={container}>
+          <DialogPrimitive.Overlay
+            data-slot="dialog-overlay"
+            className="fixed inset-0 z-50 bg-scrim data-[state=open]:animate-sui-fade-in data-[state=closed]:animate-sui-fade-out"
+          />
+          <DialogPrimitive.Content
+            ref={ref}
+            data-slot="dialog-content"
+            data-placement={placement}
             className={cn(
-              buttonVariants({ variant: 'secondary', size: 'icon-sm' }),
-              'absolute right-4 top-4 size-9 [&_svg:not([class*=size-])]:size-4',
+              'fixed z-50 flex flex-col gap-5 overflow-y-auto overscroll-contain bg-surface font-rounded text-ink shadow-overlay outline-none',
+              placement === 'center'
+                ? center
+                : placement === 'bottom'
+                  ? cn(sheet, sheetHandle)
+                  : isSide
+                    ? cn(side, placement === 'left' ? left : right, sideWidths[size])
+                    : responsive,
+              (placement === 'center' || placement === 'responsive') && widths[size],
+              className,
             )}
+            {...props}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" aria-hidden>
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </DialogPrimitive.Close>
-        )}
-      </DialogPrimitive.Content>
-    </DialogPrimitive.Portal>
-  ),
+            {children}
+            {showClose && (
+              <DialogPrimitive.Close
+                data-slot="dialog-close"
+                aria-label={closeLabel}
+                className={cn(
+                  buttonVariants({ variant: 'secondary', size: 'icon-sm' }),
+                  'absolute right-4 top-4 size-9 [&_svg:not([class*=size-])]:size-4',
+                  isSide && 'top-[max(1rem,env(safe-area-inset-top))]',
+                  placement === 'right' && 'right-[max(1rem,env(safe-area-inset-right))]',
+                )}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" aria-hidden>
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </DialogPrimitive.Close>
+            )}
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      </PlacementContext.Provider>
+    );
+  },
 );
 DialogContent.displayName = 'DialogContent';
 
@@ -119,12 +151,21 @@ export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLD
   return <div data-slot="dialog-header" className={cn('flex flex-col gap-1.5 pr-10', className)} {...props} />;
 }
 
-/** The actions: stacked full-width on small screens (main action on top), in a row on the right from 640 px up. */
+/**
+ * The actions: stacked full-width on small screens (main action on top), in a row on the right from 640 px up.
+ * In a drawer they stay stacked and sit at the bottom.
+ */
 export function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  const placement = React.useContext(PlacementContext);
+  const isSide = placement === 'left' || placement === 'right';
   return (
     <div
       data-slot="dialog-footer"
-      className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end [&>*]:w-full sm:[&>*]:w-auto', className)}
+      className={cn(
+        'flex flex-col-reverse gap-2 [&>*]:w-full',
+        isSide ? 'mt-auto' : 'sm:flex-row sm:justify-end sm:[&>*]:w-auto',
+        className,
+      )}
       {...props}
     />
   );
