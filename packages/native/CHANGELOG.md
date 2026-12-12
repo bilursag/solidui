@@ -1,5 +1,19 @@
 # @bilursag/solidui-native
 
+## 0.6.0
+
+### Minor Changes
+
+- fb3b493: New `Avatar` and `AvatarGroup`. An avatar shows a picture, or the person's initials on the brand tint while it loads, when there is none or when it fails. With no name either, it shows a silhouette. It comes in five sizes (24 to 64 px), as a circle or with rounded corners, and takes an optional status dot (online, away, busy or offline) that screen readers hear after the name. `AvatarGroup` overlaps a few avatars with a ring between them and turns the rest into one "+N" avatar with `max`. `initials()` is exported too.
+- 18eccaf: New `Command`, `CommandDialog` and `Kbd`. Command is a search field over a list of places and actions. Typing filters the list, ignoring case and accents, and `keywords` add synonyms. ↑ ↓ move the highlight and Enter runs it while focus stays in the field. Groups with no matches hide, `CommandEmpty` shows when nothing matches, and `shouldFilter={false}` lets you filter results from a server yourself. `CommandDialog` puts it near the top of the screen as a ⌘K palette: `shortcut="mod+k"` opens and closes it from anywhere, and the search starts empty each time. On React Native it is a bottom sheet that brings the keyboard up. `Kbd` draws keys and shortcuts as hints: `keys="mod+k"` becomes ⌘ K on Apple devices and Ctrl K elsewhere, and screen readers hear the key names. On the web, `useShortcut` runs a handler when the keys are pressed anywhere on the page; shortcuts without ⌘, Ctrl or Alt don't fire while you type in a field.
+- 9edd6e3: `DialogContent` takes `placement="left"` or `placement="right"`: a full-height drawer that slides in from that edge, for a menu, a cart or a side panel. `size` sets its width (320, 384 or 448 px) and it leaves 48 px of scrim on narrow screens. Inside it, `DialogFooter` keeps its actions stacked and sits at the bottom. On React Native, drag the drawer back toward its edge to close it.
+- a114ae9: New `DropdownMenu`: a list of actions that opens from a button, with `DropdownMenuItem` (an icon, a shortcut hint and a `danger` variant), `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup` and `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuGroup` and `DropdownMenuSeparator`. On the web it's built on Radix DropdownMenu, with keyboard navigation and typeahead, and grows in on the spring like Select's list. On React Native it opens as a bottom sheet, like an action sheet, and an item's `onSelect` runs once the sheet has closed, so it can open another dialog or navigate.
+- d6d3bf2: New `NavItem`: a link in a navigation, with an icon, the label and an optional count (`badge`). The current page (`active`) sits on the gray fill in semibold and is marked `aria-current="page"`. It comes in two sizes, `sm` (36 px) for a navbar and `md` (at least 44 px) for a sidebar or a menu drawer, with rounded or pill corners. On the web, `asChild` styles your router's `Link`; on React Native, wrap it in Expo Router's `<Link asChild>`.
+
+### Patch Changes
+
+- @bilursag/solidui-tokens@0.6.0
+
 ## 0.5.3
 
 ### Patch Changes
