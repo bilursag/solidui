@@ -37,6 +37,9 @@
   --animate-sui-dialog-out: sui-dialog-out var(--sui-dur-fast) var(--sui-ease-fade) both;
   --animate-sui-sheet-in: sui-sheet-in calc(var(--sui-dur-spring) * 0.75) var(--sui-ease-fade) both;
   --animate-sui-sheet-out: sui-sheet-out var(--sui-dur-fade) cubic-bezier(0.4, 0, 1, 1) both;
+  /* The side drawer moves the same way, sideways. --sui-side is -1 (left) or 1 (right). */
+  --animate-sui-drawer-in: sui-drawer-in calc(var(--sui-dur-spring) * 0.75) var(--sui-ease-fade) both;
+  --animate-sui-drawer-out: sui-drawer-out var(--sui-dur-fade) cubic-bezier(0.4, 0, 1, 1) both;
 
   @keyframes sui-fade-in {
     from { opacity: 0; }
@@ -55,6 +58,12 @@
   }
   @keyframes sui-sheet-out {
     to { translate: 0 100%; }
+  }
+  @keyframes sui-drawer-in {
+    from { translate: calc(var(--sui-side, -1) * 100%) 0; }
+  }
+  @keyframes sui-drawer-out {
+    to { translate: calc(var(--sui-side, -1) * 100%) 0; }
   }
 
   /* Select's list grows in from the trigger on the spring and fades out quickly. */

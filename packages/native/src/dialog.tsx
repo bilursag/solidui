@@ -39,8 +39,9 @@ export interface DialogProps {
 }
 
 /**
- * A window over a scrim: a bottom sheet by default (drag it down to close) or
- * centered with placement="center". The Android back button, a tap on the scrim
+ * A window over a scrim: a bottom sheet by default (drag it down to close),
+ * centered with placement="center", or a drawer from the side with
+ * placement="left" or "right" (drag it back to close). The Android back button, a tap on the scrim
  * and DialogClose close it. Same parts as @bilursag/solidui-react.
  */
 export function Dialog({ open: openProp, defaultOpen = false, onOpenChange, children }: DialogProps) {
@@ -88,23 +89,35 @@ export function DialogClose({ children }: DialogTriggerProps) {
 }
 
 const widths = { sm: 384, md: 448, lg: 576 } as const;
+const sideWidths = { sm: 320, md: 384, lg: 448 } as const;
+/** On narrow screens a drawer leaves this much scrim to tap. */
+const SIDE_GAP = 48;
 const SHEET_RADIUS = 32;
 const EASE = Easing.bezier(0.2, 0, 0, 1);
 const EASE_IN = Easing.bezier(0.4, 0, 1, 1);
 const SHEET_IN = motion.durationSpring * 0.75;
-/** A drag past this share of the sheet's height (or a quick flick) closes it. */
+/** A drag past this share of the sheet's height (or the drawer's width), or a quick flick, closes it. */
 const DISMISS_SHARE = 0.25;
 
+type Placement = 'bottom' | 'center' | 'left' | 'right';
+const PlacementContext = React.createContext<Placement>('bottom');
+
 export interface DialogContentProps {
-  /** bottom (default): a sheet from the bottom edge. center: a centered window. */
-  placement?: 'bottom' | 'center';
-  /** Most width when centered: 384 (sm), 448 (md) or 576 px (lg). */
+  /**
+   * bottom (default): a sheet from the bottom edge. center: a centered window.
+   * left / right: a full-height drawer from that edge (drag it back to close).
+   */
+  placement?: Placement;
+  /**
+   * Centered: most width, 384 (sm), 448 (md) or 576 px (lg). A drawer: its width,
+   * 320 (sm), 384 (md) or 448 px (lg), leaving 48 px of scrim on narrow screens.
+   */
   size?: keyof typeof widths;
   /** The round close button in the corner (on by default). */
   showClose?: boolean;
   /** Its accessible name; translate it here. */
   closeLabel?: string;
-  /** Whether a tap on the scrim and dragging the sheet down close it (on by default). */
+  /** Whether a tap on the scrim and dragging the sheet or drawer away close it (on by default). */
   dismissible?: boolean;
   className?: string;
   style?: StyleProp<ViewStyle>;
@@ -129,8 +142,12 @@ export function DialogContent({
   const { open, setOpen } = useDialog('DialogContent');
   const { scheme, theme, colors, shadows } = useTheme();
   const insets = React.useContext(SafeAreaInsetsContext);
-  const { height: screenH } = useWindowDimensions();
+  const { height: screenH, width: screenW } = useWindowDimensions();
   const isSheet = placement === 'bottom';
+  const isSide = placement === 'left' || placement === 'right';
+  // The drawer's width, and the way it leaves: -1 to the left, 1 to the right.
+  const sideW = Math.min(sideWidths[size], screenW - SIDE_GAP);
+  const dir = placement === 'left' ? -1 : 1;
 
   // Mounted from the moment it opens until its exit animation ends.
   const [mounted, setMounted] = React.useState(open);
@@ -138,10 +155,16 @@ export function DialogContent({
   const scrim = useSharedValue(0);
   const shown = useSharedValue(0); // center: 0 → 1 grows it in
   const drag = useSharedValue(screenH); // sheet: its offset from the resting position
+  const slide = useSharedValue(dir * sideW); // drawer: its sideways offset from the resting position
 
   React.useEffect(() => {
     if (open) setMounted(true);
   }, [open]);
+
+  // While closed, keep the drawer just off its edge (the width follows rotation and size).
+  React.useEffect(() => {
+    if (!mounted) slide.value = dir * sideW;
+  }, [mounted, dir, sideW, slide]);
 
   React.useEffect(() => {
     if (!mounted) return;
@@ -150,6 +173,8 @@ export function DialogContent({
       if (isSheet) {
         // Waits for the measured height so it slides up from just below the screen.
         if (sheetH) drag.value = withTiming(0, { duration: SHEET_IN, easing: EASE });
+      } else if (isSide) {
+        slide.value = withTiming(0, { duration: SHEET_IN, easing: EASE });
       } else {
         shown.value = withSpring(1, motion.spring);
       }
@@ -157,14 +182,16 @@ export function DialogContent({
     }
     scrim.value = withTiming(0, { duration: motion.durationFade, easing: EASE });
     if (isSheet) drag.value = withTiming(sheetH || screenH, { duration: motion.durationFade, easing: EASE_IN });
+    else if (isSide) slide.value = withTiming(dir * sideW, { duration: motion.durationFade, easing: EASE_IN });
     else shown.value = withTiming(0, { duration: motion.durationFast, easing: EASE });
     const t = setTimeout(() => {
       setMounted(false);
       setSheetH(0);
       drag.value = screenH;
+      slide.value = dir * sideW;
     }, motion.durationFade);
     return () => clearTimeout(t);
-  }, [open, mounted, isSheet, sheetH, screenH, scrim, shown, drag]);
+  }, [open, mounted, isSheet, isSide, sheetH, screenH, dir, sideW, scrim, shown, drag, slide]);
 
   // Drag the sheet down by its top area; let go past a quarter (or flick) to close.
   const pan = React.useMemo(
@@ -185,15 +212,36 @@ export function DialogContent({
     [dismissible, sheetH, setOpen, drag],
   );
 
+  // Drag the drawer back toward its edge; let go past a quarter of its width (or flick) to close.
+  // Only drags toward the edge take the gesture, so vertical scrolling inside keeps working.
+  const sidePan = React.useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_, g) => dismissible && dir * g.dx > 4 && Math.abs(g.dx) > Math.abs(g.dy),
+        onPanResponderMove: (_, g) => {
+          slide.value = dir * Math.max(0, dir * g.dx);
+        },
+        onPanResponderRelease: (_, g) => {
+          if (dir * g.dx > sideW * DISMISS_SHARE || dir * g.vx > 1) setOpen(false);
+          else slide.value = withSpring(0, motion.spring);
+        },
+        onPanResponderTerminate: () => {
+          slide.value = withSpring(0, motion.spring);
+        },
+      }),
+    [dismissible, dir, sideW, setOpen, slide],
+  );
+
   const scrimStyle = useAnimatedStyle(() => ({ opacity: scrim.value }));
   const sheetStyle = useAnimatedStyle(() => ({ transform: [{ translateY: drag.value }] }));
+  const sideStyle = useAnimatedStyle(() => ({ transform: [{ translateX: slide.value }] }));
   const centerStyle = useAnimatedStyle(() => ({
     opacity: Math.min(1, shown.value * 1.5),
     transform: [{ scale: 0.94 + 0.06 * shown.value }],
   }));
 
   const body = (
-    <View className={cx('gap-5', className)}>
+    <View className={cx('gap-5', className)} style={isSide ? styles.fill : undefined}>
       {children}
     </View>
   );
@@ -204,6 +252,7 @@ export function DialogContent({
       hitSlop={4}
       onPress={() => setOpen(false)}
       className="absolute right-4 top-4 h-9 w-9 items-center justify-center rounded-pill bg-fill active:bg-fill-press"
+      style={isSide ? { top: (insets?.top ?? 0) + 16, right: 16 + (placement === 'right' ? insets?.right ?? 0 : 0) } : undefined}
     >
       <View style={[styles.closeBar, { backgroundColor: colors.ink, transform: [{ rotate: '45deg' }] }]} />
       <View style={[styles.closeBar, { backgroundColor: colors.ink, transform: [{ rotate: '-45deg' }] }]} />
@@ -221,6 +270,7 @@ export function DialogContent({
     >
       {/* The Modal is a new native root: the theme variables are set again inside it. */}
       <ThemeProvider scheme={scheme} theme={theme}>
+        <PlacementContext.Provider value={placement}>
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.fill}>
           <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim }, scrimStyle]}>
             <Pressable
@@ -230,7 +280,32 @@ export function DialogContent({
               onPress={dismissible ? () => setOpen(false) : undefined}
             />
           </Animated.View>
-          {isSheet ? (
+          {isSide ? (
+            <View pointerEvents="box-none" style={[styles.fill, placement === 'left' ? styles.left : styles.right]}>
+              <Animated.View
+                accessibilityViewIsModal
+                {...sidePan.panHandlers}
+                style={[
+                  styles.drawer,
+                  placement === 'left' ? styles.drawerLeft : styles.drawerRight,
+                  {
+                    width: sideW,
+                    backgroundColor: colors.surface,
+                    boxShadow: shadows.overlay,
+                    paddingTop: (insets?.top ?? 0) + 24,
+                    paddingBottom: Math.max(24, (insets?.bottom ?? 0) + 8),
+                    paddingLeft: 24 + (placement === 'left' ? insets?.left ?? 0 : 0),
+                    paddingRight: 24 + (placement === 'right' ? insets?.right ?? 0 : 0),
+                  },
+                  sideStyle,
+                  style,
+                ]}
+              >
+                {body}
+                {close}
+              </Animated.View>
+            </View>
+          ) : isSheet ? (
             <View pointerEvents="box-none" style={[styles.fill, styles.bottom]}>
               <Animated.View
                 accessibilityViewIsModal
@@ -275,6 +350,7 @@ export function DialogContent({
             </View>
           )}
         </KeyboardAvoidingView>
+        </PlacementContext.Provider>
       </ThemeProvider>
     </Modal>
   );
@@ -285,9 +361,11 @@ export function DialogHeader({ className, ...props }: ViewProps & { className?: 
   return <View className={cx('gap-1.5 pr-10', className)} {...props} />;
 }
 
-/** The actions, stacked full-width; the last child (the main action) goes on top. */
+/** The actions, stacked full-width; the last child (the main action) goes on top. In a drawer they sit at the bottom. */
 export function DialogFooter({ className, ...props }: ViewProps & { className?: string }) {
-  return <View className={cx('flex-col-reverse gap-2', className)} {...props} />;
+  const placement = React.useContext(PlacementContext);
+  const isSide = placement === 'left' || placement === 'right';
+  return <View className={cx('flex-col-reverse gap-2', isSide && 'mt-auto', className)} {...props} />;
 }
 
 export function DialogTitle(props: Omit<TextProps, 'variant'>) {
@@ -312,5 +390,10 @@ const styles = StyleSheet.create({
   handleArea: { position: 'absolute', top: 0, left: 0, right: 0, height: 32, alignItems: 'center', paddingTop: 10 },
   handle: { width: 40, height: 6, borderRadius: 3 },
   window: { width: '100%', borderRadius: SHEET_RADIUS, padding: 24 },
+  left: { flexDirection: 'row', justifyContent: 'flex-start' },
+  right: { flexDirection: 'row', justifyContent: 'flex-end' },
+  drawer: { height: '100%' },
+  drawerLeft: { borderTopRightRadius: SHEET_RADIUS, borderBottomRightRadius: SHEET_RADIUS },
+  drawerRight: { borderTopLeftRadius: SHEET_RADIUS, borderBottomLeftRadius: SHEET_RADIUS },
   closeBar: { position: 'absolute', width: 14, height: 2.5, borderRadius: 2 },
 });

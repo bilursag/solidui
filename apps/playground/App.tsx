@@ -5,7 +5,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import {
-  ArrowRightIcon, EnvelopeSimpleIcon, GlobeIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon, SlidersHorizontalIcon, SunIcon, TrashIcon,
+  ArrowRightIcon, EnvelopeSimpleIcon, GlobeIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon, BellIcon, GearIcon, TrayIcon, SlidersHorizontalIcon, SunIcon, TrashIcon,
 } from 'phosphor-react-native';
 import {
   Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
@@ -150,7 +150,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
         <Card>
           <CardHeader>
             <CardTitle>Dialog</CardTitle>
-            <CardDescription>A bottom sheet (drag it down) or a centered window.</CardDescription>
+            <CardDescription>A bottom sheet (drag it down), a centered window or a side drawer (drag it back).</CardDescription>
           </CardHeader>
           <CardContent className="flex-row flex-wrap gap-3">
             <Dialog>
@@ -187,6 +187,26 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 <DialogFooter>
                   <DialogClose><Button variant="secondary" block>Cancel</Button></DialogClose>
                   <DialogClose><Button variant="destructive" block>Delete</Button></DialogClose>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+            <Dialog>
+              <DialogTrigger>
+                <Button variant="surface" leftIcon={ListIcon}>Menu</Button>
+              </DialogTrigger>
+              <DialogContent placement="left" size="sm">
+                <DialogHeader>
+                  <DialogTitle>Acme</DialogTitle>
+                  <DialogDescription>Signed in as maria@acme.com</DialogDescription>
+                </DialogHeader>
+                <View className="-mx-2 gap-1">
+                  <DialogClose><Button variant="ghost" shape="rounded" block leftIcon={GridFourIcon}>Dashboard</Button></DialogClose>
+                  <DialogClose><Button variant="ghost" shape="rounded" block leftIcon={TrayIcon}>Inbox</Button></DialogClose>
+                  <DialogClose><Button variant="ghost" shape="rounded" block leftIcon={BellIcon}>Notifications</Button></DialogClose>
+                  <DialogClose><Button variant="ghost" shape="rounded" block leftIcon={GearIcon}>Settings</Button></DialogClose>
+                </View>
+                <DialogFooter>
+                  <DialogClose><Button variant="secondary" block>Sign out</Button></DialogClose>
                 </DialogFooter>
               </DialogContent>
             </Dialog>

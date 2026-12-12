@@ -3,7 +3,7 @@
 import * as React from 'react';
 import {
   AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Car, Eye, EyeOff, Footprints, Globe, Heart, LayoutGrid, List, Mail,
-  Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2,
+  Menu, Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2,
 } from 'lucide-react';
 import {
   Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
@@ -843,6 +843,55 @@ function PaneDialogs() {
           </DialogContent>
         </Dialog>
       </DemoRow>
+      <DemoRow label='A drawer · placement="left" or "right" (a menu, a cart)'>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="surface"><Menu /> Menu</Button>
+          </DialogTrigger>
+          <DialogContent container={pane} placement="left" size="sm">
+            <DialogHeader>
+              <DialogTitle>Acme</DialogTitle>
+              <DialogDescription>Signed in as maria@acme.com</DialogDescription>
+            </DialogHeader>
+            <nav className="-mx-2 flex flex-col gap-1" aria-label="Main">
+              {[
+                { icon: LayoutGrid, label: 'Dashboard' },
+                { icon: Mail, label: 'Inbox' },
+                { icon: Bell, label: 'Notifications' },
+                { icon: Settings, label: 'Settings' },
+              ].map(({ icon: Icon, label }) => (
+                <DialogClose key={label} asChild>
+                  <Button variant="ghost" shape="rounded" block className="justify-start">
+                    <Icon /> {label}
+                  </Button>
+                </DialogClose>
+              ))}
+            </nav>
+          </DialogContent>
+        </Dialog>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="tinted"><ShoppingBag /> Cart</Button>
+          </DialogTrigger>
+          <DialogContent container={pane} placement="right">
+            <DialogHeader>
+              <DialogTitle>Your cart</DialogTitle>
+              <DialogDescription>2 items · ships tomorrow</DialogDescription>
+            </DialogHeader>
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-body font-semibold">Linen shirt</span>
+              <QuantityStepper size="sm" defaultValue={1} min={0} aria-label="Linen shirt quantity" />
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-body font-semibold">Canvas tote</span>
+              <QuantityStepper size="sm" defaultValue={1} min={0} aria-label="Canvas tote quantity" />
+            </div>
+            <DialogFooter>
+              <DialogClose asChild><Button block size="lg">Check out · $84</Button></DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </DemoRow>
     </>
   );
 }
@@ -853,7 +902,7 @@ export function DialogSection() {
       id="dialog"
       eyebrow="Components"
       title="Dialog"
-      description="A window over a scrim, built on Radix Dialog: focus moves in and stays there, Escape or a click on the scrim closes it, the page stops scrolling and focus returns to the trigger. By default it's a bottom sheet on phones and grows in on the spring, centered, from 640 px up."
+      description="A window over a scrim, built on Radix Dialog: focus moves in and stays there, Escape or a click on the scrim closes it, the page stops scrolling and focus returns to the trigger. By default it's a bottom sheet on phones and grows in on the spring, centered, from 640 px up; it can also slide in from the left or right as a full-height drawer."
       importLine="import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@bilursag/solidui-react'"
     >
       <Showcase>
@@ -863,8 +912,8 @@ export function DialogSection() {
         rows={[
           { name: 'open / defaultOpen', type: 'boolean', default: 'false', description: 'On <Dialog>: controlled or uncontrolled. Pair open with onOpenChange.' },
           { name: 'onOpenChange', type: '(open: boolean) => void', default: '—', description: 'On <Dialog>: called when it opens or closes (trigger, Escape, scrim, DialogClose).' },
-          { name: 'placement', type: "'responsive' | 'center' | 'bottom'", default: "'responsive'", description: 'On <DialogContent>: a bottom sheet under 640 px and centered above, always centered, or always a bottom sheet.' },
-          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'On <DialogContent>: most width when centered (384, 448 or 576 px).' },
+          { name: 'placement', type: "'responsive' | 'center' | 'bottom' | 'left' | 'right'", default: "'responsive'", description: 'On <DialogContent>: a bottom sheet under 640 px and centered above, always centered, always a bottom sheet, or a full-height drawer from the left or right edge. In a drawer, a DialogFooter sits at the bottom.' },
+          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'On <DialogContent>: most width when centered (384, 448 or 576 px), or a drawer’s width (320, 384 or 448 px, leaving 48 px of scrim on narrow screens).' },
           { name: 'showClose / closeLabel', type: 'boolean / string', default: "true / 'Close'", description: 'The round close button in the corner and its accessible name.' },
           { name: 'container', type: 'HTMLElement | null', default: 'document.body', description: 'Where it mounts. Inside a .dark/.light area it takes that area’s colors.' },
         ]}
@@ -887,8 +936,12 @@ export function DialogSection() {
   </DialogContent>
 </Dialog>
 
+// A drawer from the side: a menu, a cart, a details panel
+<DialogContent placement="left" size="sm">…</DialogContent>
+
 // React Native: the same parts. A bottom sheet by default (drag it down to
-// close), placement="center" for a centered window; the back button closes it.
+// close), placement="center" for a centered window, placement="left" or "right"
+// for a drawer (drag it back to close); the back button closes it.
 <DialogTrigger asChild><Button>Filters</Button></DialogTrigger>
 `}
       />
