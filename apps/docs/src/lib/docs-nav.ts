@@ -82,6 +82,7 @@ export const docsNav: DocsGroup[] = [
       component('avatar', 'Avatar', 'A profile picture with initials as the fallback, an online status dot, and AvatarGroup to stack a few with a +N.'),
       component('spinner', 'Spinner', 'A spinning ring for work in progress that takes the text color and is announced to screen readers. Button’s loading state uses it.'),
       component('skeleton', 'Skeleton', 'Placeholders in the shape of content that’s still loading, so the layout doesn’t jump. They pulse softly and hold still under reduced motion.'),
+      component('progress', 'Progress', 'A bar that shows how far a task has got, with a label and its value, or a sweeping segment when the amount isn’t known.'),
       component('quantity-stepper', 'QuantityStepper', 'A minus, value, plus control whose number rolls with each change and shakes at its limits.'),
       component('switch', 'Switch', 'An on or off toggle applied at once, with a spring thumb and contrast-checked track colors.'),
       component('checkbox', 'Checkbox', 'A styled native checkbox: forms, labels and required work as usual, and the tick draws itself.'),
