@@ -1,5 +1,16 @@
 # @bilursag/solidui-react
 
+## 0.13.0
+
+### Minor Changes
+
+- 5d7ae45: Add Breadcrumb: where the current page sits in the site. The parts are `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator` and `BreadcrumbEllipsis`, the same as in shadcn. On the web it's a nav named "Breadcrumb" around an ordered list. Links highlight on hover and take your router's Link with `asChild`; the current page has `aria-current="page"`. Long labels end in an ellipsis. Separators are a chevron or your own text, hidden from screen readers. `BreadcrumbEllipsis` is a button that can open a DropdownMenu with the folded levels. On React Native, links take `onPress` (or `<Link asChild>` with Expo Router) and an `icon`, and the current screen is announced as selected.
+- 1c4fefd: Add Pagination: moves through pages of results (‹ 1 … 5 6 7 … 20 ›). Give it `page`, `count` and `onPageChange` and it draws the whole control. The current page sits on a dark pill (`aria-current="page"` on the web, announced as selected on React Native). The arrows stay in place and turn off at the ends, but keep focus. Past the first pages the control keeps the same width. `siblingCount` and `boundaryCount` choose how many pages show, `size` is `sm` or `md`, `compact` shows only the arrows and "3 of 20" (a polite live region), and `labels` translates what screen readers hear. On the web, `getHref` makes the pages links. For your router's Link, build it from the parts (`PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`, with `asChild`), using `paginationRange()` to pick the pages. On React Native, pages give on the spring with a selection haptic.
+
+### Patch Changes
+
+- @bilursag/solidui-tokens@0.13.0
+
 ## 0.12.0
 
 ### Minor Changes
