@@ -4,7 +4,8 @@ import { cn } from './lib/cn.js';
 import { closeOnLinkClick } from './lib/close-on-link.js';
 import { buttonVariants } from './button.js';
 import { Dialog, DialogContent, DialogTitle } from './dialog.js';
-import { NavItemSizeContext } from './nav-item.js';
+import { NavItemRailContext, NavItemSizeContext } from './nav-item.js';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './tooltip.js';
 
 /**
  * A column of navigation beside the page, for apps and dashboards. Web only:
@@ -13,7 +14,8 @@ import { NavItemSizeContext } from './nav-item.js';
  * You write its content once. When the layout is wide it's a sticky column on the
  * canvas color that SidebarTrigger folds away; below the collapse width it hides, and
  * SidebarTrigger opens the same content in a drawer. Like Navbar, it goes by the
- * layout's own width (a container query), not the window's.
+ * layout's own width (a container query), not the window's. With collapsible="icon" it
+ * folds to a rail of icons instead, each with its label in a tooltip.
  *
  *   <SidebarLayout>
  *     <Sidebar>
@@ -60,6 +62,8 @@ type SidebarCtx = {
 const SidebarContext = React.createContext<SidebarCtx | null>(null);
 /** Set inside the drawer copy of the content. */
 const DrawerContext = React.createContext(false);
+/** Set inside the column while it's folded to its icon rail. */
+const RailContext = React.createContext(false);
 
 function useSidebarContext(part: string) {
   const ctx = React.useContext(SidebarContext);
@@ -68,7 +72,7 @@ function useSidebarContext(part: string) {
 }
 
 /**
- * The sidebar's state, for your own trigger or shortcut:
+ * The sidebar's state, for your own trigger or shortcut (`open` is false on the rail, too):
  * `const { open, narrow, toggle } = useSidebar()`.
  */
 export function useSidebar() {
@@ -163,8 +167,40 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
   label?: string;
   /** The drawer close button's accessible name. Default "Close". */
   closeLabel?: string;
-  /** Where the drawer is mounted (document.body by default), as on DialogContent. */
+  /** Where the drawer and the rail's tooltips are mounted (document.body by default), as on DialogContent. */
   container?: HTMLElement | null;
+  /**
+   * What folding does when the layout is wide. offcanvas (default): the column goes away.
+   * icon: it narrows to a 68 px rail of the NavItems' icons, and each label shows in a
+   * tooltip. Give every NavItem a `leading` icon, and put the logo first in SidebarHeader.
+   */
+  collapsible?: 'offcanvas' | 'icon';
+}
+
+/** A NavItem in the column, with its label in a tooltip that only opens on the rail. */
+function RailTooltip({
+  item,
+  label,
+  iconOnly,
+  side,
+  container,
+}: {
+  item: React.ReactElement;
+  label: React.ReactNode;
+  iconOnly: boolean;
+  side: 'left' | 'right';
+  container?: HTMLElement | null;
+}) {
+  // Always rendered, so the item isn't remounted (and doesn't lose focus) when the column folds.
+  const [open, setOpen] = React.useState(false);
+  return (
+    <Tooltip open={iconOnly && open} onOpenChange={setOpen}>
+      <TooltipTrigger asChild>{item}</TooltipTrigger>
+      <TooltipContent side={side === 'left' ? 'right' : 'left'} sideOffset={10} container={container}>
+        {label}
+      </TooltipContent>
+    </Tooltip>
+  );
 }
 
 /**
@@ -172,27 +208,50 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
  * the layout is narrow, the drawer with the same content.
  */
 export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
-  ({ className, size = 'md', side = 'left', label = 'Sidebar', closeLabel, container, children, ...props }, ref) => {
+  (
+    { className, size = 'md', side = 'left', label = 'Sidebar', closeLabel, container, collapsible = 'offcanvas', children, ...props },
+    ref,
+  ) => {
     const { collapse, open, drawerOpen, setDrawerOpen } = useSidebarContext('Sidebar');
+    const rail = collapsible === 'icon' && !open;
+    const wrap = React.useCallback(
+      (item: React.ReactElement, itemLabel: React.ReactNode) => (
+        <RailTooltip item={item} label={itemLabel} iconOnly={rail} side={side} container={container} />
+      ),
+      [rail, side, container],
+    );
+    const railContext = React.useMemo(() => ({ iconOnly: rail, wrap }), [rail, wrap]);
     return (
       <NavItemSizeContext.Provider value="md">
         <aside
           ref={ref}
           data-slot="sidebar"
           data-state={open ? 'expanded' : 'collapsed'}
+          data-collapsible={collapsible}
           aria-label={label}
           className={cn(
             shown[collapse],
-            'sticky top-0 h-dvh shrink-0 overflow-hidden bg-canvas font-rounded text-ink',
-            // Folding: the width goes to 0, then it turns invisible (out of the Tab order).
+            'group/sidebar sticky top-0 h-dvh shrink-0 overflow-hidden bg-canvas font-rounded text-ink',
+            // Folding: the width goes to 0, then it turns invisible (out of the Tab order),
+            // or, as a rail, to 68 px: 12 px either side of the 44 px items.
             'transition-[width,visibility] duration-(--sui-dur-fade) ease-fade',
-            open ? widths[size] : 'invisible w-0',
+            open ? widths[size] : rail ? 'w-17' : 'invisible w-0',
             className,
           )}
           {...props}
         >
           {/* A fixed width inside, so the content doesn't reflow while the column folds. */}
-          <div className={cn('flex h-full shrink-0 flex-col gap-2 px-3 py-4', widths[size])}>{children}</div>
+          <div className={cn('flex h-full shrink-0 flex-col gap-2 px-3 py-4', widths[size])}>
+            {collapsible === 'icon' ? (
+              <TooltipProvider>
+                <RailContext.Provider value={rail}>
+                  <NavItemRailContext.Provider value={railContext}>{children}</NavItemRailContext.Provider>
+                </RailContext.Provider>
+              </TooltipProvider>
+            ) : (
+              children
+            )}
+          </div>
         </aside>
         <Dialog open={drawerOpen} onOpenChange={setDrawerOpen}>
           <DialogContent
@@ -221,10 +280,11 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
 );
 Sidebar.displayName = 'Sidebar';
 
-/** The top of the sidebar: the logo and the name, or a workspace switcher. */
+/** The top of the sidebar: the logo and the name, or a workspace switcher. On the rail, only the logo shows. */
 export const SidebarHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => {
     const inDrawer = React.useContext(DrawerContext);
+    const rail = React.useContext(RailContext);
     return (
       <div
         ref={ref}
@@ -232,6 +292,8 @@ export const SidebarHeader = React.forwardRef<HTMLDivElement, React.HTMLAttribut
         className={cn(
           'flex min-h-11 shrink-0 items-center gap-2 px-3 font-heading text-heading font-bold text-ink [&_svg]:shrink-0',
           inDrawer && 'pr-12',
+          // On the rail only a 44 px square shows: a 28 px logo, centered.
+          rail && 'w-11 overflow-hidden px-2',
           className,
         )}
         {...props}
@@ -264,6 +326,7 @@ export interface SidebarGroupProps extends React.HTMLAttributes<HTMLDivElement> 
 export const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
   ({ className, label, children, ...props }, ref) => {
     const id = React.useId();
+    const rail = React.useContext(RailContext);
     return (
       <div
         ref={ref}
@@ -274,7 +337,15 @@ export const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
         {...props}
       >
         {label && (
-          <div id={id} data-slot="sidebar-group-label" className="px-3 pb-1 text-caption font-semibold text-ink-2">
+          <div
+            id={id}
+            data-slot="sidebar-group-label"
+            // On the rail it fades but keeps its place, so the items don't jump and the groups stay apart.
+            className={cn(
+              'whitespace-nowrap px-3 pb-1 text-caption font-semibold text-ink-2 transition-opacity duration-(--sui-dur-fade)',
+              rail && 'opacity-0',
+            )}
+          >
             {label}
           </div>
         )}

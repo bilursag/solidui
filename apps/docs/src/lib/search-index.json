@@ -793,6 +793,20 @@
  {
   "kind": "prop",
   "page": "sidebar",
+  "anchor": "sidebar-prop-collapsible",
+  "title": "collapsible",
+  "text": "On <Sidebar>: what folding does. icon: it narrows to a 68 px rail of the NavItems’ icons, each label in a tooltip. Give every NavItem a leading icon and put the logo first in the header."
+ },
+ {
+  "kind": "prop",
+  "page": "sidebar",
+  "anchor": "sidebar-prop-tooltip",
+  "title": "tooltip",
+  "text": "On <NavItem>: its tooltip on the rail."
+ },
+ {
+  "kind": "prop",
+  "page": "sidebar",
   "anchor": "sidebar-prop-side",
   "title": "side",
   "text": "On <Sidebar>: the edge the drawer comes from. For a column on the right, also put the Sidebar after the SidebarInset."
@@ -816,7 +830,7 @@
   "page": "sidebar",
   "anchor": "sidebar-prop-container",
   "title": "container",
-  "text": "On <Sidebar>: where the drawer mounts, as on DialogContent."
+  "text": "On <Sidebar>: where the drawer and the rail’s tooltips mount, as on DialogContent."
  },
  {
   "kind": "prop",
