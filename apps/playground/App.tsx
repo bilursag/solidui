@@ -7,6 +7,7 @@ import { useFonts } from 'expo-font';
 import {
   ArrowRightIcon, CopyIcon, DotsThreeIcon, EnvelopeSimpleIcon, FolderIcon, PencilSimpleIcon, GlobeIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon,
   BellIcon, GearIcon, TrayIcon, SlidersHorizontalIcon, SunIcon, TrashIcon,
+  MagnifyingGlassIcon, PackageIcon, PlusIcon, ReceiptIcon, UsersIcon,
 } from 'phosphor-react-native';
 import {
   Avatar, AvatarGroup, Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
@@ -16,6 +17,7 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem,
   DropdownMenuSeparator, DropdownMenuTrigger,
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Tabs, TabsContent, TabsList, TabsTrigger, Toaster, toast,
+  CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, Kbd, useTheme,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 
@@ -32,6 +34,13 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [country, setCountry] = useState<string | undefined>(undefined);
   const [sort, setSort] = useState('new');
   const [screen, setScreen] = useState('inbox');
+  const [palette, setPalette] = useState(false);
+  const { colors } = useTheme();
+  const run = (what: string) => {
+    setPalette(false);
+    toast({ title: what });
+  };
+  const icon = (Icon: typeof PlusIcon) => <Icon size={20} color={colors['ink-2']} />;
   return (
     <View className="flex-1 bg-canvas">
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
@@ -278,6 +287,36 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
               Error
             </Button>
           </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Command</CardTitle>
+            <CardDescription>A search sheet over places and actions. Try “csv” or “clients”.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex-row items-center justify-between gap-3">
+            <Button variant="secondary" size="sm" leftIcon={MagnifyingGlassIcon} onPress={() => setPalette(true)}>
+              Search
+            </Button>
+            <Kbd keys="mod+k" />
+          </CardContent>
+          <CommandDialog open={palette} onOpenChange={setPalette} title="Orders app">
+            <CommandInput placeholder="Search or jump to…" />
+            <CommandList>
+              <CommandEmpty>Nothing found.</CommandEmpty>
+              <CommandGroup heading="Go to">
+                <CommandItem leading={icon(ReceiptIcon)} onSelect={run}>Orders</CommandItem>
+                <CommandItem leading={icon(UsersIcon)} keywords={['clients', 'people']} onSelect={run}>Customers</CommandItem>
+                <CommandItem leading={icon(PackageIcon)} keywords={['catalog', 'stock']} onSelect={run}>Products</CommandItem>
+              </CommandGroup>
+              <CommandSeparator />
+              <CommandGroup heading="Actions">
+                <CommandItem leading={icon(PlusIcon)} onSelect={run}>New order</CommandItem>
+                <CommandItem keywords={['download', 'csv']} onSelect={run}>Export orders</CommandItem>
+                <CommandItem disabled>Archive the month</CommandItem>
+              </CommandGroup>
+            </CommandList>
+          </CommandDialog>
         </Card>
 
         <Card variant="brand">

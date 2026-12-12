@@ -39,3 +39,10 @@ export { Toaster, toast, type ToasterProps, type ToastOptions, type ToastVariant
 export {
   Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps, type TabsListProps, type TabsTriggerProps, type TabsContentProps,
 } from './tabs.js';
+export { Kbd, useShortcut, type KbdProps, type UseShortcutOptions } from './kbd.js';
+export {
+  Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator, CommandDialog,
+  defaultCommandFilter,
+  type CommandProps, type CommandInputProps, type CommandListProps, type CommandEmptyProps, type CommandGroupProps,
+  type CommandItemProps, type CommandSeparatorProps, type CommandDialogProps,
+} from './command.js';

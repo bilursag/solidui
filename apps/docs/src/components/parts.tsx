@@ -8,6 +8,12 @@ import { CodeInline } from './code';
 export type ViewMode = 'split' | 'current';
 export const ViewModeContext = React.createContext<ViewMode>('split');
 
+/** The id a heading or prop row gets, which the search links to. Keep in step with scripts/search-index.mjs. */
+export const slugify = (s: string) =>
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+const SectionIdContext = React.createContext('');
+
 export function Section({
   id, eyebrow, title, description, importLine, children,
 }: {
@@ -20,15 +26,17 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-32 flex-col gap-6">
-      <header className="flex flex-col gap-2 px-1">
-        {eyebrow && <span className="text-label font-semibold text-brand-ink">{eyebrow}</span>}
-        <h1 id={`${id}-title`} className="font-heading text-title font-bold text-ink">{title}</h1>
-        {description && <div className="max-w-2xl text-body font-medium text-ink-2">{description}</div>}
-        {importLine && <CodeInline code={importLine} className="mt-1" />}
-      </header>
-      {children}
-    </section>
+    <SectionIdContext.Provider value={id}>
+      <section id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-32 flex-col gap-6">
+        <header className="flex flex-col gap-2 px-1">
+          {eyebrow && <span className="text-label font-semibold text-brand-ink">{eyebrow}</span>}
+          <h1 id={`${id}-title`} className="font-heading text-title font-bold text-ink">{title}</h1>
+          {description && <div className="max-w-2xl text-body font-medium text-ink-2">{description}</div>}
+          {importLine && <CodeInline code={importLine} className="mt-1" />}
+        </header>
+        {children}
+      </section>
+    </SectionIdContext.Provider>
   );
 }
 
@@ -36,7 +44,7 @@ export function Subsection({ title, description, children }: { title: string; de
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-0.5 px-1">
-        <h2 className="text-heading font-semibold text-ink">{title}</h2>
+        <h2 id={slugify(title)} className="scroll-mt-36 text-heading font-semibold text-ink">{title}</h2>
         {description && <p className="text-body-sm font-medium text-ink-2">{description}</p>}
       </div>
       {children}
@@ -88,6 +96,7 @@ export function DemoRow({ label, children, className }: { label: string; childre
 export type PropRow = { name: string; type: string; default?: string; description: string };
 
 export function PropsTable({ rows }: { rows: PropRow[] }) {
+  const section = React.useContext(SectionIdContext);
   return (
     <div className="overflow-x-auto rounded-card bg-surface shadow-soft">
       <table className="w-full min-w-[560px] text-left">
@@ -101,7 +110,11 @@ export function PropsTable({ rows }: { rows: PropRow[] }) {
         </thead>
         <tbody className="text-body-sm">
           {rows.map((r) => (
-            <tr key={r.name} className="border-b border-line align-top last:border-0">
+            <tr
+              key={r.name}
+              id={`${section}-prop-${slugify(r.name)}`}
+              className="scroll-mt-36 border-b border-line align-top transition-colors duration-700 last:border-0 data-flash:bg-brand-tint"
+            >
               <td className="px-5 py-3 font-mono text-caption font-semibold text-brand-ink">{r.name}</td>
               <td className="px-5 py-3 font-mono text-caption text-ink">{r.type}</td>
               <td className="px-5 py-3 font-mono text-caption text-ink-2">{r.default ?? '—'}</td>

@@ -1,0 +1,884 @@
+[
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-variant",
+  "title": "variant",
+  "text": "Visual style. One primary action per view; tinted (brand tint + brand ink) is a softer brand action."
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-size",
+  "title": "size",
+  "text": "Control height. icon and icon-sm are icon-only (round, or square with shape=\"rounded\") and need an aria-label."
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-shape",
+  "title": "shape",
+  "text": "pill: fully round ends. rounded: corners of 10 px (xs, sm, icon-sm) or 16 px (md, lg, icon)."
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-block",
+  "title": "block",
+  "text": "Takes the full available width."
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-loading",
+  "title": "loading",
+  "text": "Spinner, disabled and aria-busy, without changing the width. The label fades out as the spinner grows in."
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-aschild",
+  "title": "asChild",
+  "text": "Applies the styles to the child (a router <Link>, for instance)."
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-size",
+  "title": "size",
+  "text": "Height: 44 · 52 · 56 px."
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-leading-trailing",
+  "title": "leading / trailing",
+  "text": "An icon or small button at the start or end (show password, for instance)."
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-invalid",
+  "title": "invalid",
+  "text": "Error ring. Inside <Field error> it turns on by itself."
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-classname",
+  "title": "className",
+  "text": "Goes to the wrapper; the <input> inherits its typography (font-mono, uppercase…)."
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-field-label-hint-error",
+  "title": "Field.label / hint / error",
+  "text": "Label, hint and error, connected through id and aria-describedby."
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-field-optional",
+  "title": "Field.optional",
+  "text": "true shows \"(optional)\" next to the label; pass text to translate it."
+ },
+ {
+  "kind": "prop",
+  "page": "card",
+  "anchor": "card-prop-variant",
+  "title": "variant",
+  "text": "Surface with shadow, gray fill, or brand color."
+ },
+ {
+  "kind": "prop",
+  "page": "card",
+  "anchor": "card-prop-padding",
+  "title": "padding",
+  "text": "Padding and gap between children: 16 · 24 · 32 px."
+ },
+ {
+  "kind": "prop",
+  "page": "card",
+  "anchor": "card-prop-interactive",
+  "title": "interactive",
+  "text": "Lifts on hover and gives when pressed. Use it with asChild + a link."
+ },
+ {
+  "kind": "prop",
+  "page": "card",
+  "anchor": "card-prop-aschild",
+  "title": "asChild",
+  "text": "Renders the child with the card styles."
+ },
+ {
+  "kind": "prop",
+  "page": "badge",
+  "anchor": "badge-prop-variant",
+  "title": "variant",
+  "text": "Color. 'destructive' is an alias of 'danger' (shadcn compatibility)."
+ },
+ {
+  "kind": "prop",
+  "page": "badge",
+  "anchor": "badge-prop-aschild",
+  "title": "asChild",
+  "text": "Applies the styles to the child (a link, for instance)."
+ },
+ {
+  "kind": "prop",
+  "page": "avatar",
+  "anchor": "avatar-prop-src",
+  "title": "src",
+  "text": "The picture. Until it loads, or if it fails, the initials show instead. On React Native it also takes a local image (require(...))."
+ },
+ {
+  "kind": "prop",
+  "page": "avatar",
+  "anchor": "avatar-prop-name",
+  "title": "name",
+  "text": "Gives the initials (first and last word: “María José Rojas” → MR) and the accessible name. Without it, a silhouette."
+ },
+ {
+  "kind": "prop",
+  "page": "avatar",
+  "anchor": "avatar-prop-alt",
+  "title": "alt",
+  "text": "The accessible name, when it should differ from name."
+ },
+ {
+  "kind": "prop",
+  "page": "avatar",
+  "anchor": "avatar-prop-size",
+  "title": "size",
+  "text": "24, 32, 40, 48 or 64 px."
+ },
+ {
+  "kind": "prop",
+  "page": "avatar",
+  "anchor": "avatar-prop-shape",
+  "title": "shape",
+  "text": "A circle, or corners that grow with the size."
+ },
+ {
+  "kind": "prop",
+  "page": "avatar",
+  "anchor": "avatar-prop-status-statuslabel",
+  "title": "status / statusLabel",
+  "text": "A dot in the corner (green, amber, red, gray). Screen readers hear it after the name; translate it with statusLabel."
+ },
+ {
+  "kind": "prop",
+  "page": "avatar",
+  "anchor": "avatar-prop-fallback",
+  "title": "fallback",
+  "text": "Shown instead of the initials (an icon, for instance)."
+ },
+ {
+  "kind": "prop",
+  "page": "avatar",
+  "anchor": "avatar-prop-max-morelabel",
+  "title": "max / moreLabel",
+  "text": "On <AvatarGroup>: show at most max, the rest as one +N avatar, and its accessible name. size and shape apply to every avatar in it."
+ },
+ {
+  "kind": "prop",
+  "page": "quantity-stepper",
+  "anchor": "quantity-stepper-prop-value-defaultvalue",
+  "title": "value / defaultValue",
+  "text": "Controlled or uncontrolled value."
+ },
+ {
+  "kind": "prop",
+  "page": "quantity-stepper",
+  "anchor": "quantity-stepper-prop-onvaluechange",
+  "title": "onValueChange",
+  "text": "Called with the new value after each change."
+ },
+ {
+  "kind": "prop",
+  "page": "quantity-stepper",
+  "anchor": "quantity-stepper-prop-min-max",
+  "title": "min / max",
+  "text": "Limits. At a limit the button shakes the number instead of changing it."
+ },
+ {
+  "kind": "prop",
+  "page": "quantity-stepper",
+  "anchor": "quantity-stepper-prop-step",
+  "title": "step",
+  "text": "How much each press adds or removes."
+ },
+ {
+  "kind": "prop",
+  "page": "quantity-stepper",
+  "anchor": "quantity-stepper-prop-size",
+  "title": "size",
+  "text": "Button size icon-sm or icon, number in heading or title type."
+ },
+ {
+  "kind": "prop",
+  "page": "quantity-stepper",
+  "anchor": "quantity-stepper-prop-variant",
+  "title": "variant",
+  "text": "Button style. Use surface on gray backgrounds, such as a muted card."
+ },
+ {
+  "kind": "prop",
+  "page": "quantity-stepper",
+  "anchor": "quantity-stepper-prop-decrementlabel-incrementlabel",
+  "title": "decrementLabel / incrementLabel",
+  "text": "Accessible names of the buttons; translate them. Name the group with aria-label."
+ },
+ {
+  "kind": "prop",
+  "page": "quantity-stepper",
+  "anchor": "quantity-stepper-prop-decrementicon-incrementicon",
+  "title": "decrementIcon / incrementIcon",
+  "text": "Your own icons."
+ },
+ {
+  "kind": "prop",
+  "page": "switch",
+  "anchor": "switch-prop-checked-defaultchecked",
+  "title": "checked / defaultChecked",
+  "text": "Controlled or uncontrolled state."
+ },
+ {
+  "kind": "prop",
+  "page": "switch",
+  "anchor": "switch-prop-oncheckedchange",
+  "title": "onCheckedChange",
+  "text": "Called with the new state on each change."
+ },
+ {
+  "kind": "prop",
+  "page": "switch",
+  "anchor": "switch-prop-size",
+  "title": "size",
+  "text": "Track of 40 × 24 or 52 × 32 px."
+ },
+ {
+  "kind": "prop",
+  "page": "switch",
+  "anchor": "switch-prop-invalid",
+  "title": "invalid",
+  "text": "Red ring. Inside <Field error> it turns on by itself."
+ },
+ {
+  "kind": "prop",
+  "page": "switch",
+  "anchor": "switch-prop-name-value",
+  "title": "name / value",
+  "text": "With a name, a checked switch sends value with its form, like a checkbox."
+ },
+ {
+  "kind": "prop",
+  "page": "switch",
+  "anchor": "switch-prop-disabled",
+  "title": "disabled",
+  "text": "Dimmed; does not respond."
+ },
+ {
+  "kind": "prop",
+  "page": "checkbox",
+  "anchor": "checkbox-prop-checked",
+  "title": "checked",
+  "text": "Controlled state. 'indeterminate' shows a dash; pressing it turns it on."
+ },
+ {
+  "kind": "prop",
+  "page": "checkbox",
+  "anchor": "checkbox-prop-defaultchecked",
+  "title": "defaultChecked",
+  "text": "Starting state when uncontrolled."
+ },
+ {
+  "kind": "prop",
+  "page": "checkbox",
+  "anchor": "checkbox-prop-oncheckedchange",
+  "title": "onCheckedChange",
+  "text": "Called with the new state on each change."
+ },
+ {
+  "kind": "prop",
+  "page": "checkbox",
+  "anchor": "checkbox-prop-size",
+  "title": "size",
+  "text": "Box of 20 or 24 px."
+ },
+ {
+  "kind": "prop",
+  "page": "checkbox",
+  "anchor": "checkbox-prop-invalid",
+  "title": "invalid",
+  "text": "Red border while off. Inside <Field error> it turns on by itself."
+ },
+ {
+  "kind": "prop",
+  "page": "checkbox",
+  "anchor": "checkbox-prop-name-value-required",
+  "title": "name / value / required…",
+  "text": "Everything else goes to the <input>. className goes to the box."
+ },
+ {
+  "kind": "prop",
+  "page": "radio-group",
+  "anchor": "radio-group-prop-value-defaultvalue",
+  "title": "value / defaultValue",
+  "text": "Controlled or uncontrolled choice (an item’s value)."
+ },
+ {
+  "kind": "prop",
+  "page": "radio-group",
+  "anchor": "radio-group-prop-onvaluechange",
+  "title": "onValueChange",
+  "text": "Called with the chosen value."
+ },
+ {
+  "kind": "prop",
+  "page": "radio-group",
+  "anchor": "radio-group-prop-name",
+  "title": "name",
+  "text": "Form field name; every item shares it."
+ },
+ {
+  "kind": "prop",
+  "page": "radio-group",
+  "anchor": "radio-group-prop-size",
+  "title": "size",
+  "text": "Circle of 20 or 24 px, for every item."
+ },
+ {
+  "kind": "prop",
+  "page": "radio-group",
+  "anchor": "radio-group-prop-orientation",
+  "title": "orientation",
+  "text": "Stacked, or in a row that wraps."
+ },
+ {
+  "kind": "prop",
+  "page": "radio-group",
+  "anchor": "radio-group-prop-required-disabled-invalid",
+  "title": "required / disabled / invalid",
+  "text": "For the whole group. Inside <Field error> invalid turns on by itself."
+ },
+ {
+  "kind": "prop",
+  "page": "radio-group",
+  "anchor": "radio-group-prop-radiogroupitem-value",
+  "title": "RadioGroupItem.value",
+  "text": "Required. Other props go to the <input>; className goes to the circle."
+ },
+ {
+  "kind": "prop",
+  "page": "segmented-control",
+  "anchor": "segmented-control-prop-value-defaultvalue",
+  "title": "value / defaultValue",
+  "text": "Controlled or uncontrolled choice (an item's value)."
+ },
+ {
+  "kind": "prop",
+  "page": "segmented-control",
+  "anchor": "segmented-control-prop-onvaluechange",
+  "title": "onValueChange",
+  "text": "Called with the new value on each change."
+ },
+ {
+  "kind": "prop",
+  "page": "segmented-control",
+  "anchor": "segmented-control-prop-size",
+  "title": "size",
+  "text": "Track of 36 or 44 px."
+ },
+ {
+  "kind": "prop",
+  "page": "segmented-control",
+  "anchor": "segmented-control-prop-shape",
+  "title": "shape",
+  "text": "Like Button's shape. With rounded, the segments' corners stay concentric with the track's."
+ },
+ {
+  "kind": "prop",
+  "page": "segmented-control",
+  "anchor": "segmented-control-prop-block",
+  "title": "block",
+  "text": "Takes the full available width."
+ },
+ {
+  "kind": "prop",
+  "page": "segmented-control",
+  "anchor": "segmented-control-prop-name",
+  "title": "name",
+  "text": "The form field name."
+ },
+ {
+  "kind": "prop",
+  "page": "segmented-control",
+  "anchor": "segmented-control-prop-disabled",
+  "title": "disabled",
+  "text": "On the control or on one SegmentedControlItem."
+ },
+ {
+  "kind": "prop",
+  "page": "textarea",
+  "anchor": "textarea-prop-rows",
+  "title": "rows",
+  "text": "Height in lines (the starting height with autoResize)."
+ },
+ {
+  "kind": "prop",
+  "page": "textarea",
+  "anchor": "textarea-prop-autoresize",
+  "title": "autoResize",
+  "text": "Grows with the text (CSS field-sizing). Browsers without it keep the rows height and the resize handle."
+ },
+ {
+  "kind": "prop",
+  "page": "textarea",
+  "anchor": "textarea-prop-maxrows",
+  "title": "maxRows",
+  "text": "With autoResize, the most lines before it scrolls."
+ },
+ {
+  "kind": "prop",
+  "page": "textarea",
+  "anchor": "textarea-prop-invalid",
+  "title": "invalid",
+  "text": "Red ring. Inside <Field error> it turns on by itself."
+ },
+ {
+  "kind": "prop",
+  "page": "dialog",
+  "anchor": "dialog-prop-open-defaultopen",
+  "title": "open / defaultOpen",
+  "text": "On <Dialog>: controlled or uncontrolled. Pair open with onOpenChange."
+ },
+ {
+  "kind": "prop",
+  "page": "dialog",
+  "anchor": "dialog-prop-onopenchange",
+  "title": "onOpenChange",
+  "text": "On <Dialog>: called when it opens or closes (trigger, Escape, scrim, DialogClose)."
+ },
+ {
+  "kind": "prop",
+  "page": "dialog",
+  "anchor": "dialog-prop-placement",
+  "title": "placement",
+  "text": "On <DialogContent>: a bottom sheet under 640 px and centered above, always centered, always a bottom sheet, or a full-height drawer from the left or right edge. In a drawer, a DialogFooter sits at the bottom."
+ },
+ {
+  "kind": "prop",
+  "page": "dialog",
+  "anchor": "dialog-prop-size",
+  "title": "size",
+  "text": "On <DialogContent>: most width when centered (384, 448 or 576 px), or a drawer’s width (320, 384 or 448 px, leaving 48 px of scrim on narrow screens)."
+ },
+ {
+  "kind": "prop",
+  "page": "dialog",
+  "anchor": "dialog-prop-showclose-closelabel",
+  "title": "showClose / closeLabel",
+  "text": "The round close button in the corner and its accessible name."
+ },
+ {
+  "kind": "prop",
+  "page": "dialog",
+  "anchor": "dialog-prop-container",
+  "title": "container",
+  "text": "Where it mounts. Inside a .dark/.light area it takes that area’s colors."
+ },
+ {
+  "kind": "prop",
+  "page": "select",
+  "anchor": "select-prop-value-defaultvalue",
+  "title": "value / defaultValue",
+  "text": "On <Select>: controlled or uncontrolled choice (an item's value)."
+ },
+ {
+  "kind": "prop",
+  "page": "select",
+  "anchor": "select-prop-onvaluechange",
+  "title": "onValueChange",
+  "text": "On <Select>: called with the new value."
+ },
+ {
+  "kind": "prop",
+  "page": "select",
+  "anchor": "select-prop-name-required-disabled",
+  "title": "name / required / disabled",
+  "text": "On <Select>: for forms (a hidden native select carries the value)."
+ },
+ {
+  "kind": "prop",
+  "page": "select",
+  "anchor": "select-prop-size",
+  "title": "size",
+  "text": "On <SelectTrigger>: 44, 52 or 56 px tall, like Input."
+ },
+ {
+  "kind": "prop",
+  "page": "select",
+  "anchor": "select-prop-invalid-leading",
+  "title": "invalid / leading",
+  "text": "On <SelectTrigger>: red ring (on by itself inside <Field error>) and an icon before the value."
+ },
+ {
+  "kind": "prop",
+  "page": "select",
+  "anchor": "select-prop-placeholder",
+  "title": "placeholder",
+  "text": "On <SelectValue>: shown while nothing is chosen."
+ },
+ {
+  "kind": "prop",
+  "page": "select",
+  "anchor": "select-prop-position",
+  "title": "position",
+  "text": "On <SelectContent>: a list under the trigger, or over it with the chosen option on top (as on macOS)."
+ },
+ {
+  "kind": "prop",
+  "page": "select",
+  "anchor": "select-prop-container",
+  "title": "container",
+  "text": "On <SelectContent>: where it mounts. Inside a .dark/.light area it takes that area’s colors."
+ },
+ {
+  "kind": "prop",
+  "page": "select",
+  "anchor": "select-prop-leading-disabled",
+  "title": "leading / disabled",
+  "text": "On <SelectItem>: an icon before the text; an option that can’t be chosen."
+ },
+ {
+  "kind": "prop",
+  "page": "dropdown-menu",
+  "anchor": "dropdown-menu-prop-open-defaultopen",
+  "title": "open / defaultOpen",
+  "text": "On <DropdownMenu>: controlled or uncontrolled. Pair open with onOpenChange."
+ },
+ {
+  "kind": "prop",
+  "page": "dropdown-menu",
+  "anchor": "dropdown-menu-prop-align-side-sideoffset",
+  "title": "align / side / sideOffset",
+  "text": "On <DropdownMenuContent>: where the menu opens next to the trigger. It moves to stay on screen."
+ },
+ {
+  "kind": "prop",
+  "page": "dropdown-menu",
+  "anchor": "dropdown-menu-prop-container",
+  "title": "container",
+  "text": "On <DropdownMenuContent>: where it mounts. Inside a .dark/.light area it takes that area’s colors."
+ },
+ {
+  "kind": "prop",
+  "page": "dropdown-menu",
+  "anchor": "dropdown-menu-prop-onselect",
+  "title": "onSelect",
+  "text": "On <DropdownMenuItem>: runs the action, then the menu closes (event.preventDefault() keeps it open). On React Native it runs once the sheet has closed."
+ },
+ {
+  "kind": "prop",
+  "page": "dropdown-menu",
+  "anchor": "dropdown-menu-prop-leading-shortcut",
+  "title": "leading / shortcut",
+  "text": "On items: an icon before the text, and a keyboard shortcut on the right as a hint (it doesn’t bind the keys; web only)."
+ },
+ {
+  "kind": "prop",
+  "page": "dropdown-menu",
+  "anchor": "dropdown-menu-prop-variant",
+  "title": "variant",
+  "text": "On <DropdownMenuItem>: red text and tint for deleting or leaving. 'destructive' is an alias."
+ },
+ {
+  "kind": "prop",
+  "page": "dropdown-menu",
+  "anchor": "dropdown-menu-prop-checked-oncheckedchange",
+  "title": "checked / onCheckedChange",
+  "text": "On <DropdownMenuCheckboxItem>: an on/off option, ticked on the right."
+ },
+ {
+  "kind": "prop",
+  "page": "dropdown-menu",
+  "anchor": "dropdown-menu-prop-value-onvaluechange",
+  "title": "value / onValueChange",
+  "text": "On <DropdownMenuRadioGroup>: one choice out of its DropdownMenuRadioItems."
+ },
+ {
+  "kind": "prop",
+  "page": "tabs",
+  "anchor": "tabs-prop-value-defaultvalue",
+  "title": "value / defaultValue",
+  "text": "On <Tabs>: controlled or uncontrolled (the shown tab's value)."
+ },
+ {
+  "kind": "prop",
+  "page": "tabs",
+  "anchor": "tabs-prop-onvaluechange",
+  "title": "onValueChange",
+  "text": "On <Tabs>: called when another tab is chosen."
+ },
+ {
+  "kind": "prop",
+  "page": "tabs",
+  "anchor": "tabs-prop-activationmode",
+  "title": "activationMode",
+  "text": "On <Tabs>: arrow keys show the panel at once, or only move focus (Enter or Space shows it)."
+ },
+ {
+  "kind": "prop",
+  "page": "tabs",
+  "anchor": "tabs-prop-size-shape-block",
+  "title": "size / shape / block",
+  "text": "On <TabsList>: the same as SegmentedControl."
+ },
+ {
+  "kind": "prop",
+  "page": "tabs",
+  "anchor": "tabs-prop-disabled",
+  "title": "disabled",
+  "text": "On <TabsTrigger>: a tab that can’t be chosen."
+ },
+ {
+  "kind": "prop",
+  "page": "nav-item",
+  "anchor": "nav-item-prop-active",
+  "title": "active",
+  "text": "The current page: gray fill, semibold and aria-current=\"page\"."
+ },
+ {
+  "kind": "prop",
+  "page": "nav-item",
+  "anchor": "nav-item-prop-leading",
+  "title": "leading",
+  "text": "An icon before the label. Gray until hovered, ink when active. On React Native: icon, as a component."
+ },
+ {
+  "kind": "prop",
+  "page": "nav-item",
+  "anchor": "nav-item-prop-badge",
+  "title": "badge",
+  "text": "A count or short text on the right. A number or string becomes a small pill on the brand tint; an element (a Badge) is shown as is."
+ },
+ {
+  "kind": "prop",
+  "page": "nav-item",
+  "anchor": "nav-item-prop-size",
+  "title": "size",
+  "text": "36 px for a navbar, or at least 44 px for a sidebar or a menu."
+ },
+ {
+  "kind": "prop",
+  "page": "nav-item",
+  "anchor": "nav-item-prop-shape",
+  "title": "shape",
+  "text": "Corners of 10 px, or fully round ends."
+ },
+ {
+  "kind": "prop",
+  "page": "nav-item",
+  "anchor": "nav-item-prop-disabled",
+  "title": "disabled",
+  "text": "Dimmed, not clickable and out of the Tab order (aria-disabled)."
+ },
+ {
+  "kind": "prop",
+  "page": "nav-item",
+  "anchor": "nav-item-prop-aschild",
+  "title": "asChild",
+  "text": "Renders the child (a router Link) with the item’s styles, icon and badge."
+ },
+ {
+  "kind": "prop",
+  "page": "toast",
+  "anchor": "toast-prop-title-description",
+  "title": "title / description",
+  "text": "On toast(): the message and an optional second line."
+ },
+ {
+  "kind": "prop",
+  "page": "toast",
+  "anchor": "toast-prop-variant",
+  "title": "variant",
+  "text": "On toast(): a green tick or a red mark (announced at once). toast.success() and toast.error() set it."
+ },
+ {
+  "kind": "prop",
+  "page": "toast",
+  "anchor": "toast-prop-action",
+  "title": "action",
+  "text": "On toast(): one button. altText tells screen reader users another way to do it."
+ },
+ {
+  "kind": "prop",
+  "page": "toast",
+  "anchor": "toast-prop-icon-duration-id",
+  "title": "icon / duration / id",
+  "text": "On toast(): your own icon, time on screen (Infinity keeps it), and an id to replace a toast on screen."
+ },
+ {
+  "kind": "prop",
+  "page": "toast",
+  "anchor": "toast-prop-position",
+  "title": "position",
+  "text": "On <Toaster>: where toasts appear (at most three at once)."
+ },
+ {
+  "kind": "prop",
+  "page": "toast",
+  "anchor": "toast-prop-duration-label-closelabel",
+  "title": "duration / label / closeLabel",
+  "text": "On <Toaster>: default time on screen and the texts to translate."
+ },
+ {
+  "kind": "prop",
+  "page": "command",
+  "anchor": "command-prop-search-onsearchchange",
+  "title": "search / onSearchChange",
+  "text": "On <Command> and <CommandDialog>: the text in the field, controlled. Leave them out and Command keeps it."
+ },
+ {
+  "kind": "prop",
+  "page": "command",
+  "anchor": "command-prop-shouldfilter",
+  "title": "shouldFilter",
+  "text": "On <Command>: turn it off to filter yourself, for results that come from a server."
+ },
+ {
+  "kind": "prop",
+  "page": "command",
+  "anchor": "command-prop-filter",
+  "title": "filter",
+  "text": "On <Command>: whether an item matches. By default every word of the search appears in its text or keywords."
+ },
+ {
+  "kind": "prop",
+  "page": "command",
+  "anchor": "command-prop-loop",
+  "title": "loop",
+  "text": "On <Command>: ↓ on the last item goes back to the first."
+ },
+ {
+  "kind": "prop",
+  "page": "command",
+  "anchor": "command-prop-label",
+  "title": "label",
+  "text": "On <Command>: the accessible name of the field and the list. CommandDialog uses its title."
+ },
+ {
+  "kind": "prop",
+  "page": "command",
+  "anchor": "command-prop-value-keywords",
+  "title": "value / keywords",
+  "text": "On <CommandItem>: what the search is matched against. Add synonyms and old names as keywords."
+ },
+ {
+  "kind": "prop",
+  "page": "command",
+  "anchor": "command-prop-onselect",
+  "title": "onSelect",
+  "text": "On <CommandItem>: runs on click, tap or Enter. Close the dialog here."
+ },
+ {
+  "kind": "prop",
+  "page": "command",
+  "anchor": "command-prop-leading-shortcut-disabled",
+  "title": "leading / shortcut / disabled",
+  "text": "On <CommandItem>: an icon, a shortcut hint drawn with Kbd (\"mod+n\", not bound), and an item that can’t run."
+ },
+ {
+  "kind": "prop",
+  "page": "command",
+  "anchor": "command-prop-heading",
+  "title": "heading",
+  "text": "On <CommandGroup>: the title above its items. A group with no matches hides."
+ },
+ {
+  "kind": "prop",
+  "page": "command",
+  "anchor": "command-prop-leading-trailing",
+  "title": "leading / trailing",
+  "text": "On <CommandInput>: replace the magnifier (null removes it) and add something at the end, such as <Kbd keys=\"esc\" />."
+ },
+ {
+  "kind": "prop",
+  "page": "command",
+  "anchor": "command-prop-shortcut",
+  "title": "shortcut",
+  "text": "On <CommandDialog>: keys that open and close it from anywhere, such as \"mod+k\". Ignored on React Native."
+ },
+ {
+  "kind": "prop",
+  "page": "command",
+  "anchor": "command-prop-open-onopenchange-title",
+  "title": "open / onOpenChange / title",
+  "text": "On <CommandDialog>: its state, and its name for screen readers (not shown). The search starts empty each time it opens."
+ },
+ {
+  "kind": "prop",
+  "page": "kbd",
+  "anchor": "kbd-prop-keys",
+  "title": "keys",
+  "text": "On <Kbd>: keys joined by +, such as \"mod+k\" or \"shift+enter\". Write a literal plus as \"plus\". Without it, the children are shown."
+ },
+ {
+  "kind": "prop",
+  "page": "kbd",
+  "anchor": "kbd-prop-useshortcut-keys-handler-options",
+  "title": "useShortcut(keys, handler, options)",
+  "text": "Calls handler when the keys are pressed anywhere on the page and stops the browser’s own action. Same syntax as Kbd."
+ },
+ {
+  "kind": "prop",
+  "page": "kbd",
+  "anchor": "kbd-prop-enabled-whiletyping",
+  "title": "enabled / whileTyping",
+  "text": "Options of useShortcut. By default a shortcut without a modifier (“/”) doesn’t fire while typing in a field."
+ },
+ {
+  "kind": "heading",
+  "page": "colors",
+  "anchor": "brand-gradient",
+  "title": "Brand gradient",
+  "text": "brand → brand-2, for headers and highlights (bg-brand-gradient)."
+ },
+ {
+  "kind": "heading",
+  "page": "colors",
+  "anchor": "wcag-contrast",
+  "title": "WCAG contrast",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "shape",
+  "anchor": "radii",
+  "title": "Radii",
+  "text": "Classes rounded-item, rounded-row, rounded-card…"
+ },
+ {
+  "kind": "heading",
+  "page": "shape",
+  "anchor": "control-heights",
+  "title": "Control heights",
+  "text": "Classes h-control-md, size-control-sm… (on native too)."
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "web-react-tailwind-css-v4",
+  "title": "Web — React + Tailwind CSS v4",
+  "text": "Works with Next.js, Vite, Remix… anything that runs Tailwind v4."
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "react-native-expo-nativewind-v4",
+  "title": "React Native — Expo + NativeWind v4",
+  "text": "The same components and API, with Reanimated springs and haptics."
+ }
+]

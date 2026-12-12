@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+/**
+ * Builds src/lib/search-index.json for the ⌘K search: the subsection headings and
+ * the props of every docs page, read from the section components' source.
+ * Runs before `dev` and `build`; the output is committed so typecheck works without it.
+ *
+ * It reads literal text only: <Section id="…">, <Subsection title="…"> and the
+ * `{ name: '…', …, description: '…' }` rows of a PropsTable.
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const files = ['components.tsx', 'foundations.tsx', 'guides.tsx'].map((f) => join(root, 'src/components', f));
+
+/** Same as slugify() in src/components/parts.tsx: the ids the entries link to. */
+const slugify = (s) =>
+  s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+// A JS string literal in any of the three quotes, with escapes.
+const str = String.raw`(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|\x60((?:[^\x60\\]|\\.)*)\x60)`;
+const unquote = (m, i) => (m[i] ?? m[i + 1] ?? m[i + 2] ?? '').replace(/\\(.)/g, '$1');
+
+const entries = [];
+for (const file of files) {
+  const source = readFileSync(file, 'utf8');
+  // Each <Section … id="x"> runs until the next one.
+  const starts = [...source.matchAll(/<Section\s+id="([^"]+)"/g)];
+  starts.forEach((start, i) => {
+    const page = start[1];
+    const body = source.slice(start.index, starts[i + 1]?.index ?? source.length);
+    for (const m of body.matchAll(/<Subsection[^>]*?\stitle="([^"]+)"(?:[^>]*?\sdescription="([^"]*)")?/g)) {
+      entries.push({ kind: 'heading', page, anchor: slugify(m[1]), title: m[1], text: m[2] ?? '' });
+    }
+    for (const m of body.matchAll(new RegExp(String.raw`\{\s*name:\s*${str},.*?description:\s*${str}\s*\}`, 'g'))) {
+      const name = unquote(m, 1);
+      entries.push({ kind: 'prop', page, anchor: `${page}-prop-${slugify(name)}`, title: name, text: unquote(m, 4) });
+    }
+  });
+}
+
+const out = join(root, 'src/lib/search-index.json');
+writeFileSync(out, JSON.stringify(entries, null, 1) + '\n');
+const count = (k) => entries.filter((e) => e.kind === k).length;
+process.stderr.write(`✓ search index: ${count('heading')} headings, ${count('prop')} props → src/lib/search-index.json\n`);

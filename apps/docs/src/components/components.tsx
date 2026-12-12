@@ -4,6 +4,7 @@ import * as React from 'react';
 import {
   AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Calendar, Car, ChevronDown, Copy, Ellipsis, Eye, EyeOff, Folder, Footprints, Globe, Heart,
   Inbox, LayoutGrid, List, LogOut, Mail, Menu, Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2, User, Users,
+  Archive, FileDown, Package, Receipt, Send, UserPlus,
 } from 'lucide-react';
 import {
   Avatar, AvatarGroup, Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
@@ -14,6 +15,8 @@ import {
   Tabs, TabsContent, TabsList, TabsTrigger, toast, NavItem,
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
+  Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator,
+  Kbd, useShortcut,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { DemoRow, PropsTable, Section, Showcase } from './parts';
@@ -1539,6 +1542,188 @@ toast.dismiss(id)
 
 // React Native: <Toaster /> as the last child of your ThemeProvider. Success and
 // error haptics; swipe sideways to dismiss. Actions take onPress.
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Command ──────────────────────────────────────────────────────────────────
+function CommandDemoItems({ onPick }: { onPick: (what: string) => void }) {
+  return (
+    <>
+      <CommandEmpty>Nothing found.</CommandEmpty>
+      <CommandGroup heading="Go to">
+        <CommandItem leading={<Receipt />} onSelect={onPick}>Orders</CommandItem>
+        <CommandItem leading={<Users />} keywords={['clients', 'people']} onSelect={onPick}>Customers</CommandItem>
+        <CommandItem leading={<Package />} keywords={['catalog', 'stock']} onSelect={onPick}>Products</CommandItem>
+      </CommandGroup>
+      <CommandSeparator />
+      <CommandGroup heading="Actions">
+        <CommandItem leading={<Plus />} shortcut="mod+n" onSelect={onPick}>New order</CommandItem>
+        <CommandItem leading={<UserPlus />} keywords={['add', 'team']} onSelect={onPick}>Invite a teammate</CommandItem>
+        <CommandItem leading={<FileDown />} keywords={['download', 'csv']} shortcut="mod+shift+e" onSelect={onPick}>Export orders</CommandItem>
+        <CommandItem leading={<Archive />} disabled>Archive the month</CommandItem>
+      </CommandGroup>
+    </>
+  );
+}
+
+export function CommandSection() {
+  const [open, setOpen] = React.useState(false);
+  const pick = (what: string) => toast({ title: what });
+  return (
+    <Section
+      id="command"
+      eyebrow="Components"
+      title="Command"
+      description="A search field over a list of places and actions. Typing filters the list (case and accents don't matter), ↑ ↓ move through it and Enter runs the highlighted item, while focus stays in the field for screen readers and keyboards alike. Put it in a CommandDialog for a palette that opens with ⌘K, like the search at the top of this site."
+      importLine="import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator, CommandDialog } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <DemoRow label="Inline · try “csv” or “clients”" className="block">
+          <Command label="Orders app" className="max-w-md">
+            <CommandInput placeholder="Search or jump to…" />
+            <CommandList className="max-h-72">
+              <CommandDemoItems onPick={pick} />
+            </CommandList>
+          </Command>
+        </DemoRow>
+        <DemoRow label="CommandDialog · opens with ⌘J here (⌘K is the site search)">
+          <Button variant="secondary" onClick={() => setOpen(true)}>
+            <Search /> Open the palette <Kbd keys="mod+j" className="ml-1" />
+          </Button>
+        </DemoRow>
+      </Showcase>
+      <CommandDialog open={open} onOpenChange={setOpen} shortcut="mod+j" title="Orders app">
+        <CommandInput placeholder="Search or jump to…" trailing={<Kbd keys="esc" />} />
+        <CommandList>
+          <CommandDemoItems
+            onPick={(what) => {
+              setOpen(false);
+              pick(what);
+            }}
+          />
+        </CommandList>
+      </CommandDialog>
+      <PropsTable
+        rows={[
+          { name: 'search / onSearchChange', type: 'string / (search: string) => void', default: '—', description: 'On <Command> and <CommandDialog>: the text in the field, controlled. Leave them out and Command keeps it.' },
+          { name: 'shouldFilter', type: 'boolean', default: 'true', description: 'On <Command>: turn it off to filter yourself, for results that come from a server.' },
+          { name: 'filter', type: '(value, search, keywords) => boolean', default: 'every word', description: 'On <Command>: whether an item matches. By default every word of the search appears in its text or keywords.' },
+          { name: 'loop', type: 'boolean', default: 'false', description: 'On <Command>: ↓ on the last item goes back to the first.' },
+          { name: 'label', type: 'string', default: '—', description: 'On <Command>: the accessible name of the field and the list. CommandDialog uses its title.' },
+          { name: 'value / keywords', type: 'string / string[]', default: 'its text / —', description: 'On <CommandItem>: what the search is matched against. Add synonyms and old names as keywords.' },
+          { name: 'onSelect', type: '(value: string) => void', default: '—', description: 'On <CommandItem>: runs on click, tap or Enter. Close the dialog here.' },
+          { name: 'leading / shortcut / disabled', type: 'ReactNode / string / boolean', default: '—', description: 'On <CommandItem>: an icon, a shortcut hint drawn with Kbd ("mod+n", not bound), and an item that can’t run.' },
+          { name: 'heading', type: 'ReactNode', default: '—', description: 'On <CommandGroup>: the title above its items. A group with no matches hides.' },
+          { name: 'leading / trailing', type: 'ReactNode', default: 'magnifier / —', description: 'On <CommandInput>: replace the magnifier (null removes it) and add something at the end, such as <Kbd keys="esc" />.' },
+          { name: 'shortcut', type: 'string | string[]', default: '—', description: 'On <CommandDialog>: keys that open and close it from anywhere, such as "mod+k". Ignored on React Native.' },
+          { name: 'open / onOpenChange / title', type: "boolean / (open) => void / string", default: "— / — / 'Search'", description: 'On <CommandDialog>: its state, and its name for screen readers (not shown). The search starts empty each time it opens.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+const [open, setOpen] = React.useState(false);
+const go = (href: string) => { setOpen(false); router.push(href); };
+
+<CommandDialog open={open} onOpenChange={setOpen} shortcut="mod+k" title="Search">
+  <CommandInput placeholder="Search or jump to…" />
+  <CommandList>
+    <CommandEmpty>Nothing found.</CommandEmpty>
+    <CommandGroup heading="Go to">
+      <CommandItem leading={<Receipt />} onSelect={() => go('/orders')}>Orders</CommandItem>
+      <CommandItem keywords={['clients']} onSelect={() => go('/customers')}>Customers</CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandGroup heading="Actions">
+      <CommandItem leading={<Plus />} shortcut="mod+n" onSelect={newOrder}>New order</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</CommandDialog>
+
+// Results from a server: filter yourself and keep the field controlled.
+<Command shouldFilter={false} search={query} onSearchChange={setQuery}>…</Command>
+
+// React Native: the same parts. CommandDialog is a bottom sheet and the
+// keyboard comes up with it; items run on tap.
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Kbd ──────────────────────────────────────────────────────────────────────
+function SendWithShortcut() {
+  const [text, setText] = React.useState('');
+  const send = () => {
+    if (!text.trim()) return;
+    toast.success('Sent', { description: text.trim() });
+    setText('');
+  };
+  useShortcut('mod+enter', send);
+  return (
+    <div className="flex w-full max-w-md flex-col gap-2">
+      <Textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Write a note…" aria-label="Note" />
+      <div className="flex items-center justify-between gap-3 px-1">
+        <span className="flex items-center gap-1.5 text-caption font-medium text-ink-2">
+          <Kbd keys="mod+enter" /> to send
+        </span>
+        <Button size="sm" onClick={send}><Send /> Send</Button>
+      </div>
+    </div>
+  );
+}
+
+export function KbdSection() {
+  return (
+    <Section
+      id="kbd"
+      eyebrow="Components"
+      title="Kbd"
+      description="A keyboard key or a shortcut, as a hint next to an action. Write the keys joined by + and Kbd draws them: mod is ⌘ on Apple devices and Ctrl elsewhere, and screen readers hear the names (“Command K”). To act on the keys, use the useShortcut hook."
+      importLine="import { Kbd, useShortcut } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <DemoRow label="Shortcuts">
+          <Kbd keys="mod+k" />
+          <Kbd keys="mod+shift+p" />
+          <Kbd keys="alt+enter" />
+          <Kbd keys="shift+tab" />
+          <Kbd keys="esc" />
+          <Kbd keys="up" />
+          <Kbd keys="down" />
+          <Kbd keys="/" />
+        </DemoRow>
+        <DemoRow label="Your own text, as children">
+          <Kbd>Fn</Kbd>
+          <Kbd>F8</Kbd>
+          <span className="flex items-center gap-1.5 text-body-sm font-medium text-ink-2">
+            Press <Kbd>?</Kbd> for help
+          </span>
+        </DemoRow>
+        <DemoRow label="useShortcut · ⌘↵ sends, even while typing" className="block">
+          <SendWithShortcut />
+        </DemoRow>
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'keys', type: 'string', default: '—', description: 'On <Kbd>: keys joined by +, such as "mod+k" or "shift+enter". Write a literal plus as "plus". Without it, the children are shown.' },
+          { name: 'useShortcut(keys, handler, options)', type: 'string | string[]', default: '—', description: 'Calls handler when the keys are pressed anywhere on the page and stops the browser’s own action. Same syntax as Kbd.' },
+          { name: 'enabled / whileTyping', type: 'boolean / boolean', default: 'true / with ⌘ Ctrl Alt', description: 'Options of useShortcut. By default a shortcut without a modifier (“/”) doesn’t fire while typing in a field.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Kbd keys="mod+k" />          // ⌘ K on a Mac, Ctrl K elsewhere
+<Kbd keys="shift+enter" />    // ⇧ ↵
+<Kbd>F8</Kbd>
+
+useShortcut('mod+enter', send);
+useShortcut(['mod+k', '/'], () => setOpen((o) => !o));
+
+// React Native: Kbd draws the same keys (⌘ on iOS, Ctrl on Android), for
+// iPad keyboards; useShortcut is there for shared code and does nothing.
 `}
       />
     </Section>
