@@ -4,7 +4,7 @@ import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withSprin
 import * as Haptics from 'expo-haptics';
 import { motion, radius } from '@bilursag/solidui-tokens';
 import { cx } from './lib.js';
-import { useField } from './input.js';
+import { useField, useFieldInvalid } from './input.js';
 import { Text } from './text.js';
 import { useTheme } from './theme.js';
 
@@ -76,7 +76,7 @@ export function ControlRow({
   const field = useField();
   const { colors } = useTheme();
   const d = controlDims[size];
-  const isInvalid = invalid ?? field?.invalid ?? false;
+  const isInvalid = useFieldInvalid(invalid);
 
   const tone = useSharedValue(filled ? 1 : 0);
   const pressed = useSharedValue(0);

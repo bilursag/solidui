@@ -9,7 +9,7 @@ export { QuantityStepper, type QuantityStepperProps } from './quantity-stepper.j
 export { Switch, type SwitchProps } from './switch.js';
 export { Checkbox, type CheckboxProps, type CheckedState } from './checkbox.js';
 export { RadioGroup, RadioGroupItem, type RadioGroupProps, type RadioGroupItemProps } from './radio-group.js';
-export { Input, Field, type InputProps, type InputRef, type FieldProps } from './input.js';
+export { Input, Field, Fieldset, type InputProps, type InputRef, type FieldProps, type FieldsetProps } from './input.js';
 export {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, BrandGradient,
   type CardProps,

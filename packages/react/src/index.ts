@@ -3,7 +3,7 @@ export { Badge, badgeVariants, type BadgeProps } from './badge.js';
 export {
   Avatar, AvatarGroup, avatarVariants, initials, type AvatarProps, type AvatarGroupProps, type AvatarStatus,
 } from './avatar.js';
-export { Input, Field, type InputProps, type FieldProps } from './input.js';
+export { Input, Field, Fieldset, type InputProps, type FieldProps, type FieldsetProps } from './input.js';
 export {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
   cardVariants, type CardProps,

@@ -85,6 +85,55 @@
  },
  {
   "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-label",
+  "title": "label",
+  "text": "On <Field>: names the control. For one input it’s a <label for>; a group (RadioGroup, SegmentedControl, QuantityStepper) takes it by aria-labelledby."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-hint-error",
+  "title": "hint / error",
+  "text": "On <Field> and <Fieldset>: the message under it, linked with aria-describedby. An error replaces the hint, is announced, and marks the controls inside as invalid."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-optional",
+  "title": "optional",
+  "text": "On <Field> and <Fieldset>: true shows “(optional)”; pass text to translate it."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-id",
+  "title": "id",
+  "text": "On <Field>: the control’s id."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-legend",
+  "title": "legend",
+  "text": "On <Fieldset>: the group’s title, a <legend> that screen readers read before each control inside."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-disabled",
+  "title": "disabled",
+  "text": "On <Fieldset>: disables every control inside, and forms skip their values. Web only; on React Native disable each control."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-orientation",
+  "title": "orientation",
+  "text": "On <Fieldset>: a column, or a row that wraps."
+ },
+ {
+  "kind": "prop",
   "page": "card",
   "anchor": "card-prop-variant",
   "title": "variant",

@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { cn } from './lib/cn.js';
-import { useField } from './input.js';
+import { useField, useFieldInvalid } from './input.js';
 
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   /** Red ring. Inside <Field error> it turns on by itself. */
@@ -23,7 +23,7 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, invalid, autoResize, maxRows, rows = 3, disabled, style, ...props }, ref) => {
     const field = useField();
-    const isInvalid = invalid ?? field?.invalid ?? false;
+    const isInvalid = useFieldInvalid(invalid);
     return (
       <textarea
         ref={ref}
