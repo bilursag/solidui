@@ -23,7 +23,7 @@ export function Section({
     <section id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-32 flex-col gap-6">
       <header className="flex flex-col gap-2 px-1">
         {eyebrow && <span className="text-label font-semibold text-brand-ink">{eyebrow}</span>}
-        <h2 id={`${id}-title`} className="font-heading text-title font-bold text-ink">{title}</h2>
+        <h1 id={`${id}-title`} className="font-heading text-title font-bold text-ink">{title}</h1>
         {description && <div className="max-w-2xl text-body font-medium text-ink-2">{description}</div>}
         {importLine && <CodeInline code={importLine} className="mt-1" />}
       </header>
@@ -36,7 +36,7 @@ export function Subsection({ title, description, children }: { title: string; de
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-0.5 px-1">
-        <h3 className="text-heading font-semibold text-ink">{title}</h3>
+        <h2 className="text-heading font-semibold text-ink">{title}</h2>
         {description && <p className="text-body-sm font-medium text-ink-2">{description}</p>}
       </div>
       {children}

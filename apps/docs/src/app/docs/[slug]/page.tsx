@@ -1,0 +1,58 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { pageMetadata } from '@/lib/seo';
+import { docsPages, findDocsPage } from '@/lib/docs-nav';
+import { InstallSection, ThemingSection } from '@/components/guides';
+import { ColorsSection, ElevationSection, MotionSection, ShapeSection, TypographySection } from '@/components/foundations';
+import {
+  BadgeSection, ButtonSection, CardSection, CheckboxSection, CheckoutPattern, DialogSection, InputSection, QuantityStepperSection,
+  RadioGroupSection, SegmentedControlSection, SelectSection, SwitchSection, TabsSection, TextareaSection, ToastSection,
+} from '@/components/components';
+
+const sections: Record<string, React.ComponentType> = {
+  install: InstallSection,
+  theming: ThemingSection,
+  colors: ColorsSection,
+  typography: TypographySection,
+  shape: ShapeSection,
+  elevation: ElevationSection,
+  motion: MotionSection,
+  button: ButtonSection,
+  input: InputSection,
+  card: CardSection,
+  badge: BadgeSection,
+  'quantity-stepper': QuantityStepperSection,
+  switch: SwitchSection,
+  checkbox: CheckboxSection,
+  'radio-group': RadioGroupSection,
+  'segmented-control': SegmentedControlSection,
+  textarea: TextareaSection,
+  dialog: DialogSection,
+  select: SelectSection,
+  tabs: TabsSection,
+  toast: ToastSection,
+  checkout: CheckoutPattern,
+};
+
+type Props = { params: Promise<{ slug: string }> };
+
+/** Every docs page is built at deploy time; any other slug is a 404. */
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return docsPages.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const found = findDocsPage((await params).slug);
+  if (!found) return {};
+  const { page } = found;
+  return pageMetadata({ title: page.title ?? page.label, description: page.description, path: `/docs/${page.slug}` });
+}
+
+export default async function DocsSectionPage({ params }: Props) {
+  const { slug } = await params;
+  const Section = sections[slug];
+  if (!Section) notFound();
+  return <Section />;
+}
