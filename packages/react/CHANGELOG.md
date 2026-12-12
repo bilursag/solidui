@@ -1,5 +1,39 @@
 # @bilursag/solidui-react
 
+## 0.10.0
+
+### Minor Changes
+
+- 31bfca6: Field works with every control, and there's a new Fieldset.
+
+  - `QuantityStepper` now takes its name and description from a surrounding `Field`, on the web through aria-labelledby and aria-describedby, and on React Native as its accessibilityLabel and accessibilityHint.
+  - On the web, a Field around a group control (RadioGroup, SegmentedControl, QuantityStepper) no longer points its `<label for>` at an element that doesn't exist; the group takes the label by aria-labelledby.
+  - `Fieldset`: a titled group of controls that each have their own label, like a few checkboxes or an address. It takes `legend`, `hint`, `error`, `optional` and `orientation`. An error marks every control inside as invalid. On the web, `disabled` disables everything inside, and Input dims inside a disabled fieldset as well. On React Native the legend is a header.
+  - Fix: SelectTrigger's focus ring and error ring weren't drawn on the web (outline-none left the outline style at none).
+
+- c2f33e5: Popover: a small panel that opens from a button and stays until you close it, for filters, quick edits and details.
+
+  - Web: built on Radix Popover. Focus moves in, and Escape or a click outside closes it, sending focus back to the button. It's 288 px wide on the surface with the overlay shadow, flips and shifts to stay on screen, and scrolls when it doesn't fit.
+  - The parts are `Popover`, `PopoverTrigger`, `PopoverAnchor`, `PopoverClose`, `PopoverContent` (with `container`), `PopoverHeader`, `PopoverTitle` (it names the panel for screen readers) and `PopoverDescription`.
+  - React Native: the same parts, opening as Dialog's bottom sheet. `side`, `align` and `sideOffset` are accepted and ignored.
+
+- c497530: Sidebar: `collapsible="icon"` folds the column to a 68 px rail of icons instead of hiding it. Each NavItem shows only its icon (a dot stands in for its badge) and its label opens in a tooltip on the side; the header keeps its logo and the group labels fade out in place. NavItem takes a `tooltip` prop to change that text, and the aside is now `group/sidebar`, so your own content can follow its `data-state`.
+- 1a9ea45: Spinner and Skeleton.
+
+  - `Spinner`: the ring from Button's loading state as its own component, in sm, md and lg (16, 20 and 32 px). On the web it takes the text color. It's announced as "Loading" (`label` translates it, and `label={null}` makes it decorative). Under reduced motion it keeps turning, slower. On React Native it's the same ring drawn with Reanimated, with a `color` prop, and Button's `loading` now uses it instead of ActivityIndicator, so both platforms look the same.
+  - `Skeleton` and `SkeletonText`: placeholders in the shape of content that's still loading, in rounded, pill or circle shapes and sized with classes. SkeletonText draws lines as tall as the text around them, so nothing jumps when the content arrives. They pulse softly, hold still under reduced motion, and are hidden from screen readers.
+
+- 3119995: New `Tooltip`, with `TooltipTrigger`, `TooltipContent` and an optional `TooltipProvider`: a short label for an element, as a small inverted bubble.
+
+  - On the web it's built on Radix Tooltip. It opens on hover after 300 ms and also on keyboard focus, closes with Escape, and is announced as the element's description. Each `Tooltip` works on its own; in a `TooltipProvider` (a toolbar, for instance) its tooltips share the delay, so moving to the next one opens it at once.
+  - On React Native it shows on a long press, with a light haptic, above the element (or below when there's no room), for 1.5 s or until the next tap. A text tooltip becomes the element's `accessibilityHint`.
+
+  `Badge` now forwards its ref, so it can be a `TooltipTrigger` on React 18 too.
+
+### Patch Changes
+
+- @bilursag/solidui-tokens@0.10.0
+
 ## 0.9.0
 
 ### Minor Changes
