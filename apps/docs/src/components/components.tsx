@@ -1623,7 +1623,15 @@ const sidebarProjects = [
 ];
 
 /** One demo app. Its drawer mounts in the pane (container) to take the pane's colors. */
-function DemoSidebarApp({ pane }: { pane: HTMLDivElement | null }) {
+function DemoSidebarApp({
+  pane,
+  collapsible,
+  defaultOpen,
+}: {
+  pane: HTMLDivElement | null;
+  collapsible?: 'offcanvas' | 'icon';
+  defaultOpen?: boolean;
+}) {
   const [page, setPage] = React.useState('inbox');
   const all = [...sidebarPages, ...sidebarProjects];
   const go = (id: string) => (e: React.MouseEvent) => {
@@ -1631,8 +1639,8 @@ function DemoSidebarApp({ pane }: { pane: HTMLDivElement | null }) {
     setPage(id);
   };
   return (
-    <SidebarLayout className="h-[34rem]">
-      <Sidebar container={pane} className="h-full" size="sm">
+    <SidebarLayout className="h-[34rem]" defaultOpen={defaultOpen}>
+      <Sidebar container={pane} className="h-full" size="sm" collapsible={collapsible}>
         <SidebarHeader>
           <Mark className="size-7" />
           SolidUI
@@ -1657,9 +1665,12 @@ function DemoSidebarApp({ pane }: { pane: HTMLDivElement | null }) {
           <NavItem href="#settings" active={page === 'settings'} leading={<Settings />} onClick={go('settings')}>
             Settings
           </NavItem>
-          <div className="flex items-center gap-2.5 px-3 py-2">
+          {/* On the rail: the avatar centered (px-1.5) and the name hidden. */}
+          <div className="flex items-center gap-2.5 px-3 py-2 group-data-[state=collapsed]/sidebar:px-1.5">
             <Avatar size="sm" name={people[0].name} src={people[0].src} />
-            <span className="truncate text-label font-semibold text-ink">{people[0].name}</span>
+            <span className="truncate text-label font-semibold text-ink group-data-[state=collapsed]/sidebar:hidden">
+              {people[0].name}
+            </span>
           </div>
         </SidebarFooter>
       </Sidebar>
@@ -1688,6 +1699,11 @@ function SidebarDemos() {
           <DemoSidebarApp pane={pane} />
         </div>
       </DemoRow>
+      <DemoRow label={'collapsible="icon": it folds to a rail of icons, with each label in a tooltip'} className="block">
+        <div className="w-full min-w-72 max-w-full resize-x overflow-hidden rounded-card bg-canvas shadow-soft">
+          <DemoSidebarApp pane={pane} collapsible="icon" defaultOpen={false} />
+        </div>
+      </DemoRow>
       <DemoRow label="On a phone (360 px): the button opens the same content in a drawer" className="block">
         <div className="w-[22.5rem] max-w-full overflow-hidden rounded-card bg-canvas shadow-soft">
           <DemoSidebarApp pane={pane} />
@@ -1703,7 +1719,7 @@ export function SidebarSection() {
       id="sidebar"
       eyebrow="Components"
       title="Sidebar"
-      description="A column of navigation beside the page, for apps and dashboards. You write its content once: when there’s room it’s a sticky column that SidebarTrigger folds away, and below the collapse width the same content opens in a drawer. Like Navbar it goes by the layout’s own width, and following a link in the drawer closes it. Web only: on React Native, Expo Router and React Navigation already give you drawers and tabs."
+      description="A column of navigation beside the page, for apps and dashboards. You write its content once: when there’s room it’s a sticky column that SidebarTrigger folds away, or narrows to a rail of icons with their labels in tooltips, and below the collapse width the same content opens in a drawer. Like Navbar it goes by the layout’s own width, and following a link in the drawer closes it. Web only: on React Native, Expo Router and React Navigation already give you drawers and tabs."
       importLine="import { SidebarLayout, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarFooter, SidebarInset, SidebarTrigger, NavItem } from '@bilursag/solidui-react'"
     >
       <Showcase stacked>
@@ -1714,10 +1730,12 @@ export function SidebarSection() {
           { name: 'collapse', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'On <SidebarLayout>: below which width of the layout the sidebar becomes a drawer: 640, 768 or 1024 px.' },
           { name: 'open / defaultOpen / onOpenChange', type: 'boolean / boolean / (open) => void', default: '— / true / —', description: 'On <SidebarLayout>: whether the column is shown when there’s room. Controlled or uncontrolled.' },
           { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'On <Sidebar>: the column’s width, 240, 256 or 288 px. The drawer is 320 px.' },
+          { name: 'collapsible', type: "'offcanvas' | 'icon'", default: "'offcanvas'", description: 'On <Sidebar>: what folding does. icon: it narrows to a 68 px rail of the NavItems’ icons, each label in a tooltip. Give every NavItem a leading icon and put the logo first in the header.' },
+          { name: 'tooltip', type: 'ReactNode', default: 'the label', description: 'On <NavItem>: its tooltip on the rail.' },
           { name: 'side', type: "'left' | 'right'", default: "'left'", description: 'On <Sidebar>: the edge the drawer comes from. For a column on the right, also put the Sidebar after the SidebarInset.' },
           { name: 'label / closeLabel', type: 'string', default: "'Sidebar' / 'Close'", description: 'On <Sidebar>: the landmark’s and the drawer’s accessible name, and the close button’s. Translate them here.' },
           { name: 'className', type: 'string', default: 'sticky, 100dvh', description: 'On <Sidebar>: it sticks to the top at the viewport’s height. Under a sticky Navbar, use top-16 h-[calc(100dvh-4rem)].' },
-          { name: 'container', type: 'HTMLElement | null', default: 'document.body', description: 'On <Sidebar>: where the drawer mounts, as on DialogContent.' },
+          { name: 'container', type: 'HTMLElement | null', default: 'document.body', description: 'On <Sidebar>: where the drawer and the rail’s tooltips mount, as on DialogContent.' },
           { name: 'group label', type: 'ReactNode', default: '—', description: 'On <SidebarGroup>: a small heading over its links, which also names the group for screen readers.' },
           { name: 'trigger label', type: 'string', default: "'Toggle sidebar'", description: 'On <SidebarTrigger>: its accessible name. It says whether the sidebar is expanded.' },
           { name: 'useSidebar()', type: '{ open, narrow, toggle, … }', default: '—', description: 'The state, for your own trigger or a keyboard shortcut.' },
@@ -1743,6 +1761,11 @@ export function SidebarSection() {
     <main>…</main>
   </SidebarInset>
 </SidebarLayout>
+
+// A rail of icons when folded. The aside is group/sidebar with data-state,
+// so your own footer content can follow it:
+<Sidebar collapsible="icon">…</Sidebar>
+<span className="group-data-[state=collapsed]/sidebar:hidden">Ana Ruiz</span>
 
 // ⌘B to fold it, with Kbd's useShortcut
 const { toggle } = useSidebar();

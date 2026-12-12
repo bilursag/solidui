@@ -43,6 +43,15 @@ export const navItemVariants = cva(
  */
 export const NavItemSizeContext = React.createContext<'sm' | 'md' | undefined>(undefined);
 
+/**
+ * Set by a Sidebar folded to its icon rail: the item shows only its icon, and `wrap`
+ * puts it in a tooltip with its label. Internal; not exported from the package.
+ */
+export const NavItemRailContext = React.createContext<{
+  iconOnly: boolean;
+  wrap: (item: React.ReactElement, label: React.ReactNode) => React.ReactElement;
+} | null>(null);
+
 export interface NavItemProps extends React.AnchorHTMLAttributes<HTMLAnchorElement>, VariantProps<typeof navItemVariants> {
   /** The current page: gray fill, semibold, and aria-current="page". */
   active?: boolean;
@@ -54,14 +63,18 @@ export interface NavItemProps extends React.AnchorHTMLAttributes<HTMLAnchorEleme
   disabled?: boolean;
   /** Renders the child (a router <Link>, for instance) with the item's styles, icon and badge. */
   asChild?: boolean;
+  /** In a Sidebar folded to its icon rail: the tooltip's text. By default the item's label. */
+  tooltip?: React.ReactNode;
 }
 
 export const NavItem = React.forwardRef<HTMLAnchorElement, NavItemProps>(
-  ({ className, size, shape, active, leading, badge, disabled, asChild = false, children, onClick, ...props }, ref) => {
+  ({ className, size, shape, active, leading, badge, disabled, asChild = false, tooltip, children, onClick, ...props }, ref) => {
     const Comp = asChild ? Slot : 'a';
     const contextSize = React.useContext(NavItemSizeContext);
+    const rail = React.useContext(NavItemRailContext);
+    const iconOnly = !!rail?.iconOnly;
     const showBadge = badge !== undefined && badge !== null && badge !== false;
-    return (
+    const item = (
       <Comp
         ref={ref}
         data-slot="nav-item"
@@ -73,7 +86,12 @@ export const NavItem = React.forwardRef<HTMLAnchorElement, NavItemProps>(
             ? (e: React.MouseEvent<HTMLAnchorElement>) => e.preventDefault()
             : onClick
         }
-        className={cn(navItemVariants({ size: size ?? contextSize, shape }), className)}
+        className={cn(
+          navItemVariants({ size: size ?? contextSize, shape }),
+          // The rail: a 44 px square that clips the label (still read by screen readers) and the badge.
+          iconOnly && 'w-11 gap-3 overflow-hidden',
+          className,
+        )}
         {...props}
       >
         {leading && (
@@ -93,8 +111,17 @@ export const NavItem = React.forwardRef<HTMLAnchorElement, NavItemProps>(
           ) : (
             <span className="ml-auto flex">{badge}</span>
           ))}
+        {showBadge && iconOnly && (
+          <span aria-hidden className="absolute right-2 top-2 size-2 rounded-pill bg-brand ring-2 ring-canvas" />
+        )}
       </Comp>
     );
+    if (!rail) return item;
+    // With asChild the label is the child's own content: <NavItem asChild><Link>Inbox</Link></NavItem>.
+    const label =
+      tooltip ??
+      (asChild && React.isValidElement<{ children?: React.ReactNode }>(children) ? children.props.children : children);
+    return rail.wrap(item, label);
   },
 );
 NavItem.displayName = 'NavItem';
