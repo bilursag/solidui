@@ -22,6 +22,7 @@ import {
   Kbd, useShortcut, Spinner, Skeleton, SkeletonText,
   Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger,
   Accordion, AccordionContent, AccordionItem, AccordionTrigger, Progress, Slider,
+  Alert, AlertActions, AlertDescription, AlertTitle,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -2644,6 +2645,116 @@ export function AccordionSection() {
   <AccordionTrigger icon={TruckIcon}>When will my order arrive?</AccordionTrigger>
   <AccordionContent><Text variant="body-sm">In two to four working days.</Text></AccordionContent>
 </AccordionItem>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Alert ────────────────────────────────────────────────────────────────────
+function AlertDemos() {
+  const [shown, setShown] = React.useState(true);
+  return (
+    <>
+      <DemoRow label="variant: default, brand, success, warning, danger">
+        <div className="flex w-full max-w-xl flex-col gap-3">
+          <Alert>
+            <AlertTitle>Prices include taxes</AlertTitle>
+            <AlertDescription>Shipping is added at checkout.</AlertDescription>
+          </Alert>
+          <Alert variant="brand">
+            <AlertTitle>New: pay in three installments</AlertTitle>
+            <AlertDescription>With no interest on orders over $100.</AlertDescription>
+          </Alert>
+          <Alert variant="success">
+            <AlertTitle>Your order is on its way</AlertTitle>
+            <AlertDescription>It should arrive on Thursday.</AlertDescription>
+          </Alert>
+          <Alert variant="warning">
+            <AlertTitle>Your card expires soon</AlertTitle>
+            <AlertDescription>
+              Update it before 31 December to keep your plan. <a href="#alert">See how</a>
+            </AlertDescription>
+          </Alert>
+          <Alert variant="danger">
+            <AlertTitle>We couldn’t save your changes</AlertTitle>
+            <AlertDescription>Check your connection and try again.</AlertDescription>
+          </Alert>
+        </div>
+      </DemoRow>
+      <DemoRow label="With actions, and onDismiss for a close button">
+        <div className="flex w-full max-w-xl flex-col gap-3">
+          {shown ? (
+            <Alert variant="warning" onDismiss={() => setShown(false)}>
+              <AlertTitle>Two-step sign-in is off</AlertTitle>
+              <AlertDescription>Turn it on so nobody else can get into your account, even with your password.</AlertDescription>
+              <AlertActions>
+                <Button size="xs">Turn it on</Button>
+                <Button size="xs" variant="ghost" onClick={() => setShown(false)}>Later</Button>
+              </AlertActions>
+            </Alert>
+          ) : (
+            <Button size="sm" variant="secondary" className="self-start" onClick={() => setShown(true)}>
+              Show the alert again
+            </Button>
+          )}
+        </div>
+      </DemoRow>
+      <DemoRow label="Your own icon, no icon, or only a title">
+        <div className="flex w-full max-w-xl flex-col gap-3">
+          <Alert variant="brand" icon={<Package />}>
+            <AlertTitle>Free returns until 15 January</AlertTitle>
+            <AlertDescription>For everything you buy in December.</AlertDescription>
+          </Alert>
+          <Alert icon={null}>
+            <AlertDescription>You’re viewing an archived project. Changes are turned off.</AlertDescription>
+          </Alert>
+          <Alert variant="success">
+            <AlertTitle>Saved</AlertTitle>
+          </Alert>
+        </div>
+      </DemoRow>
+    </>
+  );
+}
+
+export function AlertSection() {
+  return (
+    <Section
+      id="alert"
+      eyebrow="Components"
+      title="Alert"
+      description="A message that stays in the page: a notice above a form, a warning in a card, an error after a failed save. It’s tinted with its variant’s color and has its mark in front: an i, a tick or a !. Danger alerts have role=“alert”, so screen readers read them at once when they appear; the rest have role=“status”. For a message that comes and goes, use a toast."
+      importLine="import { Alert, AlertTitle, AlertDescription, AlertActions } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <AlertDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'variant', type: "'default' | 'brand' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'The tint and the mark. destructive is an alias of danger.' },
+          { name: 'icon', type: 'ReactNode | null', default: 'the mark', description: 'Your own icon instead of the mark, or null for none. On React Native, an icon component.' },
+          { name: 'onDismiss', type: '() => void', default: '—', description: 'Shows a close button in the corner that calls it. On React Native, onDismiss too.' },
+          { name: 'dismissLabel', type: 'string', default: "'Dismiss'", description: 'The close button’s name for screen readers.' },
+          { name: 'AlertTitle / AlertDescription', type: 'component', default: '—', description: 'The title in semibold and the text under it. Links in the description are underlined.' },
+          { name: 'AlertActions', type: 'component', default: '—', description: 'A row of buttons under the description; xs or sm Buttons fit best.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Alert variant="warning" onDismiss={() => setShown(false)}>
+  <AlertTitle>Two-step sign-in is off</AlertTitle>
+  <AlertDescription>Turn it on so nobody else can get into your account.</AlertDescription>
+  <AlertActions>
+    <Button size="xs">Turn it on</Button>
+  </AlertActions>
+</Alert>
+
+// React Native: the same parts and props
+<Alert variant="danger">
+  <AlertTitle>We couldn’t save your changes</AlertTitle>
+  <AlertDescription>Check your connection and try again.</AlertDescription>
+</Alert>
 `}
       />
     </Section>

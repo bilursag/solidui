@@ -21,6 +21,7 @@ import {
   Spinner, Skeleton, SkeletonText,
   Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger,
   Accordion, AccordionContent, AccordionItem, AccordionTrigger, Progress, Slider,
+  Alert, AlertActions, AlertDescription, AlertTitle,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -54,6 +55,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [uploaded, setUploaded] = useState(5);
   const [volume, setVolume] = useState(60);
   const [price, setPrice] = useState([40, 160]);
+  const [alertShown, setAlertShown] = useState(true);
   const [palette, setPalette] = useState(false);
   const { colors } = useTheme();
   const run = (what: string) => {
@@ -214,6 +216,37 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 </PopoverClose>
               </PopoverContent>
             </Popover>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Alert</CardTitle>
+            <CardDescription>A message that stays: tinted, with its mark in front.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Alert>
+              <AlertTitle>Prices include taxes</AlertTitle>
+              <AlertDescription>Shipping is added at checkout.</AlertDescription>
+            </Alert>
+            <Alert variant="success">
+              <AlertTitle>Your order is on its way</AlertTitle>
+            </Alert>
+            <Alert variant="danger">
+              <AlertTitle>We couldn’t save your changes</AlertTitle>
+              <AlertDescription>Check your connection and try again.</AlertDescription>
+            </Alert>
+            {alertShown ? (
+              <Alert variant="warning" onDismiss={() => setAlertShown(false)}>
+                <AlertTitle>Two-step sign-in is off</AlertTitle>
+                <AlertDescription>Turn it on so nobody else can get into your account.</AlertDescription>
+                <AlertActions>
+                  <Button size="xs">Turn it on</Button>
+                </AlertActions>
+              </Alert>
+            ) : (
+              <Button size="sm" variant="secondary" onPress={() => setAlertShown(true)}>Show the alert again</Button>
+            )}
           </CardContent>
         </Card>
 
