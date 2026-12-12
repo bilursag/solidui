@@ -54,3 +54,5 @@ export {
   Tooltip, TooltipTrigger, TooltipContent,
   type TooltipProps, type TooltipTriggerProps, type TooltipContentProps,
 } from './tooltip.js';
+export { Spinner, type SpinnerProps } from './spinner.js';
+export { Skeleton, SkeletonText, type SkeletonProps, type SkeletonTextProps } from './skeleton.js';

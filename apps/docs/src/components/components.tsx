@@ -19,7 +19,7 @@ import {
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator,
-  Kbd, useShortcut,
+  Kbd, useShortcut, Spinner, Skeleton, SkeletonText,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -273,6 +273,154 @@ export function BadgeSection() {
 
 // React Native: same variants, icon as a component
 <Badge variant="brand" icon={ShoppingBagIcon}>2 items</Badge>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Spinner ──────────────────────────────────────────────────────────────────
+export function SpinnerSection() {
+  return (
+    <Section
+      id="spinner"
+      eyebrow="Components"
+      title="Spinner"
+      description="A spinning ring for work in progress. It takes the text color, so it matches whatever it sits in, and it’s announced as “Loading” unless you make it decorative. Button’s loading prop uses it. When you know the shape of what’s coming, use Skeleton instead."
+      importLine="import { Spinner } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <DemoRow label="Sizes: sm (16), md (20), lg (32)">
+          <Spinner size="sm" />
+          <Spinner />
+          <Spinner size="lg" />
+        </DemoRow>
+        <DemoRow label="It takes the text color">
+          <Spinner className="text-ink-3" />
+          <Spinner className="text-brand-ink" />
+          <Spinner className="text-success-ink" />
+          <span className="inline-flex items-center gap-2 rounded-pill bg-brand px-3 py-1.5 text-label font-semibold text-on-brand">
+            <Spinner size="sm" label={null} /> Uploading
+          </span>
+        </DemoRow>
+        <DemoRow label="Next to text that already says it: label={null}">
+          <div className="flex items-center gap-2.5 text-label font-semibold text-ink-2">
+            <Spinner size="sm" label={null} /> Loading your orders…
+          </div>
+        </DemoRow>
+        <DemoRow label="In a Button, through loading">
+          <Button loading>Pay</Button>
+          <Button variant="secondary" loading>Save</Button>
+        </DemoRow>
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'The ring’s size: 16, 20 or 32 px.' },
+          { name: 'label', type: 'string | null', default: "'Loading'", description: 'What screen readers announce (role="status"); translate it here. null makes it decorative (aria-hidden).' },
+          { name: 'className', type: 'string', default: '—', description: 'A text color class sets its color (it uses currentColor).' },
+          { name: 'color', type: 'string', default: 'ink-2', description: 'React Native: the ring’s color.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+{isLoading ? <Spinner /> : <OrderList />}
+
+// Next to text that already says it
+<p><Spinner size="sm" label={null} /> Loading your orders…</p>
+
+// React Native: the same ring. Under Reduce Motion it turns slower
+<Spinner size="lg" color={colors['brand-ink']} label="Cargando" />
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Skeleton ─────────────────────────────────────────────────────────────────
+function SkeletonDemo() {
+  const [loading, setLoading] = React.useState(true);
+  return (
+    <>
+      <DemoRow label="Toggle it to see what it stands in for">
+        <Switch checked={loading} onCheckedChange={setLoading} aria-label="Loading" />
+        <span className="text-label font-semibold text-ink-2">Loading</span>
+      </DemoRow>
+      <DemoRow label="A profile and a card" className="items-start">
+        <div aria-busy={loading} className="flex w-64 items-center gap-3">
+          {loading ? (
+            <>
+              <Skeleton shape="circle" className="size-10" />
+              <div className="flex-1">
+                <SkeletonText lines={2} className="text-label" />
+              </div>
+            </>
+          ) : (
+            <>
+              <Avatar name={people[0].name} src={people[0].src} />
+              <div className="min-w-0 flex-1">
+                <p className="text-label font-semibold text-ink">{people[0].name}</p>
+                <p className="text-label text-ink-2">Product designer</p>
+              </div>
+            </>
+          )}
+        </div>
+        <Card className="w-72" aria-busy={loading}>
+          <CardContent className="flex flex-col gap-3 pt-5">
+            {loading ? (
+              <>
+                <Skeleton className="h-32 w-full" />
+                <SkeletonText lines={1} className="w-2/3 text-heading" />
+                <SkeletonText lines={2} />
+              </>
+            ) : (
+              <>
+                <div className="h-32 w-full rounded-item bg-brand-gradient" />
+                <p className="font-heading text-heading font-bold text-ink">Weekend in the hills</p>
+                <p className="text-body text-ink-2">Two nights, a lake and no signal. Bring a jacket for the evenings.</p>
+              </>
+            )}
+          </CardContent>
+        </Card>
+      </DemoRow>
+    </>
+  );
+}
+
+export function SkeletonSection() {
+  return (
+    <Section
+      id="skeleton"
+      eyebrow="Components"
+      title="Skeleton"
+      description="Gray placeholders in the shape of content that’s still loading, so the layout doesn’t jump when it arrives. You size them with classes; SkeletonText takes the height of real lines of text. They pulse softly, hold still under reduced motion and are hidden from screen readers: put aria-busy on the region instead."
+      importLine="import { Skeleton, SkeletonText } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <SkeletonDemo />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'shape', type: "'rounded' | 'pill' | 'circle'", default: "'rounded'", description: 'On <Skeleton>: 10 px corners for cards and images, pill for lines and buttons, circle for avatars.' },
+          { name: 'className', type: 'string', default: '—', description: 'On <Skeleton>: its size, h-4 w-40 or size-10.' },
+          { name: 'lines', type: 'number', default: '3', description: 'On <SkeletonText>: how many lines; the last is shorter. Each is one line of the text size around it (text-label, text-body…).' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<div aria-busy={isLoading} className="flex items-center gap-3">
+  {isLoading ? (
+    <>
+      <Skeleton shape="circle" className="size-10" />
+      <SkeletonText lines={2} className="flex-1 text-label" />
+    </>
+  ) : (
+    <Profile user={user} />
+  )}
+</div>
+
+// React Native: the same parts; mark the region with accessibilityState={{ busy: true }}
+<Skeleton shape="circle" className="size-10" />
+<SkeletonText lines={2} />
 `}
       />
     </Section>

@@ -127,6 +127,55 @@
  },
  {
   "kind": "prop",
+  "page": "spinner",
+  "anchor": "spinner-prop-size",
+  "title": "size",
+  "text": "The ring’s size: 16, 20 or 32 px."
+ },
+ {
+  "kind": "prop",
+  "page": "spinner",
+  "anchor": "spinner-prop-label",
+  "title": "label",
+  "text": "What screen readers announce (role=\"status\"); translate it here. null makes it decorative (aria-hidden)."
+ },
+ {
+  "kind": "prop",
+  "page": "spinner",
+  "anchor": "spinner-prop-classname",
+  "title": "className",
+  "text": "A text color class sets its color (it uses currentColor)."
+ },
+ {
+  "kind": "prop",
+  "page": "spinner",
+  "anchor": "spinner-prop-color",
+  "title": "color",
+  "text": "React Native: the ring’s color."
+ },
+ {
+  "kind": "prop",
+  "page": "skeleton",
+  "anchor": "skeleton-prop-shape",
+  "title": "shape",
+  "text": "On <Skeleton>: 10 px corners for cards and images, pill for lines and buttons, circle for avatars."
+ },
+ {
+  "kind": "prop",
+  "page": "skeleton",
+  "anchor": "skeleton-prop-classname",
+  "title": "className",
+  "text": "On <Skeleton>: its size, h-4 w-40 or size-10."
+ },
+ {
+  "kind": "prop",
+  "page": "skeleton",
+  "anchor": "skeleton-prop-lines",
+  "title": "lines",
+  "text": "On <SkeletonText>: how many lines; the last is shorter. Each is one line of the text size around it (text-label, text-body…)."
+ },
+ {
+  "kind": "prop",
   "page": "avatar",
   "anchor": "avatar-prop-src",
   "title": "src",

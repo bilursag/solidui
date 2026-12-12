@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ActivityIndicator, Platform, Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -12,6 +12,7 @@ import Animated, {
 import * as Haptics from 'expo-haptics';
 import { motion } from '@bilursag/solidui-tokens';
 import { cx } from './lib.js';
+import { Spinner } from './spinner.js';
 import { Text, type TextTone } from './text.js';
 import { useTheme } from './theme.js';
 
@@ -172,7 +173,7 @@ export function Button({
         </Animated.View>
         {loading && (
           <Animated.View entering={popIn} exiting={fadeOut} style={styles.spinner}>
-            <ActivityIndicator color={toneColor} />
+            <Spinner color={toneColor} label={null} />
           </Animated.View>
         )}
       </Pressable>

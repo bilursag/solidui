@@ -79,6 +79,8 @@ export const docsNav: DocsGroup[] = [
       component('card', 'Card', 'A surface with a large radius and a soft shadow: default, muted, brand and interactive cards with header, content and footer.'),
       component('badge', 'Badge', 'Status pills that use the theme tokens, so they read well in light and dark.'),
       component('avatar', 'Avatar', 'A profile picture with initials as the fallback, an online status dot, and AvatarGroup to stack a few with a +N.'),
+      component('spinner', 'Spinner', 'A spinning ring for work in progress that takes the text color and is announced to screen readers. Button’s loading state uses it.'),
+      component('skeleton', 'Skeleton', 'Placeholders in the shape of content that’s still loading, so the layout doesn’t jump. They pulse softly and hold still under reduced motion.'),
       component('quantity-stepper', 'QuantityStepper', 'A minus, value, plus control whose number rolls with each change and shakes at its limits.'),
       component('switch', 'Switch', 'An on or off toggle applied at once, with a spring thumb and contrast-checked track colors.'),
       component('checkbox', 'Checkbox', 'A styled native checkbox: forms, labels and required work as usual, and the tick draws itself.'),
