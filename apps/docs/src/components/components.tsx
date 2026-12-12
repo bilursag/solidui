@@ -24,6 +24,7 @@ import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger, Progress, Slider,
   Alert, AlertActions, AlertDescription, AlertTitle,
   Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
+  Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, paginationRange,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -2887,6 +2888,138 @@ export function BreadcrumbSection() {
 
 // React Native: the same parts; links take onPress (or <Link asChild> with Expo Router)
 <BreadcrumbLink icon={HomeIcon} onPress={() => router.push('/')}>Home</BreadcrumbLink>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Pagination ───────────────────────────────────────────────────────────────
+function PaginationDemos() {
+  const [page, setPage] = React.useState(6);
+  const [small, setSmall] = React.useState(1);
+  const [compact, setCompact] = React.useState(3);
+  const [parts, setParts] = React.useState(2);
+  const perPage = 20;
+  const total = 392;
+  return (
+    <>
+      <DemoRow label="Twenty pages: the arrows stay put, and the control keeps its width as you page through">
+        <div className="flex flex-col items-start gap-2">
+          <Pagination page={page} count={Math.ceil(total / perPage)} onPageChange={setPage} />
+          <p className="px-1 font-rounded text-body-sm font-medium text-ink-2 tabular-nums">
+            Orders {(page - 1) * perPage + 1}–{Math.min(page * perPage, total)} of {total}
+          </p>
+        </div>
+      </DemoRow>
+      <DemoRow label="Small, and a few pages (no ellipsis)">
+        <Pagination size="sm" page={small} count={5} onPageChange={setSmall} />
+      </DemoRow>
+      <DemoRow label="Compact, for narrow spaces: only the arrows and where you are">
+        <Pagination compact page={compact} count={12} onPageChange={setCompact} />
+      </DemoRow>
+      <DemoRow label="From parts: links (your router’s Link with asChild), pages from paginationRange()">
+        <Pagination>
+          <PaginationContent>
+            <PaginationItem>
+              <PaginationPrevious
+                href="#pagination"
+                aria-disabled={parts <= 1 || undefined}
+                onClick={(e) => { e.preventDefault(); setParts((p) => Math.max(1, p - 1)); }}
+              >
+                Previous
+              </PaginationPrevious>
+            </PaginationItem>
+            {paginationRange({ page: parts, count: 8 }).map((p) => (
+              <PaginationItem key={p}>
+                {typeof p === 'number' ? (
+                  <PaginationLink
+                    href="#pagination"
+                    isActive={p === parts}
+                    onClick={(e) => { e.preventDefault(); setParts(p); }}
+                  >
+                    {p}
+                  </PaginationLink>
+                ) : (
+                  <PaginationEllipsis />
+                )}
+              </PaginationItem>
+            ))}
+            <PaginationItem>
+              <PaginationNext
+                href="#pagination"
+                aria-disabled={parts >= 8 || undefined}
+                onClick={(e) => { e.preventDefault(); setParts((p) => Math.min(8, p + 1)); }}
+              >
+                Next
+              </PaginationNext>
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
+      </DemoRow>
+      <DemoRow label="Disabled (while the results load, say)">
+        <Pagination disabled page={3} count={10} />
+      </DemoRow>
+    </>
+  );
+}
+
+export function PaginationSection() {
+  return (
+    <Section
+      id="pagination"
+      eyebrow="Components"
+      title="Pagination"
+      description="Moves through pages of results: ‹ 1 … 5 6 7 … 20 ›. The current page sits on a dark pill (aria-current=“page”). The arrows stay in place and turn off at the ends but keep focus, and past the first pages the control keeps the same width, so nothing jumps under the pointer. Give it a count and it draws itself; for your router’s links, build it from parts."
+      importLine="import { Pagination } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <PaginationDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'page / defaultPage', type: 'number', default: '— / 1', description: 'The current page, from 1. Controlled with onPageChange, or uncontrolled.' },
+          { name: 'count', type: 'number', default: '—', description: 'How many pages. With it Pagination draws the whole control; without it, it’s the <nav> around your parts.' },
+          { name: 'onPageChange', type: '(page: number) => void', default: '—', description: 'Called with the page chosen (by a number or an arrow).' },
+          { name: 'getHref', type: '(page: number) => string', default: '—', description: 'Makes the pages plain links (<a href>) instead of buttons.' },
+          { name: 'siblingCount / boundaryCount', type: 'number', default: '1 / 1', description: 'Pages shown on each side of the current one, and always shown at each end.' },
+          { name: 'compact', type: 'boolean', default: 'false', description: 'Only the arrows and “3 of 20” (a polite live region), for narrow spaces.' },
+          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Items of 36 or 44 px.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'Turns every page and arrow off.' },
+          { name: 'labels', type: 'Partial<PaginationLabels>', default: 'English', description: 'nav, previous, next, page(p) and status(page, count): what screen readers hear. Translate them here.' },
+          { name: 'isActive / asChild', type: 'boolean', default: 'false', description: 'On <PaginationLink>: the current page, and your router’s Link as the element. Previous and Next take asChild and label too.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+const [page, setPage] = useState(1)
+<Pagination page={page} count={20} onPageChange={setPage} />
+<Pagination compact page={page} count={20} onPageChange={setPage} />
+
+// Links (a full page load per page)
+<Pagination page={page} count={20} getHref={(p) => \`/orders?page=\${p}\`} />
+
+// From parts, with your router's Link
+<Pagination>
+  <PaginationContent>
+    <PaginationItem>
+      <PaginationPrevious asChild aria-disabled={page === 1}><Link href={\`?page=\${page - 1}\`} /></PaginationPrevious>
+    </PaginationItem>
+    {paginationRange({ page, count }).map((p) => (
+      <PaginationItem key={p}>
+        {typeof p === 'number' ? (
+          <PaginationLink asChild isActive={p === page}><Link href={\`?page=\${p}\`}>{p}</Link></PaginationLink>
+        ) : (
+          <PaginationEllipsis />
+        )}
+      </PaginationItem>
+    ))}
+    …
+  </PaginationContent>
+</Pagination>
+
+// React Native: the same props (no getHref); pages give on the spring, with a selection haptic
+<Pagination page={page} count={20} onPageChange={setPage} />
 `}
       />
     </Section>

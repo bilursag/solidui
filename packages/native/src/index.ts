@@ -74,3 +74,20 @@ export {
   Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis,
   type BreadcrumbLinkProps, type BreadcrumbLinkRef, type BreadcrumbEllipsisProps,
 } from './breadcrumb.js';
+export {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationPrevious,
+  PaginationNext,
+  PaginationEllipsis,
+  paginationRange,
+  type PaginationProps,
+  type PaginationLabels,
+  type PaginationSize,
+  type PaginationLinkProps,
+  type PaginationArrowProps,
+  type PaginationRangeItem,
+  type PaginationRangeOptions,
+} from './pagination.js';
