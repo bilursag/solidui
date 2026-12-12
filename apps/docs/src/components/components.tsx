@@ -6,7 +6,7 @@ import {
   Menu, Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2,
 } from 'lucide-react';
 import {
-  Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
+  Avatar, AvatarGroup, Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Input,
   Checkbox, QuantityStepper, RadioGroup, RadioGroupItem, Switch, cn,
   SegmentedControl, SegmentedControlItem, Textarea,
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
@@ -264,6 +264,89 @@ export function BadgeSection() {
 
 // React Native: same variants, icon as a component
 <Badge variant="brand" icon={ShoppingBagIcon}>2 items</Badge>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Avatar ───────────────────────────────────────────────────────────────────
+/** Small illustrations in place of photos, so the demo loads nothing from other sites. */
+function art(from: string, to: string, shape: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="80" height="80" fill="url(#g)"/>${shape}</svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+const people = [
+  { name: 'Ana Pérez', src: art('#fbc2a4', '#f28c6b', '<circle cx="40" cy="32" r="14" fill="#fff" fill-opacity=".85"/><path d="M12 80c2-18 14-28 28-28s26 10 28 28z" fill="#fff" fill-opacity=".85"/>') },
+  { name: 'Tomás Rivas', src: art('#a5d8ff', '#4c8bf5', '<circle cx="40" cy="32" r="14" fill="#fff" fill-opacity=".85"/><path d="M12 80c2-18 14-28 28-28s26 10 28 28z" fill="#fff" fill-opacity=".85"/>') },
+  { name: 'Lucía Mendoza', src: art('#b2f2bb', '#2f9e6b', '<circle cx="40" cy="32" r="14" fill="#fff" fill-opacity=".85"/><path d="M12 80c2-18 14-28 28-28s26 10 28 28z" fill="#fff" fill-opacity=".85"/>') },
+  { name: 'Diego Fuentes' },
+  { name: 'Sofía Herrera' },
+];
+
+export function AvatarSection() {
+  return (
+    <Section
+      id="avatar"
+      eyebrow="Components"
+      title="Avatar"
+      description="A person's picture, or their initials on the brand tint while it loads, when there is none or when it fails. A dot can show their status, and AvatarGroup stacks a few with a +N for the rest."
+      importLine="import { Avatar, AvatarGroup } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <DemoRow label="Sizes · xs, sm, md, lg, xl">
+          {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (
+            <Avatar key={size} size={size} name="Ana Pérez" src={people[0].src} />
+          ))}
+        </DemoRow>
+        <DemoRow label="Picture, initials, a picture that fails, no name">
+          <Avatar size="lg" name="Tomás Rivas" src={people[1].src} />
+          <Avatar size="lg" name="Diego Fuentes" />
+          <Avatar size="lg" name="Sofía Herrera" src="data:image/png;base64,broken" />
+          <Avatar size="lg" />
+        </DemoRow>
+        <DemoRow label="Status">
+          <Avatar size="lg" name="Ana Pérez" src={people[0].src} status="online" />
+          <Avatar size="lg" name="Tomás Rivas" src={people[1].src} status="away" />
+          <Avatar size="lg" name="Lucía Mendoza" src={people[2].src} status="busy" />
+          <Avatar size="lg" name="Diego Fuentes" status="offline" />
+        </DemoRow>
+        <DemoRow label='shape="rounded"'>
+          <Avatar shape="rounded" name="Lucía Mendoza" src={people[2].src} />
+          <Avatar shape="rounded" size="lg" name="Diego Fuentes" status="online" />
+          <Avatar shape="rounded" size="xl" name="Sofía Herrera" />
+        </DemoRow>
+        <DemoRow label="AvatarGroup · max={3}">
+          <AvatarGroup max={3}>
+            {people.map((p) => <Avatar key={p.name} name={p.name} src={p.src} />)}
+          </AvatarGroup>
+          <AvatarGroup size="sm">
+            {people.slice(0, 4).map((p) => <Avatar key={p.name} name={p.name} src={p.src} />)}
+          </AvatarGroup>
+        </DemoRow>
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'src', type: 'string', default: '—', description: 'The picture. Until it loads, or if it fails, the initials show instead. On React Native it also takes a local image (require(...)).' },
+          { name: 'name', type: 'string', default: '—', description: 'Gives the initials (first and last word: “María José Rojas” → MR) and the accessible name. Without it, a silhouette.' },
+          { name: 'alt', type: 'string', default: 'name', description: 'The accessible name, when it should differ from name.' },
+          { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: '24, 32, 40, 48 or 64 px.' },
+          { name: 'shape', type: "'circle' | 'rounded'", default: "'circle'", description: 'A circle, or corners that grow with the size.' },
+          { name: 'status / statusLabel', type: "'online' | 'away' | 'busy' | 'offline' / string", default: "— / 'Online'…", description: 'A dot in the corner (green, amber, red, gray). Screen readers hear it after the name; translate it with statusLabel.' },
+          { name: 'fallback', type: 'ReactNode', default: 'initials', description: 'Shown instead of the initials (an icon, for instance).' },
+          { name: 'max / moreLabel', type: 'number / (count) => string', default: "— / '3 more'", description: 'On <AvatarGroup>: show at most max, the rest as one +N avatar, and its accessible name. size and shape apply to every avatar in it.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Avatar src={user.photo} name={user.name} status="online" />
+
+<AvatarGroup max={3} moreLabel={(n) => \`\${n} más\`}>
+  {members.map((m) => <Avatar key={m.id} src={m.photo} name={m.name} />)}
+</AvatarGroup>
+
+// React Native: the same props; src also takes require('./photo.png')
+<Avatar src={user.photo} name={user.name} size="lg" />
 `}
       />
     </Section>
