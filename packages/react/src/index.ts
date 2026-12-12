@@ -59,3 +59,7 @@ export {
   Popover, PopoverTrigger, PopoverAnchor, PopoverClose, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription,
   type PopoverContentProps,
 } from './popover.js';
+export {
+  Accordion, AccordionItem, AccordionTrigger, AccordionContent,
+  type AccordionProps, type AccordionTriggerProps,
+} from './accordion.js';

@@ -93,6 +93,7 @@ export const docsNav: DocsGroup[] = [
       component('dropdown-menu', 'DropdownMenu', 'A menu of actions built on Radix DropdownMenu, with icons, shortcuts, danger items, checkbox and radio items. A bottom sheet on React Native.'),
       component('popover', 'Popover', 'A small panel that opens from a button for filters, quick edits and details, built on Radix Popover. A bottom sheet on React Native.'),
       component('tooltip', 'Tooltip', 'A short label over an element while it’s hovered or focused, built on Radix Tooltip. Shows on a long press on React Native.'),
+      component('accordion', 'Accordion', 'Sections that open and close under their headings, built on Radix Accordion: single or multiple, with a height that grows in and a chevron that turns over.'),
       component('tabs', 'Tabs', 'Tabs built on Radix Tabs with a sliding thumb, arrow-key navigation and panels that fade in.'),
       component('nav-item', 'NavItem', 'A navigation link with an icon, a count and a current-page state, for navbars, sidebars and menu drawers. Works with your router’s Link.'),
       component('navbar', 'Navbar', 'The bar at the top of a site or an app: brand, links and actions, with a menu button and a drawer on narrow screens. Folds by its own width.'),
