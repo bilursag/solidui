@@ -5,14 +5,14 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import {
-  ArrowRightIcon, CopyIcon, DotsThreeIcon, EnvelopeSimpleIcon, PencilSimpleIcon, GlobeIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon, BellIcon, GearIcon, TrayIcon,
-  SlidersHorizontalIcon, SunIcon, TrashIcon,
+  ArrowRightIcon, CopyIcon, DotsThreeIcon, EnvelopeSimpleIcon, FolderIcon, PencilSimpleIcon, GlobeIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon,
+  BellIcon, GearIcon, TrayIcon, SlidersHorizontalIcon, SunIcon, TrashIcon,
 } from 'phosphor-react-native';
 import {
   Avatar, AvatarGroup, Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
   Checkbox, Field, Input, QuantityStepper, RadioGroup, RadioGroupItem, Switch, Text, ThemeProvider, createTheme, cx, type ColorScheme,
   Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
-  SegmentedControl, SegmentedControlItem, Textarea,
+  SegmentedControl, SegmentedControlItem, Textarea, NavItem,
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem,
   DropdownMenuSeparator, DropdownMenuTrigger,
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Tabs, TabsContent, TabsList, TabsTrigger, Toaster, toast,
@@ -31,6 +31,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [range, setRange] = useState('week');
   const [country, setCountry] = useState<string | undefined>(undefined);
   const [sort, setSort] = useState('new');
+  const [screen, setScreen] = useState('inbox');
   return (
     <View className="flex-1 bg-canvas">
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
@@ -319,6 +320,19 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 </DropdownMenuRadioGroup>
               </DropdownMenuContent>
             </DropdownMenu>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>NavItem</CardTitle>
+            <CardDescription>Links for a menu or a drawer; tap one to make it current.</CardDescription>
+          </CardHeader>
+          <CardContent className="gap-1">
+            <NavItem icon={GridFourIcon} active={screen === 'home'} onPress={() => setScreen('home')}>Dashboard</NavItem>
+            <NavItem icon={TrayIcon} badge={3} active={screen === 'inbox'} onPress={() => setScreen('inbox')}>Inbox</NavItem>
+            <NavItem icon={FolderIcon} active={screen === 'projects'} onPress={() => setScreen('projects')}>Projects</NavItem>
+            <NavItem icon={GearIcon} disabled>Settings</NavItem>
           </CardContent>
         </Card>
 
