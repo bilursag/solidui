@@ -1,5 +1,16 @@
 # @bilursag/solidui-native
 
+## 0.11.0
+
+### Minor Changes
+
+- ec7bbc6: Add Accordion: sections that open and close under their headings, with `type="single"` (and `collapsible`) or `type="multiple"`, a `filled` or `plain` variant, and an optional icon before each label. On the web it's built on Radix Accordion (keyboard navigation between headings, panels named by their headings, `headingLevel` to fit the page outline); on React Native the trigger reports its expanded state and the panel unmounts once closed. The panel's height grows in and the chevron turns over on the spring, instantly with reduced motion.
+- 7723b3e: Add Progress: a bar that shows how far a task has got. It fills on the spring as `value` changes (out of `max`, 100 by default); without a value it's indeterminate and a segment sweeps across, more slowly under reduced motion. An optional `label` above it names it, `showValue` shows the value, and `formatValue` turns it into your own text ("5 of 12"), which screen readers also hear. Three sizes and four tones (brand, success, warning, danger).
+
+### Patch Changes
+
+- @bilursag/solidui-tokens@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes
