@@ -1,5 +1,11 @@
 # @bilursag/solidui-native
 
+## 0.8.0
+
+### Patch Changes
+
+- @bilursag/solidui-tokens@0.8.0
+
 ## 0.7.0
 
 ### Minor Changes
