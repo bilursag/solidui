@@ -20,7 +20,7 @@ import {
   CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, Kbd, useTheme,
   Spinner, Skeleton, SkeletonText,
   Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger,
-  Accordion, AccordionContent, AccordionItem, AccordionTrigger, Progress,
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger, Progress, Slider,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -52,6 +52,8 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [screen, setScreen] = useState('inbox');
   const [section, setSection] = useState('orders');
   const [uploaded, setUploaded] = useState(5);
+  const [volume, setVolume] = useState(60);
+  const [price, setPrice] = useState([40, 160]);
   const [palette, setPalette] = useState(false);
   const { colors } = useTheme();
   const run = (what: string) => {
@@ -212,6 +214,31 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 </PopoverClose>
               </PopoverContent>
             </Popover>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Slider</CardTitle>
+            <CardDescription>Touch anywhere on the track; the thumb grows on the spring while dragged.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Field label="Volume" hint={`${volume}%`}>
+              <Slider value={volume} onValueChange={(v) => setVolume(v as number)} formatValue={(v) => `${v}%`} showValue />
+            </Field>
+            <Slider
+              value={price}
+              onValueChange={(v) => setPrice(v as number[])}
+              max={200}
+              step={5}
+              minStepsBetweenThumbs={2}
+              thumbLabels={['Minimum price', 'Maximum price']}
+              formatValue={(v) => `$${v}`}
+              showValue
+            />
+            <Text variant="body-sm">{`$${price[0]} – $${price[1]}`}</Text>
+            <Slider size="sm" defaultValue={30} step={10} accessibilityLabel="Brightness" />
+            <Slider defaultValue={70} disabled accessibilityLabel="Locked" />
           </CardContent>
         </Card>
 

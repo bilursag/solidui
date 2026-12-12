@@ -66,3 +66,4 @@ export {
   type AccordionItemProps, type AccordionTriggerProps, type AccordionContentProps,
 } from './accordion.js';
 export { Progress, type ProgressProps } from './progress.js';
+export { Slider, type SliderProps } from './slider.js';

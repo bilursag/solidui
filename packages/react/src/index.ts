@@ -64,3 +64,4 @@ export {
   type AccordionProps, type AccordionTriggerProps,
 } from './accordion.js';
 export { Progress, progressVariants, type ProgressProps } from './progress.js';
+export { Slider, type SliderProps } from './slider.js';

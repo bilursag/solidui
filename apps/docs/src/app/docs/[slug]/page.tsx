@@ -7,7 +7,7 @@ import { ColorsSection, ElevationSection, MotionSection, ShapeSection, Typograph
 import {
   AvatarSection, BadgeSection, ButtonSection, CardSection, CheckboxSection, CheckoutPattern, DialogSection, DropdownMenuSection, InputSection, NavItemSection, NavbarSection, SidebarSection, TooltipSection, QuantityStepperSection,
   RadioGroupSection, SegmentedControlSection, SelectSection, SwitchSection, TabsSection, TextareaSection, ToastSection,
-  CommandSection, KbdSection, PopoverSection, AccordionSection, ProgressSection, FieldSection, SpinnerSection, SkeletonSection,
+  CommandSection, KbdSection, PopoverSection, AccordionSection, ProgressSection, SliderSection, FieldSection, SpinnerSection, SkeletonSection,
 } from '@/components/components';
 
 const sections: Record<string, React.ComponentType> = {
@@ -37,6 +37,7 @@ const sections: Record<string, React.ComponentType> = {
   'dropdown-menu': DropdownMenuSection,
   accordion: AccordionSection,
   progress: ProgressSection,
+  slider: SliderSection,
   tabs: TabsSection,
   'nav-item': NavItemSection,
   navbar: NavbarSection,
