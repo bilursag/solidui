@@ -3,6 +3,7 @@ import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from './lib/cn.js';
+import { Spinner } from './spinner.js';
 
 /**
  * Pill button. When pressed it gives on a spring and barely bounces back
@@ -80,7 +81,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           children
         ) : (
           <>
-            {loading && <Spinner />}
+            {loading && <ButtonSpinner />}
             <span
               className={cn(
                 'inline-flex items-center gap-2 transition-opacity duration-(--sui-dur-fast) ease-fade',
@@ -97,11 +98,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = 'Button';
 
-/** Grows in while the label fades out, so the swap reads as one motion. */
-function Spinner() {
+/** Grows in while the label fades out, so the swap reads as one motion. aria-busy says it's loading. */
+function ButtonSpinner() {
   return (
     <span aria-hidden className="absolute inset-0 flex animate-sui-pop-in items-center justify-center">
-      <span className="size-5 animate-spin rounded-full border-2 border-current border-r-transparent" />
+      <Spinner label={null} />
     </span>
   );
 }

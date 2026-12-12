@@ -20,6 +20,11 @@
   @keyframes sui-pop-in {
     from { opacity: 0; scale: 0.6; }
   }
+  /* Skeleton: a slow, soft breath. It stops under reduced motion (motion-reduce:animate-none). */
+  --animate-sui-pulse: sui-pulse 1.6s ease-in-out infinite;
+  @keyframes sui-pulse {
+    50% { opacity: 0.6; }
+  }
   /* A number rolling in and out. --sui-roll is 1 (rolls up) or -1 (rolls down). */
   @keyframes sui-roll-in {
     from { opacity: 0; translate: 0 calc(var(--sui-roll, 1) * 70%); }

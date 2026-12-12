@@ -7,7 +7,7 @@ import { ColorsSection, ElevationSection, MotionSection, ShapeSection, Typograph
 import {
   AvatarSection, BadgeSection, ButtonSection, CardSection, CheckboxSection, CheckoutPattern, DialogSection, DropdownMenuSection, InputSection, NavItemSection, NavbarSection, SidebarSection, TooltipSection, QuantityStepperSection,
   RadioGroupSection, SegmentedControlSection, SelectSection, SwitchSection, TabsSection, TextareaSection, ToastSection,
-  CommandSection, KbdSection,
+  CommandSection, KbdSection, SpinnerSection, SkeletonSection,
 } from '@/components/components';
 
 const sections: Record<string, React.ComponentType> = {
@@ -23,6 +23,8 @@ const sections: Record<string, React.ComponentType> = {
   card: CardSection,
   badge: BadgeSection,
   avatar: AvatarSection,
+  spinner: SpinnerSection,
+  skeleton: SkeletonSection,
   'quantity-stepper': QuantityStepperSection,
   switch: SwitchSection,
   checkbox: CheckboxSection,

@@ -18,6 +18,7 @@ import {
   DropdownMenuSeparator, DropdownMenuTrigger,
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Tabs, TabsContent, TabsList, TabsTrigger, Toaster, toast,
   CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, Kbd, useTheme,
+  Spinner, Skeleton, SkeletonText,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -25,7 +26,7 @@ import Svg, { G, Path } from 'react-native-svg';
 /** The two capsules of the SolidUI "S" (brand/isotipo.svg), in the color given. */
 function SolidUIMark({ size, color }: { size: number; color: string }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 343 343" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <Svg width={size} height={size} viewBox="0 0 343 343" aria-hidden>
       <G transform="translate(-86 -253)" fill={color}>
         <Path d="M218 449 C173 446 141 421 141 382 C141 355 157 334 182 322 L320 264 C346 253 373 265 384 290 C396 317 383 342 357 353 L229 403 C207 412 198 433 218 449 Z" />
         <Path d="M310 391 C357 398 388 423 388 461 C388 489 370 511 344 522 L195 584 C168 595 140 582 130 558 C118 532 132 504 158 493 L294 439 C317 430 331 407 310 391 Z" />
@@ -381,6 +382,26 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 </DropdownMenuRadioGroup>
               </DropdownMenuContent>
             </DropdownMenu>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Spinner and Skeleton</CardTitle>
+            <CardDescription>A ring for work in progress, and placeholders in the shape of what's coming.</CardDescription>
+          </CardHeader>
+          <CardContent className="gap-5">
+            <View className="flex-row items-center gap-4">
+              <Spinner size="sm" />
+              <Spinner />
+              <Spinner size="lg" color={colors['brand-ink']} />
+              <Button size="sm" loading>Pay</Button>
+            </View>
+            <View className="flex-row items-center gap-3" accessibilityState={{ busy: true }}>
+              <Skeleton shape="circle" className="size-10" />
+              <SkeletonText lines={2} className="flex-1" />
+            </View>
+            <Skeleton className="h-28 w-full" />
           </CardContent>
         </Card>
 
