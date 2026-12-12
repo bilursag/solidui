@@ -56,3 +56,7 @@ export {
 } from './tooltip.js';
 export { Spinner, type SpinnerProps } from './spinner.js';
 export { Skeleton, SkeletonText, type SkeletonProps, type SkeletonTextProps } from './skeleton.js';
+export {
+  Popover, PopoverTrigger, PopoverClose, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription,
+  type PopoverProps, type PopoverTriggerProps, type PopoverContentProps,
+} from './popover.js';

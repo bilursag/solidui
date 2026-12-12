@@ -19,6 +19,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Tabs, TabsContent, TabsList, TabsTrigger, Toaster, toast,
   CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, Kbd, useTheme,
   Spinner, Skeleton, SkeletonText,
+  Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -182,6 +183,34 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
               <SegmentedControlItem value="l" disabled>L</SegmentedControlItem>
             </SegmentedControl>
           </View>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Popover</CardTitle>
+            <CardDescription>The web's floating panel opens as a bottom sheet on a phone.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex-row">
+            <Popover>
+              <PopoverTrigger>
+                <Button variant="secondary" leftIcon={SlidersHorizontalIcon}>Filters</Button>
+              </PopoverTrigger>
+              <PopoverContent>
+                <PopoverHeader>
+                  <PopoverTitle>Filters</PopoverTitle>
+                  <PopoverDescription>The list updates as you choose.</PopoverDescription>
+                </PopoverHeader>
+                <Fieldset legend="Size" orientation="horizontal">
+                  <Checkbox label="S" />
+                  <Checkbox label="M" defaultChecked />
+                  <Checkbox label="L" />
+                </Fieldset>
+                <PopoverClose>
+                  <Button block>Done</Button>
+                </PopoverClose>
+              </PopoverContent>
+            </Popover>
+          </CardContent>
         </Card>
 
         <Card>

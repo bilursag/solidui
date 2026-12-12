@@ -953,6 +953,69 @@
  },
  {
   "kind": "prop",
+  "page": "popover",
+  "anchor": "popover-prop-side-align",
+  "title": "side / align",
+  "text": "On <PopoverContent>: where it opens. It flips and shifts to stay on screen. Ignored on React Native."
+ },
+ {
+  "kind": "prop",
+  "page": "popover",
+  "anchor": "popover-prop-sideoffset",
+  "title": "sideOffset",
+  "text": "On <PopoverContent>: the gap to the trigger, in px."
+ },
+ {
+  "kind": "prop",
+  "page": "popover",
+  "anchor": "popover-prop-classname",
+  "title": "className",
+  "text": "On <PopoverContent>: its width (w-80, w-96…) and anything else. It scrolls when taller than the room there is."
+ },
+ {
+  "kind": "prop",
+  "page": "popover",
+  "anchor": "popover-prop-container",
+  "title": "container",
+  "text": "On <PopoverContent>: where it mounts. Inside a .dark/.light area it takes that area’s colors."
+ },
+ {
+  "kind": "prop",
+  "page": "popover",
+  "anchor": "popover-prop-open-defaultopen-onopenchange",
+  "title": "open / defaultOpen / onOpenChange",
+  "text": "On <Popover>: controlled or uncontrolled state."
+ },
+ {
+  "kind": "prop",
+  "page": "popover",
+  "anchor": "popover-prop-popovertitle",
+  "title": "PopoverTitle",
+  "text": "The title. It also names the panel for screen readers."
+ },
+ {
+  "kind": "prop",
+  "page": "popover",
+  "anchor": "popover-prop-popoverclose",
+  "title": "PopoverClose",
+  "text": "Closes it; with asChild, your own Button (“Done”, “Cancel”)."
+ },
+ {
+  "kind": "prop",
+  "page": "popover",
+  "anchor": "popover-prop-popoveranchor",
+  "title": "PopoverAnchor",
+  "text": "Web: positions it against another element than the trigger."
+ },
+ {
+  "kind": "prop",
+  "page": "popover",
+  "anchor": "popover-prop-showclose-dismissible",
+  "title": "showClose / dismissible",
+  "text": "React Native, on <PopoverContent>: the sheet’s close button, and whether the scrim and a drag close it."
+ },
+ {
+  "kind": "prop",
   "page": "tooltip",
   "anchor": "tooltip-prop-side-align",
   "title": "side / align",
