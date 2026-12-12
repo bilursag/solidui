@@ -26,4 +26,10 @@ export {
   type SelectProps, type SelectTriggerProps, type SelectContentProps, type SelectItemProps,
 } from './select.js';
 export { Toaster, toast, type ToasterProps, type ToastOptions, type ToastVariant } from './toast.js';
+export {
+  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem,
+  DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator,
+  type DropdownMenuProps, type DropdownMenuContentProps, type DropdownMenuItemProps,
+  type DropdownMenuCheckboxItemProps, type DropdownMenuRadioItemProps,
+} from './dropdown-menu.js';
 export { Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps, type TabsListProps } from './tabs.js';
