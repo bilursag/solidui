@@ -7,7 +7,7 @@ Soft, borderless, pill-shaped components for **React** (Tailwind CSS v4) and **R
 | Package | What it is |
 |---|---|
 | [`@bilursag/solidui-tokens`](packages/tokens) | Colors, type scale, radii, motion; `createTheme`, the contrast checker and the theme CLI |
-| [`@bilursag/solidui-react`](packages/react) | Web components: Button, Input + Field + Fieldset, Card, Badge, Avatar, Spinner, Skeleton, QuantityStepper, Switch, Checkbox, RadioGroup, SegmentedControl, Textarea, Dialog, Select, DropdownMenu, Tabs, Tooltip, NavItem, Navbar, Sidebar, Toast, Command, Kbd |
+| [`@bilursag/solidui-react`](packages/react) | Web components: Button, Input + Field + Fieldset, Card, Badge, Avatar, Spinner, Skeleton, QuantityStepper, Switch, Checkbox, RadioGroup, SegmentedControl, Textarea, Dialog, Select, DropdownMenu, Popover, Tabs, Tooltip, NavItem, Navbar, Sidebar, Toast, Command, Kbd |
 | [`@bilursag/solidui-native`](packages/native) | The same components for React Native, plus Text, ThemeProvider and BrandGradient |
 
 ## Web (React + Tailwind CSS v4)

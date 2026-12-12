@@ -20,6 +20,7 @@ import {
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
   Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator,
   Kbd, useShortcut, Spinner, Skeleton, SkeletonText,
+  Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -2050,6 +2051,165 @@ export function SidebarSection() {
 // ⌘B to fold it, with Kbd's useShortcut
 const { toggle } = useSidebar();
 useShortcut('mod+b', toggle);
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Popover ──────────────────────────────────────────────────────────────────
+/** Each popover mounts in the pane (container) to take the pane's colors. */
+function PopoverDemos() {
+  const [pane, setPane] = React.useState<HTMLDivElement | null>(null);
+  const [sizes, setSizes] = React.useState<string[]>(['m']);
+  const [inStock, setInStock] = React.useState(true);
+  const [name, setName] = React.useState('Weekend in the hills');
+  const [draft, setDraft] = React.useState(name);
+  const [editing, setEditing] = React.useState(false);
+  const toggleSize = (v: string) => setSizes((s) => (s.includes(v) ? s.filter((x) => x !== v) : [...s, v]));
+  return (
+    <>
+      <div ref={setPane} className="contents" />
+      <DemoRow label="Filters: fields inside, and a button that closes it">
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="secondary">
+              <SlidersHorizontal /> Filters{sizes.length + (inStock ? 1 : 0) > 0 && ` · ${sizes.length + (inStock ? 1 : 0)}`}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent container={pane} align="start">
+            <PopoverHeader>
+              <PopoverTitle>Filters</PopoverTitle>
+              <PopoverDescription>The list updates as you choose.</PopoverDescription>
+            </PopoverHeader>
+            <Fieldset legend="Size" orientation="horizontal">
+              {['s', 'm', 'l'].map((v) => (
+                <Option key={v} control={<Checkbox checked={sizes.includes(v)} onCheckedChange={() => toggleSize(v)} />} title={v.toUpperCase()} />
+              ))}
+            </Fieldset>
+            <label className="flex items-center justify-between gap-3 px-1 text-body font-medium text-ink">
+              Only in stock
+              <Switch checked={inStock} onCheckedChange={setInStock} />
+            </label>
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setSizes([]);
+                  setInStock(false);
+                }}
+              >
+                Reset
+              </Button>
+              <PopoverClose asChild>
+                <Button size="sm">Done</Button>
+              </PopoverClose>
+            </div>
+          </PopoverContent>
+        </Popover>
+      </DemoRow>
+      <DemoRow label="A quick edit: focus goes to the field, Escape or a click outside closes it">
+        <span className="text-body font-semibold text-ink">{name}</span>
+        <Popover
+          open={editing}
+          onOpenChange={(open) => {
+            if (open) setDraft(name);
+            setEditing(open);
+          }}
+        >
+          <PopoverTrigger asChild>
+            <Button variant="ghost" size="icon-sm" aria-label="Rename">
+              <Pencil />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent container={pane} className="w-80">
+            <form
+              className="flex flex-col gap-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                setName(draft.trim() || name);
+                setEditing(false);
+              }}
+            >
+              <Field label="Name">
+                <Input value={draft} onChange={(e) => setDraft(e.target.value)} size="sm" />
+              </Field>
+              <div className="flex justify-end gap-2">
+                <PopoverClose asChild>
+                  <Button type="button" variant="ghost" size="sm">Cancel</Button>
+                </PopoverClose>
+                <Button type="submit" size="sm">Save</Button>
+              </div>
+            </form>
+          </PopoverContent>
+        </Popover>
+      </DemoRow>
+      <DemoRow label="side: bottom (default), top, right, left">
+        {(['bottom', 'top', 'right', 'left'] as const).map((side) => (
+          <Popover key={side}>
+            <PopoverTrigger asChild>
+              <Button variant="secondary" size="sm">{side}</Button>
+            </PopoverTrigger>
+            <PopoverContent container={pane} side={side} className="w-56">
+              <PopoverHeader>
+                <PopoverTitle>On the {side}</PopoverTitle>
+                <PopoverDescription>It flips when there’s no room.</PopoverDescription>
+              </PopoverHeader>
+            </PopoverContent>
+          </Popover>
+        ))}
+      </DemoRow>
+    </>
+  );
+}
+
+export function PopoverSection() {
+  return (
+    <Section
+      id="popover"
+      eyebrow="Components"
+      title="Popover"
+      description="A small panel that opens from a button and stays until you close it: filters, a quick edit, details. Built on Radix Popover: focus moves in, Escape and a click outside close it, and focus goes back to the button. It can hold fields and buttons, which a Tooltip can’t, and it isn’t a list of actions like a DropdownMenu. On React Native it opens as a bottom sheet."
+      importLine="import { Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription, PopoverClose } from '@bilursag/solidui-react'"
+    >
+      <Showcase>
+        <PopoverDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'side / align', type: "'top' | 'right' | 'bottom' | 'left' / 'start' | 'center' | 'end'", default: "'bottom' / 'center'", description: 'On <PopoverContent>: where it opens. It flips and shifts to stay on screen. Ignored on React Native.' },
+          { name: 'sideOffset', type: 'number', default: '8', description: 'On <PopoverContent>: the gap to the trigger, in px.' },
+          { name: 'className', type: 'string', default: 'w-72', description: 'On <PopoverContent>: its width (w-80, w-96…) and anything else. It scrolls when taller than the room there is.' },
+          { name: 'container', type: 'HTMLElement | null', default: 'document.body', description: 'On <PopoverContent>: where it mounts. Inside a .dark/.light area it takes that area’s colors.' },
+          { name: 'open / defaultOpen / onOpenChange', type: 'boolean / boolean / (open) => void', default: '—', description: 'On <Popover>: controlled or uncontrolled state.' },
+          { name: 'PopoverTitle', type: 'component', default: '—', description: 'The title. It also names the panel for screen readers.' },
+          { name: 'PopoverClose', type: 'component', default: '—', description: 'Closes it; with asChild, your own Button (“Done”, “Cancel”).' },
+          { name: 'PopoverAnchor', type: 'component', default: '—', description: 'Web: positions it against another element than the trigger.' },
+          { name: 'showClose / dismissible', type: 'boolean', default: 'true / true', description: 'React Native, on <PopoverContent>: the sheet’s close button, and whether the scrim and a drag close it.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="secondary"><SlidersHorizontal /> Filters</Button>
+  </PopoverTrigger>
+  <PopoverContent align="start">
+    <PopoverHeader>
+      <PopoverTitle>Filters</PopoverTitle>
+      <PopoverDescription>The list updates as you choose.</PopoverDescription>
+    </PopoverHeader>
+    …
+    <PopoverClose asChild><Button size="sm">Done</Button></PopoverClose>
+  </PopoverContent>
+</Popover>
+
+// React Native: the same parts, and it opens as a bottom sheet
+<Popover>
+  <PopoverTrigger><Button variant="secondary" leftIcon={SlidersIcon}>Filters</Button></PopoverTrigger>
+  <PopoverContent>…</PopoverContent>
+</Popover>
 `}
       />
     </Section>
