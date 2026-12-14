@@ -7,6 +7,7 @@ import { useField, useFieldInvalid } from './input.js';
 import { useTheme } from './theme.js';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './dialog.js';
 import type { IconComponent } from './button.js';
+import { useHint } from './hint.js';
 
 type SelectCtx = {
   value: string | undefined;
@@ -141,11 +142,12 @@ export function SelectTrigger({ size = 'md', invalid, leftIcon: Left, accessibil
   const { colors, shadows } = useTheme();
   const isInvalid = useFieldInvalid(invalid);
   const chosen = ctx.value === undefined ? undefined : ctx.labels.get(ctx.value);
+  const { hintProps, hintNode } = useHint(field?.hint);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? field?.label}
-      accessibilityHint={field?.hint}
+      {...hintProps}
       aria-valuetext={typeof chosen === 'string' ? chosen : undefined}
       aria-expanded={ctx.open}
       aria-disabled={!!ctx.disabled}
@@ -165,6 +167,7 @@ export function SelectTrigger({ size = 'md', invalid, leftIcon: Left, accessibil
       {Left && <Left size={20} color={colors['ink-2']} />}
       <View className="flex-1">{children}</View>
       <Chevron color={colors['ink-2']} up={ctx.open} />
+      {hintNode}
     </Pressable>
   );
 }

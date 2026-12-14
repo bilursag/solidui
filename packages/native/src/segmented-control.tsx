@@ -8,6 +8,7 @@ import { Text } from './text.js';
 import { useField } from './input.js';
 import { useTheme } from './theme.js';
 import type { IconComponent } from './button.js';
+import { useHint } from './hint.js';
 
 // Track height, padding and corner radius (px). With shape="rounded" the thumb's
 // radius is the track's minus the padding, so the corners stay concentric.
@@ -80,6 +81,7 @@ export function SegmentedTrack({
   children,
 }: SegmentedControlProps & { kind: SegmentedCtx['kind'] }) {
   const field = useField();
+  const { hintProps, hintNode } = useHint(field?.hint);
   const { colors, shadows } = useTheme();
   const [inner, setInner] = React.useState(defaultValue);
   const value = valueProp ?? inner;
@@ -129,7 +131,7 @@ export function SegmentedTrack({
       <View
         accessibilityRole={kind === 'tab' ? 'tablist' : 'radiogroup'}
         accessibilityLabel={accessibilityLabel ?? field?.label}
-        accessibilityHint={field?.hint}
+        {...hintProps}
         aria-disabled={!!disabled}
         onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
         className={cx('flex-row bg-fill', block ? 'self-stretch' : 'self-start', disabled && 'opacity-45', className)}
@@ -154,6 +156,7 @@ export function SegmentedTrack({
           ]}
         />
         {children}
+        {hintNode}
       </View>
     </SegmentedContext.Provider>
   );

@@ -17,6 +17,7 @@ import { motion, typeScale } from '@bilursag/solidui-tokens';
 import { Button, type IconComponent } from './button.js';
 import { useField } from './input.js';
 import { Text } from './text.js';
+import { useHint } from './hint.js';
 
 export interface QuantityStepperProps extends Omit<ViewProps, 'children'> {
   /** Controlled value. Pair it with `onValueChange`. */
@@ -82,6 +83,7 @@ export function QuantityStepper({
   ...props
 }: QuantityStepperProps) {
   const field = useField();
+  const { hintProps, hintNode } = useHint(props.accessibilityHint ?? field?.hint);
   const [inner, setInner] = React.useState(() => clamp(defaultValue ?? min, min, max));
   const value = valueProp ?? inner;
   const atMin = value <= min;
@@ -137,7 +139,7 @@ export function QuantityStepper({
   return (
     <View
       accessibilityLabel={accessibilityLabel ?? field?.label ?? 'Quantity'}
-      accessibilityHint={props.accessibilityHint ?? field?.hint}
+      {...hintProps}
       aria-disabled={disabled}
       {...(isWeb
         ? { role: 'group' as const }
@@ -191,6 +193,7 @@ export function QuantityStepper({
         onPress={() => change(1)}
         {...(isWeb ? { accessibilityLabel: incrementLabel } : { 'aria-hidden': true })}
       />
+      {hintNode}
     </View>
   );
 }

@@ -7,6 +7,7 @@ import { useField, useFieldInvalid } from './input.js';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './dialog.js';
 import { Calendar, type CalendarLabels } from './calendar.js';
 import type { DateRange } from './date.js';
+import { useHint } from './hint.js';
 
 export interface DatePickerLabels extends CalendarLabels {
   /** The sheet's title. Default "Choose a date" ("Choose dates" for a range). */
@@ -105,6 +106,7 @@ export function DatePicker(props: DatePickerProps) {
   } = props;
   const field = useField();
   const isInvalid = useFieldInvalid(invalid);
+  const { hintProps, hintNode } = useHint(field?.hint);
   const { colors, shadows } = useTheme();
   const range = props.mode === 'range';
 
@@ -136,10 +138,11 @@ export function DatePicker(props: DatePickerProps) {
 
   return (
     <>
+      {hintNode}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel ?? field?.label}
-        accessibilityHint={field?.hint}
+        {...hintProps}
         aria-valuetext={text || undefined}
         aria-expanded={open}
         aria-disabled={!!disabled}

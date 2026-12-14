@@ -5,6 +5,7 @@ import { ControlRow, controlDims, useSpringFlag, type ControlProps, type Control
 import { useField, useFieldInvalid } from './input.js';
 import { cx } from './lib.js';
 import { useTheme } from './theme.js';
+import { useHint } from './hint.js';
 
 type RadioCtx = {
   value: string | undefined;
@@ -49,6 +50,7 @@ export function RadioGroup({
 }: RadioGroupProps) {
   const field = useField();
   const isInvalid = useFieldInvalid(invalid);
+  const { hintProps, hintNode } = useHint(props.accessibilityHint ?? field?.hint);
   const [inner, setInner] = React.useState(defaultValue);
   const value = valueProp ?? inner;
   const ctx: RadioCtx = {
@@ -64,10 +66,11 @@ export function RadioGroup({
   };
   return (
     <RadioContext.Provider value={ctx}>
+      {hintNode}
       <View
         accessibilityRole="radiogroup"
         accessibilityLabel={props.accessibilityLabel ?? field?.label}
-        accessibilityHint={props.accessibilityHint ?? field?.hint}
+        {...hintProps}
         className={cx(orientation === 'vertical' ? 'gap-3' : 'flex-row flex-wrap gap-x-6 gap-y-3', className)}
         {...props}
       />

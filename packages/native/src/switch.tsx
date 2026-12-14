@@ -6,6 +6,7 @@ import { motion } from '@bilursag/solidui-tokens';
 import { cx } from './lib.js';
 import { useField, useFieldInvalid } from './input.js';
 import { useTheme } from './theme.js';
+import { useHint } from './hint.js';
 
 // Track width and height, thumb and pressed-thumb width (px). The thumb sits 3 px from the edge.
 const dims = {
@@ -81,6 +82,7 @@ export function Switch({
   }, [d]);
 
   const slop = Math.max(0, (TARGET - d.h) / 2);
+  const { hintProps, hintNode } = useHint(props.accessibilityHint ?? field?.hint);
 
   // Animated views take plain styles: NativeWind drops the classes of an element
   // whose style array also holds a Reanimated animated style.
@@ -88,7 +90,7 @@ export function Switch({
     <Pressable
       accessibilityRole="switch"
       accessibilityLabel={props.accessibilityLabel ?? field?.label}
-      accessibilityHint={props.accessibilityHint ?? field?.hint}
+      {...hintProps}
       aria-checked={checked}
       aria-disabled={!!disabled}
       aria-invalid={isInvalid || undefined}
@@ -132,6 +134,7 @@ export function Switch({
           ]}
         />
       </Animated.View>
+      {hintNode}
     </Pressable>
   );
 }
