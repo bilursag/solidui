@@ -126,7 +126,7 @@ export interface PaginationProps extends Omit<React.ComponentPropsWithoutRef<'na
   boundaryCount?: number;
   /** Only the arrows and "3 of 20": for narrow spaces. */
   compact?: boolean;
-  /** Items of 36 (sm) or 44 px (md). */
+  /** Items of 36 (sm) or 44 px (md); 32 or 36 on a desktop. */
   size?: PaginationSize;
   disabled?: boolean;
   /** The texts screen readers hear (and compact shows). Translate them here. */

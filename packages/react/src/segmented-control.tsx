@@ -26,7 +26,7 @@ export interface SegmentedControlProps
   onValueChange?: (value: string) => void;
   /** The form field name. Generated when left out. */
   name?: string;
-  /** Track of 36 (sm) or 44 px (md). */
+  /** Track of 36 (sm) or 44 px (md); 32 or 36 on a desktop. */
   size?: SegmentedSize;
   /** pill (default): fully round ends. rounded: rounded corners, like Button's shape="rounded". */
   shape?: SegmentedShape;

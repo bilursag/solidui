@@ -23,7 +23,7 @@ export const radius = {
   pill: 9999,
 } as const;
 
-/** Control heights (px): buttons, inputs, tabs, chips. */
+/** Control heights (px): buttons, inputs, tabs, chips. Touch sizes: React Native, and the web on phones and tablets. */
 export const size = {
   'control-xs': 36,
   'control-sm': 44,
@@ -31,6 +31,19 @@ export const size = {
   'control-lg': 56,
   'control-xl': 64,
 } as const;
+
+/**
+ * Web only: control heights on a desktop (desktopMedia), where a mouse needs no finger-sized
+ * targets and the touch heights read large. Every control steps down together, so a button
+ * next to an input still lines up.
+ */
+export const desktopSize = {
+  'control-xs': 32,
+  'control-sm': 36,
+  'control-md': 40,
+  'control-lg': 44,
+  'control-xl': 48,
+} as const satisfies Record<keyof typeof size, number>;
 
 /** CSS shadows. A shadow is invisible on dark backgrounds, so dark mode adds a 1 px light ring. */
 export const shadows: Record<ColorScheme, { soft: string; raised: string; overlay: string }> = {

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Heart } from 'lucide-react';
 import { Badge, Button, cn } from '@bilursag/solidui-react';
 import {
-  checkContrast, defaultTheme, motion, radius, size, typeScale,
+  checkContrast, defaultTheme, desktopSize, motion, radius, size, typeScale,
   type ColorToken, type Theme, type TypeStyleName,
 } from '@bilursag/solidui-tokens';
 import { CodeBlock } from './code';
@@ -217,6 +217,14 @@ const radiusUse: Record<keyof typeof radius, string> = {
   panel: 'Large panels',
   pill: 'Buttons, badges',
 };
+// Written out in full: Tailwind only generates classes it finds as literal text.
+const heightClass: Record<keyof typeof size, string> = {
+  'control-xs': 'h-control-xs',
+  'control-sm': 'h-control-sm',
+  'control-md': 'h-control-md',
+  'control-lg': 'h-control-lg',
+  'control-xl': 'h-control-xl',
+};
 const sizeUse: Record<keyof typeof size, string> = {
   'control-xs': 'Button xs, chips',
   'control-sm': 'Button sm, input sm',
@@ -231,7 +239,7 @@ export function ShapeSection() {
       id="shape"
       eyebrow="Foundations"
       title="Radii and heights"
-      description="Generous corners and tall, touch-friendly controls. A pill is half the control height."
+      description="Generous corners and touch-friendly controls that step down on a desktop. A pill is half the control height."
     >
       <Subsection title="Radii" description="Classes rounded-item, rounded-row, rounded-card…">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
@@ -246,12 +254,15 @@ export function ShapeSection() {
           ))}
         </div>
       </Subsection>
-      <Subsection title="Control heights" description="Classes h-control-md, size-control-sm… (on native too).">
+      <Subsection
+        title="Control heights"
+        description="Classes h-control-md, size-control-sm… (on native too). Touch heights on phones, tablets and React Native; a step lower on a desktop, where a mouse needs smaller targets. Every control steps down together."
+      >
         <div className="flex flex-wrap items-end gap-4">
           {(Object.keys(size) as (keyof typeof size)[]).map((k) => (
             <div key={k} className="flex flex-col items-start gap-2">
-              <div className="flex w-36 items-center justify-center rounded-pill bg-brand text-label font-semibold text-on-brand" style={{ height: size[k] }}>
-                {size[k]} px
+              <div className={`flex w-36 items-center justify-center rounded-pill bg-brand text-label font-semibold text-on-brand ${heightClass[k]}`}>
+                {size[k]} px · {desktopSize[k]} desktop
               </div>
               <div className="flex flex-col px-0.5">
                 <span className="font-mono text-caption font-semibold text-ink">{k}</span>

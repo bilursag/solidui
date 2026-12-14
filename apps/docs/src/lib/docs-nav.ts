@@ -56,7 +56,7 @@ export const docsNav: DocsGroup[] = [
         slug: 'shape',
         label: 'Radii and heights',
         title: 'Radii and control heights',
-        description: 'Corner radius and control height tokens in SolidUI: generous corners and tall, touch-friendly controls.',
+        description: 'Corner radius and control height tokens in SolidUI: generous corners and touch-friendly controls that step down on a desktop.',
       },
       {
         slug: 'elevation',

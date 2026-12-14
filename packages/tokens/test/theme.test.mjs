@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  DEFAULT_BRAND, DEFAULT_BRAND_DARK, checkContrast, contrast, createTheme, defaultTheme, desktopMedia, mix, nativeVars, themeToCss, themeVars,
+  DEFAULT_BRAND, DEFAULT_BRAND_DARK, checkContrast, contrast, createTheme, defaultTheme, desktopMedia, desktopSize, mix, nativeVars, size, themeToCss, themeVars,
   typeScale, webCss,
 } from '../dist/index.js';
 
@@ -101,4 +101,19 @@ test('the web type scale steps down on a desktop and keeps the touch sizes elsew
       assert.doesNotMatch(desktop.split('@media')[0], rule, name);
     }
   }
+});
+
+test('control heights step down on a desktop, together', () => {
+  const css = webCss();
+  const [base, desktop] = css.split(`@media ${desktopMedia}`);
+  for (const [name, px] of Object.entries(size)) {
+    assert.match(base, new RegExp(`--sui-${name}: ${px}px;`), name);
+    assert.match(css, new RegExp(`--spacing-${name}: var\\(--sui-${name}\\);`), name);
+    const step = Number(desktop.split('@media')[0].match(new RegExp(`--sui-${name}: (\\d+)px;`))?.[1]);
+    assert.equal(step, desktopSize[name], name);
+    assert.ok(step < px, `${name} gets smaller`);
+  }
+  // Still in order, so sm < md < lg on a desktop too.
+  const steps = Object.values(desktopSize);
+  assert.deepEqual([...steps].sort((a, b) => a - b), steps);
 });

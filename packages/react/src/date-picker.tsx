@@ -32,7 +32,7 @@ interface DatePickerBaseProps {
   /** Open state (controlled). Pair it with `onOpenChange`. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** 44, 52 (default) or 56 px tall, like Input and Select. */
+  /** 44, 52 (default) or 56 px tall, like Input and Select; 36, 40 or 44 on a desktop. */
   size?: keyof typeof heights;
   /** Red ring. Inside <Field error> it turns on by itself. */
   invalid?: boolean;

@@ -56,7 +56,7 @@ export const Tabs = React.forwardRef<React.ComponentRef<typeof TabsPrimitive.Roo
 Tabs.displayName = 'Tabs';
 
 export interface TabsListProps extends React.ComponentPropsWithoutRef<typeof TabsPrimitive.List> {
-  /** Track of 36 (sm) or 44 px (md). */
+  /** Track of 36 (sm) or 44 px (md); 32 or 36 on a desktop. */
   size?: SegmentedSize;
   /** pill (default): fully round ends. rounded: rounded corners, like Button's shape="rounded". */
   shape?: SegmentedShape;
