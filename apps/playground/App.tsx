@@ -25,6 +25,7 @@ import {
   Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
   Pagination,
   Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow, type TableSort,
+  DatePicker, type DateRange,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -62,6 +63,8 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [resultsPage, setResultsPage] = useState(6);
   const [totalSort, setTotalSort] = useState<TableSort>('descending');
   const [openOrder, setOpenOrder] = useState('#1044');
+  const [delivery, setDelivery] = useState<Date>();
+  const [trip, setTrip] = useState<DateRange>();
   const [palette, setPalette] = useState(false);
   const { colors } = useTheme();
   const run = (what: string) => {
@@ -269,6 +272,28 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>DatePicker</CardTitle>
+            <CardDescription>The calendar opens in a bottom sheet; days give on the spring with a haptic.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Field label="Delivery date" hint="From today on.">
+              <DatePicker value={delivery} onValueChange={setDelivery} min={new Date()} />
+            </Field>
+            <Field label="Fechas del viaje">
+              <DatePicker
+                mode="range"
+                locale="es-CL"
+                placeholder="Elige las fechas"
+                value={trip}
+                onValueChange={setTrip}
+                labels={{ previousMonth: 'Mes anterior', nextMonth: 'Mes siguiente', today: 'hoy', dialog: 'Elige las fechas' }}
+              />
+            </Field>
           </CardContent>
         </Card>
 

@@ -103,6 +103,7 @@ export const docsNav: DocsGroup[] = [
       component('breadcrumb', 'Breadcrumb', 'Where the current page sits in the site: a nav with an ordered list of links, the current page marked, and the middle of a long trail folded into a menu.'),
       component('pagination', 'Pagination', 'Moves through pages of results: arrows, page numbers and ellipses that keep the same width, or a compact “3 of 20”. Works with your router’s Link.'),
       component('table', 'Table', 'Rows and columns of data in a real table: sortable heads, selectable rows, amounts lined up at the end, totals, and an empty state. Scrolls sideways when wide.'),
+      component('date-picker', 'DatePicker', 'A field that opens a calendar to pick a day or a range, in the locale’s words and week. Calendar on its own, too. Keyboard-ready, no date library.'),
       component('command', 'Command', 'A search field over a list of places and actions, filtered as you type and run with the arrow keys and Enter. In a dialog, it is the ⌘K palette.'),
       component('kbd', 'Kbd', 'Keyboard keys and shortcuts as hints: mod+k becomes ⌘ K on a Mac and Ctrl K elsewhere. useShortcut binds them.'),
       component('alert', 'Alert', 'A message that stays in the page: info, success, warning or danger, with a title, a description, actions and an optional close button.'),
