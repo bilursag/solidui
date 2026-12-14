@@ -274,8 +274,8 @@ export function DialogContent({
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.fill}>
           <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim }, scrimStyle]}>
             <Pressable
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
+              aria-hidden
+              tabIndex={-1}
               style={styles.fill}
               onPress={dismissible ? () => setOpen(false) : undefined}
             />
@@ -283,7 +283,7 @@ export function DialogContent({
           {isSide ? (
             <View pointerEvents="box-none" style={[styles.fill, placement === 'left' ? styles.left : styles.right]}>
               <Animated.View
-                accessibilityViewIsModal
+                aria-modal
                 {...sidePan.panHandlers}
                 style={[
                   styles.drawer,
@@ -308,7 +308,7 @@ export function DialogContent({
           ) : isSheet ? (
             <View pointerEvents="box-none" style={[styles.fill, styles.bottom]}>
               <Animated.View
-                accessibilityViewIsModal
+                aria-modal
                 onLayout={(e) => {
                   const h = e.nativeEvent.layout.height;
                   if (!sheetH) drag.value = h;
@@ -336,7 +336,7 @@ export function DialogContent({
           ) : (
             <View pointerEvents="box-none" style={[styles.fill, styles.center]}>
               <Animated.View
-                accessibilityViewIsModal
+                aria-modal
                 style={[
                   styles.window,
                   { maxWidth: widths[size], backgroundColor: colors.surface, boxShadow: shadows.overlay },

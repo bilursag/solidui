@@ -24,7 +24,7 @@ export interface SkeletonProps extends ViewProps {
 /**
  * A gray placeholder in the shape of content that's still loading. Size it with
  * classes (h-4 w-40, size-10). It pulses softly, holds still under Reduce Motion,
- * and is hidden from screen readers: set accessibilityState={{ busy: true }} on the
+ * and is hidden from screen readers: set aria-busy on the
  * region that's loading instead.
  */
 export function Skeleton({ shape = 'rounded', className, children, ...props }: SkeletonProps) {

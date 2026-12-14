@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Pressable, View, type PressableProps, type ViewProps } from 'react-native';
-import { cx } from './lib.js';
+import { currentPageProps, cx } from './lib.js';
 import { Text } from './text.js';
 import { useTheme } from './theme.js';
 import type { IconComponent } from './button.js';
@@ -59,8 +59,7 @@ export function BreadcrumbPage({ children, className }: { children: string; clas
   return (
     <View
       accessible
-      accessibilityState={{ selected: true }}
-      aria-selected
+      {...currentPageProps(true)}
       className={cx('max-w-64 flex-shrink rounded-pill px-1.5 py-1', className)}
     >
       <Text variant="body-sm" weight="semibold" numberOfLines={1}>

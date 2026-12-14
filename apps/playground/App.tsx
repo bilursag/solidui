@@ -98,7 +98,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
               <Pressable
                 key={b}
                 accessibilityLabel={`Brand ${b}`}
-                accessibilityState={{ selected: b === brand }}
+                aria-selected={b === brand}
                 onPress={() => onBrand(b)}
                 className={cx('h-8 w-8 rounded-pill border-2', b === brand ? 'border-ink' : 'border-transparent')}
                 style={{ backgroundColor: b }}
@@ -699,7 +699,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
               <Spinner size="lg" color={colors['brand-ink']} />
               <Button size="sm" loading>Pay</Button>
             </View>
-            <View className="flex-row items-center gap-3" accessibilityState={{ busy: true }}>
+            <View className="flex-row items-center gap-3" aria-busy>
               <Skeleton shape="circle" className="size-10" />
               <SkeletonText lines={2} className="flex-1" />
             </View>

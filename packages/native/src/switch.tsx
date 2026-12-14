@@ -89,7 +89,8 @@ export function Switch({
       accessibilityRole="switch"
       accessibilityLabel={props.accessibilityLabel ?? field?.label}
       accessibilityHint={props.accessibilityHint ?? field?.hint}
-      accessibilityState={{ checked, disabled: !!disabled }}
+      aria-checked={checked}
+      aria-disabled={!!disabled}
       aria-invalid={isInvalid || undefined}
       disabled={disabled}
       hitSlop={{ top: slop, bottom: slop, left: 4, right: 4 }}

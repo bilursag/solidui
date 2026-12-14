@@ -235,7 +235,7 @@ function ToastView({
     >
       <Animated.View
         {...pan.panHandlers}
-        accessibilityLiveRegion={variant === 'danger' ? 'assertive' : 'polite'}
+        aria-live={variant === 'danger' ? 'assertive' : 'polite'}
         onTouchStart={() => clearTimeout(timer.current)}
         onTouchEnd={start}
         style={[styles.toast, { backgroundColor: colors.surface, boxShadow: shadows.overlay }, swipeStyle]}

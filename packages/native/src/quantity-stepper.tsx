@@ -36,6 +36,10 @@ export interface QuantityStepperProps extends Omit<ViewProps, 'children'> {
   disabled?: boolean;
   /** Name read by screen readers for the whole control: the surrounding Field's label, else "Quantity". */
   accessibilityLabel?: string;
+  /** Name of the − button on the web (“Decrease” by default). */
+  decrementLabel?: string;
+  /** Name of the + button on the web (“Increase” by default). */
+  incrementLabel?: string;
   /** Replaces the − icon. */
   decrementIcon?: IconComponent;
   /** Replaces the + icon. */
@@ -52,7 +56,9 @@ const buttonSize = { sm: 'icon-sm', md: 'icon' } as const;
  * − value + control. The number rolls up when it grows and down when it
  * shrinks. At a limit the button looks disabled but still answers: the number
  * gives a short shake with a warning buzz, so it is clear why it does not change.
- * Screen readers get one "adjustable" element (swipe up/down to change it).
+ * Screen readers get one "adjustable" element (swipe up/down to change it). On the
+ * web, as in @bilursag/solidui-react, it is a named group of two labelled buttons
+ * and a number that is announced when it changes.
  * Every motion turns instant with the system's Reduce Motion setting.
  */
 export function QuantityStepper({
@@ -66,6 +72,8 @@ export function QuantityStepper({
   variant = 'secondary',
   disabled = false,
   accessibilityLabel,
+  decrementLabel = 'Decrease',
+  incrementLabel = 'Increase',
   decrementIcon = MinusIcon,
   incrementIcon = PlusIcon,
   haptics = true,
@@ -128,17 +136,21 @@ export function QuantityStepper({
 
   return (
     <View
-      accessible
-      accessibilityRole="adjustable"
       accessibilityLabel={accessibilityLabel ?? field?.label ?? 'Quantity'}
       accessibilityHint={props.accessibilityHint ?? field?.hint}
-      accessibilityState={{ disabled }}
-      aria-valuemin={Number.isFinite(min) ? min : undefined}
-      aria-valuemax={Number.isFinite(max) ? max : undefined}
-      aria-valuenow={value}
-      aria-valuetext={String(value)}
-      accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-      onAccessibilityAction={onAccessibilityAction}
+      aria-disabled={disabled}
+      {...(isWeb
+        ? { role: 'group' as const }
+        : {
+            accessible: true,
+            accessibilityRole: 'adjustable' as const,
+            'aria-valuemin': Number.isFinite(min) ? min : undefined,
+            'aria-valuemax': Number.isFinite(max) ? max : undefined,
+            'aria-valuenow': value,
+            'aria-valuetext': String(value),
+            accessibilityActions: [{ name: 'increment' }, { name: 'decrement' }],
+            onAccessibilityAction,
+          })}
       className={className}
       style={[styles.row, style]}
       {...props}
@@ -151,9 +163,10 @@ export function QuantityStepper({
         disabled={disabled}
         className={atMin && !disabled ? 'opacity-45' : undefined}
         onPress={() => change(-1)}
-        importantForAccessibility="no-hide-descendants"
+        {...(isWeb ? { accessibilityLabel: decrementLabel } : { 'aria-hidden': true })}
       />
       <Animated.View
+        aria-live={isWeb ? 'polite' : undefined}
         style={[
           styles.number,
           { height: type.lineHeight, minWidth: (digits + 0.5) * type.size * 0.62, opacity: disabled ? 0.45 : 1 },
@@ -176,7 +189,7 @@ export function QuantityStepper({
         disabled={disabled}
         className={atMax && !disabled ? 'opacity-45' : undefined}
         onPress={() => change(1)}
-        importantForAccessibility="no-hide-descendants"
+        {...(isWeb ? { accessibilityLabel: incrementLabel } : { 'aria-hidden': true })}
       />
     </View>
   );

@@ -78,7 +78,7 @@ export function Alert({ variant = 'default', icon: Icon, onDismiss, dismissLabel
   return (
     <View
       role={danger ? 'alert' : undefined}
-      accessibilityLiveRegion={danger ? 'assertive' : 'polite'}
+      aria-live={danger ? 'assertive' : 'polite'}
       className={cx('w-full flex-row gap-3 rounded-row p-4', look.bg, onDismiss && 'pr-12', className)}
       {...props}
     >

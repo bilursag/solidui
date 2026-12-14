@@ -47,7 +47,7 @@ export function Spinner({ size = 'md', color, label = 'Loading', style, classNam
   const a11y =
     label === null
       ? ({ accessible: false, 'aria-hidden': true } as const)
-      : ({ accessible: true, accessibilityRole: 'progressbar', accessibilityLabel: label, accessibilityState: { busy: true } } as const);
+      : ({ accessible: true, accessibilityRole: 'progressbar', accessibilityLabel: label, 'aria-busy': true } as const);
   // Animated.View takes no className (NativeWind skips animated components): the class goes on the outer View.
   return (
     <View className={className} style={[{ width: px, height: px }, style]} {...a11y} {...props}>

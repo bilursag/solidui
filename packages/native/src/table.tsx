@@ -182,7 +182,7 @@ export function TableRow({ selected, onPress, className, children, ...props }: T
   ));
   if (!onPress) {
     return (
-      <View role="row" accessibilityState={selected ? { selected } : undefined} className={classes}>
+      <View role="row" aria-selected={selected || undefined} className={classes}>
         {cells}
       </View>
     );
@@ -190,7 +190,6 @@ export function TableRow({ selected, onPress, className, children, ...props }: T
   return (
     <Pressable
       role="row"
-      accessibilityState={{ selected: !!selected }}
       aria-selected={!!selected}
       onPress={(e) => {
         if (haptics) Haptics.selectionAsync().catch(() => {});
