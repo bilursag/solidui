@@ -46,7 +46,7 @@
   "page": "input",
   "anchor": "input-prop-size",
   "title": "size",
-  "text": "Height: 44 · 52 · 56 px."
+  "text": "Height: 44 · 52 · 56 px on touch, 36 · 40 · 44 on a desktop."
  },
  {
   "kind": "prop",
@@ -536,7 +536,7 @@
   "page": "segmented-control",
   "anchor": "segmented-control-prop-size",
   "title": "size",
-  "text": "Track of 36 or 44 px."
+  "text": "Track of 36 or 44 px (32 or 36 on a desktop)."
  },
  {
   "kind": "prop",
@@ -662,7 +662,7 @@
   "page": "select",
   "anchor": "select-prop-size",
   "title": "size",
-  "text": "On <SelectTrigger>: 44, 52 or 56 px tall, like Input."
+  "text": "On <SelectTrigger>: 44, 52 or 56 px tall (36, 40 or 44 on a desktop), like Input."
  },
  {
   "kind": "prop",
@@ -816,7 +816,7 @@
   "page": "nav-item",
   "anchor": "nav-item-prop-size",
   "title": "size",
-  "text": "36 px for a navbar, or at least 44 px for a sidebar or a menu."
+  "text": "36 px for a navbar (32 on a desktop), or at least 44 px for a sidebar or a menu."
  },
  {
   "kind": "prop",
@@ -1376,7 +1376,7 @@
   "page": "pagination",
   "anchor": "pagination-prop-size",
   "title": "size",
-  "text": "Items of 36 or 44 px."
+  "text": "Items of 36 or 44 px (32 or 36 on a desktop)."
  },
  {
   "kind": "prop",
@@ -1747,7 +1747,7 @@
   "page": "shape",
   "anchor": "control-heights",
   "title": "Control heights",
-  "text": "Classes h-control-md, size-control-sm… (on native too)."
+  "text": "Classes h-control-md, size-control-sm… (on native too). Touch heights on phones, tablets and React Native; a step lower on a desktop, where a mouse needs smaller targets. Every control steps down together."
  },
  {
   "kind": "heading",

@@ -4,7 +4,7 @@
  * - Native (NativeWind / Tailwind v3): "r g b" variables + a Tailwind preset.
  */
 import { isHex, rgbChannels } from './color.js';
-import { desktopMedia, font, motion, radius, size, typeScale, type ColorScheme } from './scales.js';
+import { desktopMedia, desktopSize, font, motion, radius, size, typeScale, type ColorScheme } from './scales.js';
 import { colorNames, defaultTheme, type Theme } from './theme.js';
 
 export const CSS_PREFIX = '--sui-';
@@ -67,6 +67,13 @@ function typeVars(which: 'touch' | 'desktop', indent = '  ') {
     .join('\n');
 }
 
+/** Control heights as variables: the touch heights, or the desktop ones. The h-control-* utilities read them. */
+function sizeVars(which: 'touch' | 'desktop', indent = '  ') {
+  return Object.entries(which === 'touch' ? size : desktopSize)
+    .map(([k, v]) => `${indent}${CSS_PREFIX}${k}: ${v}px;`)
+    .join('\n');
+}
+
 /** The complete Tailwind v4 stylesheet: theme variables + @theme + utilities. */
 export function webCss(theme: Theme = defaultTheme) {
   return `${themeToCss(theme).replace(
@@ -81,12 +88,14 @@ export function webCss(theme: Theme = defaultTheme) {
   ${CSS_PREFIX}press-pill: ${motion.pressScale.pill};
   ${CSS_PREFIX}press-icon: ${motion.pressScale.icon};
 ${typeVars('touch')}
+${sizeVars('touch')}
 `,
   )}
-/* A step smaller on a desktop: a wide screen with a mouse or a trackpad. */
+/* A step smaller on a desktop, text and control heights: a wide screen with a mouse or a trackpad. */
 @media ${desktopMedia} {
   :root {
 ${typeVars('desktop', '    ')}
+${sizeVars('desktop', '    ')}
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -96,7 +105,7 @@ ${typeVars('desktop', '    ')}
 @theme inline {
 ${colorNames.map((n) => `  --color-${n}: var(${CSS_PREFIX}${n});`).join('\n')}
 ${Object.entries(radius).map(([k, v]) => `  --radius-${k}: ${v}px;`).join('\n')}
-${Object.entries(size).map(([k, v]) => `  --spacing-${k}: ${v}px;`).join('\n')}
+${Object.keys(size).map((k) => `  --spacing-${k}: var(${CSS_PREFIX}${k});`).join('\n')}
   --shadow-soft: var(${CSS_PREFIX}shadow-soft);
   --shadow-raised: var(${CSS_PREFIX}shadow-raised);
   --shadow-overlay: var(${CSS_PREFIX}shadow-overlay);

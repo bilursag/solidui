@@ -44,7 +44,7 @@ const Chevron = ({ className }: { className?: string }) => (
 );
 
 export interface SelectTriggerProps extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> {
-  /** 44, 52 (default) or 56 px tall, like Input. */
+  /** 44, 52 (default) or 56 px tall, like Input; 36, 40 or 44 on a desktop. */
   size?: keyof typeof heights;
   /** Red ring. Inside <Field error> it turns on by itself. */
   invalid?: boolean;

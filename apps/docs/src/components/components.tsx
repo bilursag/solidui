@@ -52,7 +52,7 @@ export function ButtonSection() {
           <Button variant="destructive"><Trash2 /> Delete</Button>
           <Button variant="link">Link</Button>
         </DemoRow>
-        <DemoRow label="Sizes (36 · 44 · 52 · 56 px)">
+        <DemoRow label="Sizes (36 · 44 · 52 · 56 px on touch, 32 · 36 · 40 · 44 on a desktop)">
           <Button size="xs">xs</Button>
           <Button size="sm">sm</Button>
           <Button size="md">md</Button>
@@ -165,7 +165,7 @@ export function InputSection() {
       </Showcase>
       <PropsTable
         rows={[
-          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Height: 44 · 52 · 56 px.' },
+          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Height: 44 · 52 · 56 px on touch, 36 · 40 · 44 on a desktop.' },
           { name: 'leading / trailing', type: 'ReactNode', description: 'An icon or small button at the start or end (show password, for instance).' },
           { name: 'invalid', type: 'boolean', description: 'Error ring. Inside <Field error> it turns on by itself.' },
           { name: 'className', type: 'string', description: 'Goes to the wrapper; the <input> inherits its typography (font-mono, uppercase…).' },
@@ -1145,7 +1145,7 @@ export function SegmentedControlSection() {
             <SegmentedControlItem value="year">Year</SegmentedControlItem>
           </SegmentedControl>
         </DemoRow>
-        <DemoRow label="Small (36 px) · with icons · icon only">
+        <DemoRow label="Small (36 px, 32 on a desktop) · with icons · icon only">
           <SegmentedControl size="sm" defaultValue="list" aria-label="Layout">
             <SegmentedControlItem value="list"><List /> List</SegmentedControlItem>
             <SegmentedControlItem value="grid"><LayoutGrid /> Grid</SegmentedControlItem>
@@ -1178,7 +1178,7 @@ export function SegmentedControlSection() {
         rows={[
           { name: 'value / defaultValue', type: 'string', default: '—', description: "Controlled or uncontrolled choice (an item's value)." },
           { name: 'onValueChange', type: '(value: string) => void', default: '—', description: 'Called with the new value on each change.' },
-          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Track of 36 or 44 px.' },
+          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Track of 36 or 44 px (32 or 36 on a desktop).' },
           { name: 'shape', type: "'pill' | 'rounded'", default: "'pill'", description: "Like Button's shape. With rounded, the segments' corners stay concentric with the track's." },
           { name: 'block', type: 'boolean', default: 'false', description: 'Takes the full available width.' },
           { name: 'name', type: 'string', default: 'generated', description: 'The form field name.' },
@@ -1532,7 +1532,7 @@ export function SelectSection() {
           { name: 'value / defaultValue', type: 'string', default: '—', description: "On <Select>: controlled or uncontrolled choice (an item's value)." },
           { name: 'onValueChange', type: '(value: string) => void', default: '—', description: 'On <Select>: called with the new value.' },
           { name: 'name / required / disabled', type: 'string / boolean', default: '—', description: 'On <Select>: for forms (a hidden native select carries the value).' },
-          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'On <SelectTrigger>: 44, 52 or 56 px tall, like Input.' },
+          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'On <SelectTrigger>: 44, 52 or 56 px tall (36, 40 or 44 on a desktop), like Input.' },
           { name: 'invalid / leading', type: 'boolean / ReactNode', default: '—', description: 'On <SelectTrigger>: red ring (on by itself inside <Field error>) and an icon before the value.' },
           { name: 'placeholder', type: 'ReactNode', default: '—', description: 'On <SelectValue>: shown while nothing is chosen.' },
           { name: 'position', type: "'popper' | 'item-aligned'", default: "'popper'", description: 'On <SelectContent>: a list under the trigger, or over it with the chosen option on top (as on macOS).' },
@@ -1845,7 +1845,7 @@ export function NavItemSection() {
           { name: 'active', type: 'boolean', default: 'false', description: 'The current page: gray fill, semibold and aria-current="page".' },
           { name: 'leading', type: 'ReactNode', default: '—', description: 'An icon before the label. Gray until hovered, ink when active. On React Native: icon, as a component.' },
           { name: 'badge', type: 'ReactNode', default: '—', description: 'A count or short text on the right. A number or string becomes a small pill on the brand tint; an element (a Badge) is shown as is.' },
-          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: '36 px for a navbar, or at least 44 px for a sidebar or a menu.' },
+          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: '36 px for a navbar (32 on a desktop), or at least 44 px for a sidebar or a menu.' },
           { name: 'shape', type: "'rounded' | 'pill'", default: "'rounded'", description: 'Corners of 10 px, or fully round ends.' },
           { name: 'disabled', type: 'boolean', default: 'false', description: 'Dimmed, not clickable and out of the Tab order (aria-disabled).' },
           { name: 'asChild', type: 'boolean', default: 'false', description: 'Renders the child (a router Link) with the item’s styles, icon and badge.' },
@@ -2986,7 +2986,7 @@ export function PaginationSection() {
           { name: 'getHref', type: '(page: number) => string', default: '—', description: 'Makes the pages plain links (<a href>) instead of buttons.' },
           { name: 'siblingCount / boundaryCount', type: 'number', default: '1 / 1', description: 'Pages shown on each side of the current one, and always shown at each end.' },
           { name: 'compact', type: 'boolean', default: 'false', description: 'Only the arrows and “3 of 20” (a polite live region), for narrow spaces.' },
-          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Items of 36 or 44 px.' },
+          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Items of 36 or 44 px (32 or 36 on a desktop).' },
           { name: 'disabled', type: 'boolean', default: 'false', description: 'Turns every page and arrow off.' },
           { name: 'labels', type: 'Partial<PaginationLabels>', default: 'English', description: 'nav, previous, next, page(p) and status(page, count): what screen readers hear. Translate them here.' },
           { name: 'isActive / asChild', type: 'boolean', default: 'false', description: 'On <PaginationLink>: the current page, and your router’s Link as the element. Previous and Next take asChild and label too.' },
