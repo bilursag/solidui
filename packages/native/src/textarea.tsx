@@ -4,6 +4,7 @@ import { typeScale } from '@bilursag/solidui-tokens';
 import { cx } from './lib.js';
 import { useField, useFieldInvalid, type InputRef } from './input.js';
 import { useTheme } from './theme.js';
+import { useHint } from './hint.js';
 
 // Vertical padding (py-3) and the always-there 2 px border, added to the lines' height.
 const CHROME = 12 * 2 + 2 * 2;
@@ -35,36 +36,40 @@ export const Textarea: React.ForwardRefExoticComponent<TextareaProps & React.Ref
   const { colors, shadows } = useTheme();
   const [focused, setFocused] = React.useState(false);
   const isInvalid = useFieldInvalid(invalid);
+  const { hintProps, hintNode } = useHint(props.accessibilityHint ?? field?.hint);
   return (
-    <TextInput
-      ref={ref}
-      multiline
-      editable={editable}
-      textAlignVertical="top"
-      accessibilityLabel={props.accessibilityLabel ?? field?.label}
-      accessibilityHint={props.accessibilityHint ?? field?.hint}
-      aria-invalid={isInvalid || undefined}
-      placeholderTextColor={colors['ink-3']}
-      selectionColor={colors.brand}
-      className={cx(
-        'rounded-row border-2 px-4 py-3 font-rounded-medium text-ink',
-        focused ? 'bg-surface' : 'bg-fill',
-        isInvalid ? 'border-danger' : focused ? 'border-focus' : 'border-transparent',
-        !editable && 'opacity-45',
-        className,
-      )}
-      style={[
-        {
-          fontSize: typeScale.body.size,
-          minHeight: rows * LINE + CHROME,
-          maxHeight: maxRows ? maxRows * LINE + CHROME : undefined,
-        },
-        focused && { boxShadow: shadows.raised },
-        style,
-      ]}
-      onFocus={(e) => { setFocused(true); onFocus?.(e); }}
-      onBlur={(e) => { setFocused(false); onBlur?.(e); }}
-      {...props}
-    />
+    <>
+      <TextInput
+        ref={ref}
+        multiline
+        editable={editable}
+        textAlignVertical="top"
+        accessibilityLabel={props.accessibilityLabel ?? field?.label}
+        {...hintProps}
+        aria-invalid={isInvalid || undefined}
+        placeholderTextColor={colors['ink-3']}
+        selectionColor={colors.brand}
+        className={cx(
+          'rounded-row border-2 px-4 py-3 font-rounded-medium text-ink',
+          focused ? 'bg-surface' : 'bg-fill',
+          isInvalid ? 'border-danger' : focused ? 'border-focus' : 'border-transparent',
+          !editable && 'opacity-45',
+          className,
+        )}
+        style={[
+          {
+            fontSize: typeScale.body.size,
+            minHeight: rows * LINE + CHROME,
+            maxHeight: maxRows ? maxRows * LINE + CHROME : undefined,
+          },
+          focused && { boxShadow: shadows.raised },
+          style,
+        ]}
+        onFocus={(e) => { setFocused(true); onFocus?.(e); }}
+        onBlur={(e) => { setFocused(false); onBlur?.(e); }}
+        {...props}
+      />
+      {hintNode}
+    </>
   );
 });

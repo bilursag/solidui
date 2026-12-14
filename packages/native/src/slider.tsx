@@ -6,6 +6,7 @@ import { cx } from './lib.js';
 import { useField } from './input.js';
 import { useTheme } from './theme.js';
 import { useSpringFlag } from './control.js';
+import { useHint } from './hint.js';
 
 const sizes = {
   sm: { root: 'h-9', track: 'h-1', thumb: 18 },
@@ -253,6 +254,7 @@ function Thumb({
   onAction: (e: AccessibilityActionEvent) => void;
 }) {
   const { shadows } = useTheme();
+  const { hintProps, hintNode } = useHint(hint);
   const grow = useSpringFlag(pressed);
   const knob = useAnimatedStyle(() => ({
     transform: [{ scale: 1 + grow.value * 0.25 }],
@@ -262,7 +264,7 @@ function Thumb({
       accessible
       accessibilityRole="adjustable"
       accessibilityLabel={label}
-      accessibilityHint={hint}
+      {...hintProps}
       aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={value}
@@ -306,6 +308,7 @@ function Thumb({
           </View>
         </View>
       )}
+      {hintNode}
     </View>
   );
 }

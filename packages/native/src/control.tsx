@@ -7,6 +7,7 @@ import { cx } from './lib.js';
 import { useField, useFieldInvalid } from './input.js';
 import { Text } from './text.js';
 import { useTheme } from './theme.js';
+import { useHint } from './hint.js';
 
 /** Box, checkmark and radio dot sizes (px). */
 export const controlDims = {
@@ -96,13 +97,14 @@ export function ControlRow({
   );
 
   const slop = label ? 0 : Math.max(0, (TARGET - d.box) / 2);
+  const { hintProps, hintNode } = useHint(props.accessibilityHint ?? description ?? (kind === 'checkbox' ? field?.hint : undefined));
 
   return (
     <Pressable
       accessibilityRole={kind}
       // In a <Field>, a lone checkbox takes the field's label; radios leave it to their group.
       accessibilityLabel={props.accessibilityLabel ?? label ?? (kind === 'checkbox' ? field?.label : undefined)}
-      accessibilityHint={props.accessibilityHint ?? description ?? (kind === 'checkbox' ? field?.hint : undefined)}
+      {...hintProps}
       aria-checked={checked}
       aria-disabled={!!disabled}
       aria-invalid={isInvalid || undefined}
@@ -146,6 +148,7 @@ export function ControlRow({
           {description ? <Text variant="caption" tone="ink-2">{description}</Text> : null}
         </View>
       ) : null}
+      {hintNode}
     </Pressable>
   );
 }

@@ -5,6 +5,7 @@ import { cx } from './lib.js';
 import { Text } from './text.js';
 import { useTheme } from './theme.js';
 import type { IconComponent } from './button.js';
+import { useHint } from './hint.js';
 
 type FieldCtx = { label?: string; hint?: string; invalid: boolean };
 const FieldContext = React.createContext<FieldCtx | null>(null);
@@ -52,6 +53,7 @@ export const Input: React.ForwardRefExoticComponent<InputProps & React.RefAttrib
   const { colors, shadows } = useTheme();
   const [focused, setFocused] = React.useState(false);
   const isInvalid = useFieldInvalid(invalid);
+  const { hintProps, hintNode } = useHint(props.accessibilityHint ?? field?.hint);
   return (
     <View
       className={cx(
@@ -69,7 +71,7 @@ export const Input: React.ForwardRefExoticComponent<InputProps & React.RefAttrib
         ref={ref}
         editable={editable}
         accessibilityLabel={props.accessibilityLabel ?? field?.label}
-        accessibilityHint={props.accessibilityHint ?? field?.hint}
+        {...hintProps}
         aria-invalid={isInvalid || undefined}
         placeholderTextColor={colors['ink-3']}
         selectionColor={colors.brand}
@@ -81,6 +83,7 @@ export const Input: React.ForwardRefExoticComponent<InputProps & React.RefAttrib
         {...props}
       />
       {trailing}
+      {hintNode}
     </View>
   );
 });

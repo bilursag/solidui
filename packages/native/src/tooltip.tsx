@@ -5,6 +5,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { motion } from '@bilursag/solidui-tokens';
 import { ThemeProvider, useTheme } from './theme.js';
+import { useHint } from './hint.js';
 
 type Rect = { x: number; y: number; width: number; height: number };
 type TooltipCtx = {
@@ -12,7 +13,7 @@ type TooltipCtx = {
   setOpen: (open: boolean) => void;
   anchor: Rect | null;
   setAnchor: (rect: Rect) => void;
-  /** The content as text, for the trigger's accessibilityHint. */
+  /** The content as text, for the trigger's accessibilityHint (its description on the web). */
   label?: string;
   setLabel: (label: string | undefined) => void;
   haptics: boolean;
@@ -66,7 +67,11 @@ export function Tooltip({ open: openProp, defaultOpen = false, onOpenChange, hap
   return <TooltipContext.Provider value={ctx}>{children}</TooltipContext.Provider>;
 }
 
-type LongPressable = React.ReactElement<{ onLongPress?: (...args: unknown[]) => void; accessibilityHint?: string }>;
+type LongPressable = React.ReactElement<{
+  onLongPress?: (...args: unknown[]) => void;
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
+}>;
 
 export interface TooltipTriggerProps {
   /** One pressable element (a Button, a NavItem…): a long press on it shows the tooltip. Its onPress keeps working. */
@@ -79,6 +84,10 @@ export interface TooltipTriggerProps {
 export function TooltipTrigger({ children }: TooltipTriggerProps) {
   const { setOpen, setAnchor, label, haptics } = useTooltip('TooltipTrigger');
   const ref = React.useRef<React.ComponentRef<typeof View>>(null);
+  // A tooltip that repeats the button's name (an icon button's label) adds nothing to read out.
+  const { hintProps, hintNode } = useHint(
+    children.props.accessibilityHint ?? (label === children.props.accessibilityLabel ? undefined : label),
+  );
   const child = React.cloneElement(children, {
     onLongPress: (...args: unknown[]) => {
       children.props.onLongPress?.(...args);
@@ -88,12 +97,13 @@ export function TooltipTrigger({ children }: TooltipTriggerProps) {
         if (haptics) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
       });
     },
-    accessibilityHint: children.props.accessibilityHint ?? label,
+    ...hintProps,
   });
   // A plain View to measure: the child may be a component without a ref.
   return (
     <View ref={ref} collapsable={false}>
       {child}
+      {hintNode}
     </View>
   );
 }

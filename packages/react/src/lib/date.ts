@@ -50,18 +50,59 @@ export function toISODate(date: Date) {
   return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
 }
 
-/** The first day of the week for a locale: 0 = Sunday … 6 = Saturday. Monday where it can't tell. */
+/*
+ * Where the week doesn't start on Monday, from CLDR (generated with Node's Intl): regions
+ * in capitals, and languages in lowercase for a locale without a region ("en" is the US).
+ * Used where Intl.Locale has no week info, as in Hermes on React Native.
+ */
+const FIRST_DAY: Record<string, number> = {};
+for (const [day, codes] of [
+  [
+    0,
+    'AG AS BD BR BS BT BW BZ CA CO DM DO ET GT GU HK HN ID IL IN IS JM JP KE KH KR LA MH MM MO MT MX MZ NI NP PA PE PH ' +
+      'PK PR PT PY SA SG SV TH TT TW UM US VE VI WS YE ZA ZW ' +
+      'aa af am as bn ch cr dz en fil gn gu haw he hi id ik in is iu iw ja jv ki km kn ko ks lo mh ml mr mt my nd ne nr ' +
+      'nv oj om or pa pt qu sa sd sm sn ss st su ta te th ti tn ts ur ve xh yue zu',
+  ],
+  [6, 'AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY ae ar ckb fa ps'],
+  [5, 'MV dv'],
+] as const) {
+  for (const code of codes.split(' ')) FIRST_DAY[code] = day;
+}
+const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+
+/** weekStartOf without Intl week info: reads the locale tag itself. */
+export function weekStartFromTag(tag: string): number {
+  const parts = tag.replace(/_/g, '-').split('-');
+  const u = parts.findIndex((p, i) => i > 0 && p.toLowerCase() === 'u');
+  const fw = u > 0 ? parts.findIndex((p, i) => i > u && p.toLowerCase() === 'fw') : -1;
+  const named = fw > 0 ? WEEKDAYS.indexOf(parts[fw + 1]?.toLowerCase() ?? '') : -1;
+  if (named >= 0) return named;
+  const singleton = parts.findIndex((p, i) => i > 0 && p.length === 1);
+  const base = singleton > 0 ? parts.slice(0, singleton) : parts;
+  const region = base.slice(1).find((p) => /^([A-Za-z]{2}|\d{3})$/.test(p));
+  if (region) return FIRST_DAY[region.toUpperCase()] ?? 1;
+  return FIRST_DAY[base[0].toLowerCase()] ?? 1;
+}
+
+/**
+ * The first day of the week for a locale: 0 = Sunday … 6 = Saturday. From Intl where it
+ * knows, else from CLDR data kept here; Monday where neither can tell.
+ */
 export function weekStartOf(locale?: string): number {
+  let tag = locale;
   try {
-    const loc = new Intl.Locale(locale ?? new Intl.DateTimeFormat().resolvedOptions().locale) as Intl.Locale & {
+    tag ??= new Intl.DateTimeFormat().resolvedOptions().locale;
+    const loc = new Intl.Locale(tag) as Intl.Locale & {
       getWeekInfo?: () => { firstDay: number };
       weekInfo?: { firstDay: number };
     };
     const firstDay = loc.getWeekInfo?.().firstDay ?? loc.weekInfo?.firstDay;
-    return firstDay === undefined ? 1 : firstDay % 7;
+    if (firstDay !== undefined) return firstDay % 7;
   } catch {
-    return 1;
+    // No Intl.Locale (Hermes), or a tag it can't read: fall through to the table.
   }
+  return tag ? weekStartFromTag(tag) : 1;
 }
 
 /** Six weeks of days around `month`, starting on `weekStartsOn`: a calendar page that never changes height. */
