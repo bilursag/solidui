@@ -79,13 +79,15 @@ export function SiteHeader() {
   const pathname = usePathname();
   return (
     <header className="sticky top-0 z-40 bg-canvas/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="rounded-item p-1 focus-visible:focus-ring" aria-label={`${site.name} home`}>
-          <Logo className="h-7" />
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
+        {/* Below 360 px only the mark fits next to the links. */}
+        <Link href="/" className="shrink-0 rounded-item p-1 focus-visible:focus-ring" aria-label={`${site.name} home`}>
+          <Logo className="h-7 max-[359px]:hidden" />
+          <Mark className="size-8 text-ink min-[360px]:hidden" />
         </Link>
-        <div className="flex items-center gap-1">
+        <div className="flex min-w-0 items-center gap-0.5 sm:gap-1">
           <DocsSearch />
-          <nav aria-label="Main" className="flex items-center gap-1">
+          <nav aria-label="Main" className="flex items-center gap-0.5 sm:gap-1">
             {nav.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
@@ -94,7 +96,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'whitespace-nowrap rounded-pill px-3 py-1.5 text-label font-semibold transition-colors focus-visible:focus-ring',
+                    'whitespace-nowrap rounded-pill px-2.5 py-1.5 text-label font-semibold transition-colors focus-visible:focus-ring sm:px-3',
                     active ? 'bg-fill text-ink' : 'text-ink-2 hover:text-ink',
                   )}
                 >
