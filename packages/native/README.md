@@ -1,6 +1,6 @@
 # @bilursag/solidui-native
 
-[SolidUI](https://solidui.fmnzs.dev) for React Native (NativeWind v4 + Reanimated): Text, Button, Input + Field + Fieldset, Card, Badge, Avatar, Spinner, Skeleton, Progress, QuantityStepper, Switch, Checkbox, RadioGroup, SegmentedControl, Slider, Textarea, Dialog, Select, DropdownMenu, Popover, Accordion, Tabs, Tooltip, NavItem, Navbar, Breadcrumb, Pagination, Table, Calendar, DatePicker, Alert, Toast, Command, Kbd, BrandGradient and ThemeProvider — the same API and look as `@bilursag/solidui-react`.
+[SolidUI](https://solidui.fmnzs.dev) for React Native (NativeWind v4 + Reanimated): Accordion, Alert, Avatar, Badge, BrandGradient, Breadcrumb, Button, Calendar, Card, Checkbox, Command, DatePicker, Dialog, DropdownMenu, Input + Field + Fieldset, Kbd, Navbar, NavItem, Pagination, Popover, Progress, QuantityStepper, RadioGroup, SegmentedControl, Select, Skeleton, Slider, Spinner, Switch, Table, Tabs, Text, Textarea, ThemeProvider, Toast and Tooltip — the same API and look as `@bilursag/solidui-react`.
 
 ```bash
 npx expo install @bilursag/solidui-native nativewind react-native-reanimated react-native-worklets expo-haptics expo-linear-gradient expo-font react-native-safe-area-context
