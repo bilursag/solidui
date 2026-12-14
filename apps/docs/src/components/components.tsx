@@ -25,6 +25,7 @@ import {
   Alert, AlertActions, AlertDescription, AlertTitle,
   Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
   Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, paginationRange,
+  Table, TableBody, TableCaption, TableCell, TableEmpty, TableFooter, TableHead, TableHeader, TableRow, type TableSort,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -3020,6 +3021,225 @@ const [page, setPage] = useState(1)
 
 // React Native: the same props (no getHref); pages give on the spring, with a selection haptic
 <Pagination page={page} count={20} onPageChange={setPage} />
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Table ────────────────────────────────────────────────────────────────────
+const orders = [
+  { id: '#1042', customer: 'Ana Rojas', status: 'Paid', date: '2026-12-09', total: 120 },
+  { id: '#1043', customer: 'Diego Soto', status: 'Pending', date: '2026-12-10', total: 48.5 },
+  { id: '#1044', customer: 'Camila Pérez', status: 'Paid', date: '2026-12-10', total: 310 },
+  { id: '#1045', customer: 'Tomás Vidal', status: 'Refunded', date: '2026-12-11', total: 75.9 },
+  { id: '#1046', customer: 'Isidora Muñoz', status: 'Paid', date: '2026-12-12', total: 19.99 },
+] as const;
+
+type Order = (typeof orders)[number];
+type OrderKey = 'id' | 'customer' | 'date' | 'total';
+
+const money = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const statusBadge = { Paid: 'success', Pending: 'warning', Refunded: 'secondary' } as const;
+
+function TableDemos() {
+  const [sort, setSort] = React.useState<{ key: OrderKey; dir: TableSort }>({ key: 'date', dir: 'descending' });
+  const [picked, setPicked] = React.useState<Set<string>>(() => new Set(['#1044']));
+
+  const rows = [...orders].sort((a: Order, b: Order) => {
+    const by = a[sort.key] < b[sort.key] ? -1 : a[sort.key] > b[sort.key] ? 1 : 0;
+    return sort.dir === 'ascending' ? by : -by;
+  });
+  // Not sorted by this column → ascending → descending → ascending…
+  const sortBy = (key: OrderKey) => () =>
+    setSort((s) => ({ key, dir: s.key === key && s.dir === 'ascending' ? 'descending' : 'ascending' }));
+  const sortOf = (key: OrderKey) => (sort.key === key ? sort.dir : false);
+  const all = picked.size === orders.length ? true : picked.size > 0 ? 'indeterminate' : false;
+  const toggle = (id: string, on: boolean) =>
+    setPicked((p) => {
+      const next = new Set(p);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+
+  return (
+    <>
+      <DemoRow label="Sortable columns, row selection, badges, amounts lined up at the end and a total" className="block">
+        <Table>
+          <TableCaption>
+            {picked.size > 0 ? `${picked.size} of ${orders.length} orders selected` : `${orders.length} orders this week`}
+          </TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead>
+                <Checkbox
+                  aria-label="Select all orders"
+                  checked={all}
+                  onCheckedChange={(on) => setPicked(on ? new Set(orders.map((o) => o.id)) : new Set())}
+                />
+              </TableHead>
+              <TableHead sort={sortOf('id')} onSort={sortBy('id')}>Order</TableHead>
+              <TableHead sort={sortOf('customer')} onSort={sortBy('customer')}>Customer</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead sort={sortOf('date')} onSort={sortBy('date')}>Date</TableHead>
+              <TableHead align="end" sort={sortOf('total')} onSort={sortBy('total')}>Total</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.map((o) => (
+              <TableRow key={o.id} selected={picked.has(o.id)}>
+                <TableCell>
+                  <Checkbox
+                    aria-label={`Select order ${o.id}`}
+                    checked={picked.has(o.id)}
+                    onCheckedChange={(on) => toggle(o.id, on)}
+                  />
+                </TableCell>
+                <TableCell className="font-semibold">{o.id}</TableCell>
+                <TableCell className="whitespace-nowrap">{o.customer}</TableCell>
+                <TableCell><Badge variant={statusBadge[o.status]}>{o.status}</Badge></TableCell>
+                <TableCell className="whitespace-nowrap text-ink-2 tabular-nums">{o.date}</TableCell>
+                <TableCell align="end">{money(o.total)}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+          <TableFooter>
+            <TableRow>
+              <TableCell colSpan={5}>Total</TableCell>
+              <TableCell align="end">{money(orders.reduce((n, o) => n + o.total, 0))}</TableCell>
+            </TableRow>
+          </TableFooter>
+        </Table>
+      </DemoRow>
+      <DemoRow label="Small, inside a Card (variant plain)" className="block">
+        <Card padding="none" className="max-w-md overflow-hidden">
+          <CardHeader className="px-5 pt-5 pb-1">
+            <CardTitle>Shipping rates</CardTitle>
+          </CardHeader>
+          <Table variant="plain" size="sm">
+            <TableHeader>
+              <TableRow>
+                <TableHead>Zone</TableHead>
+                <TableHead>Arrives in</TableHead>
+                <TableHead align="end">Price</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow><TableCell>Santiago</TableCell><TableCell>1 day</TableCell><TableCell align="end">$3.90</TableCell></TableRow>
+              <TableRow><TableCell>North and south</TableCell><TableCell>2–4 days</TableCell><TableCell align="end">$6.90</TableCell></TableRow>
+              <TableRow><TableCell>Easter Island</TableCell><TableCell>7 days</TableCell><TableCell align="end">$14.90</TableCell></TableRow>
+            </TableBody>
+          </Table>
+        </Card>
+      </DemoRow>
+      <DemoRow label="No rows yet" className="block">
+        <Table containerProps={{ className: 'max-w-md' }}>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Invoice</TableHead>
+              <TableHead>Due</TableHead>
+              <TableHead align="end">Amount</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableEmpty colSpan={3}>
+              <span className="flex flex-col items-center gap-2">
+                <Receipt className="size-6 text-ink-3" aria-hidden />
+                No invoices yet. They show up here once you bill a customer.
+              </span>
+            </TableEmpty>
+          </TableBody>
+        </Table>
+      </DemoRow>
+    </>
+  );
+}
+
+export function TableSection() {
+  return (
+    <Section
+      id="table"
+      eyebrow="Components"
+      title="Table"
+      description="Rows and columns of data in a real <table>, so screen readers announce each cell’s column. Rows are split by a hairline on a soft surface, amounts line up at the end in tabular figures, and the box scrolls sideways when the table is wider than the page. Heads can sort (aria-sort), rows can be selected, and a footer holds totals."
+      importLine="import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <TableDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'variant', type: "'card' | 'plain'", default: "'card'", description: 'On <Table>: on a surface with a soft shadow, or none (for a table already inside a Card).' },
+          { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'On <Table>: compact or comfortable rows.' },
+          { name: 'containerProps', type: 'div props', default: '—', description: 'On <Table>: for the box that scrolls sideways. Give it tabIndex={0} and an aria-label when the table is wider than the page, so the keyboard can scroll it.' },
+          { name: 'align', type: "'start' | 'center' | 'end'", default: "'start'", description: 'On <TableHead> and <TableCell>: end for numbers and amounts (cells at the end get tabular figures).' },
+          { name: 'sort', type: "'ascending' | 'descending' | false", default: 'false', description: 'On <TableHead>: how the column is sorted now. Sets aria-sort.' },
+          { name: 'onSort', type: '() => void', default: '—', description: 'On <TableHead>: makes the label a button with an arrow. You choose the next order.' },
+          { name: 'selected', type: 'boolean', default: 'false', description: 'On <TableRow>: a chosen row, on the brand tint (data-state="selected").' },
+          { name: 'colSpan', type: 'number', default: '—', description: 'On <TableEmpty>: how many columns the message spans.' },
+          { name: 'columns', type: 'TableColumn[]', default: '—', description: 'React Native: on <Table>, each column’s flex or width and align, in order, so heads and cells line up.' },
+          { name: 'onPress / minWidth', type: '() => void / number', default: '—', description: 'React Native: a pressable row (with a selection haptic), and the width under which the table scrolls sideways.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+const [sort, setSort] = useState<{ key: 'date' | 'total'; dir: TableSort }>({ key: 'date', dir: 'descending' })
+
+<Table>
+  <TableCaption>Orders this week</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Order</TableHead>
+      <TableHead>Status</TableHead>
+      <TableHead
+        align="end"
+        sort={sort.key === 'total' ? sort.dir : false}
+        onSort={() => setSort((s) => ({ key: 'total', dir: s.dir === 'ascending' ? 'descending' : 'ascending' }))}
+      >
+        Total
+      </TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    {orders.map((o) => (
+      <TableRow key={o.id} selected={picked.has(o.id)}>
+        <TableCell>{o.id}</TableCell>
+        <TableCell><Badge variant="success">{o.status}</Badge></TableCell>
+        <TableCell align="end">{money(o.total)}</TableCell>
+      </TableRow>
+    ))}
+  </TableBody>
+  <TableFooter>
+    <TableRow>
+      <TableCell colSpan={2}>Total</TableCell>
+      <TableCell align="end">{money(sum)}</TableCell>
+    </TableRow>
+  </TableFooter>
+</Table>
+
+// No rows
+<TableBody>
+  <TableEmpty colSpan={3}>No invoices yet.</TableEmpty>
+</TableBody>
+
+// React Native: the same parts. Columns line up through \`columns\`; rows take onPress.
+<Table columns={[{ flex: 2 }, { flex: 1 }, { width: 96, align: 'end' }]} minWidth={420}>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Order</TableHead>
+      <TableHead>Status</TableHead>
+      <TableHead sort="descending" onSort={toggleTotal}>Total</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow onPress={() => router.push('/orders/1042')}>
+      <TableCell>#1042</TableCell>
+      <TableCell><Badge variant="success">Paid</Badge></TableCell>
+      <TableCell>$120.00</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
 `}
       />
     </Section>

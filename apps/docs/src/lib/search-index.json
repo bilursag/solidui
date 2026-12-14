@@ -1401,6 +1401,76 @@
  },
  {
   "kind": "prop",
+  "page": "table",
+  "anchor": "table-prop-variant",
+  "title": "variant",
+  "text": "On <Table>: on a surface with a soft shadow, or none (for a table already inside a Card)."
+ },
+ {
+  "kind": "prop",
+  "page": "table",
+  "anchor": "table-prop-size",
+  "title": "size",
+  "text": "On <Table>: compact or comfortable rows."
+ },
+ {
+  "kind": "prop",
+  "page": "table",
+  "anchor": "table-prop-containerprops",
+  "title": "containerProps",
+  "text": "On <Table>: for the box that scrolls sideways. Give it tabIndex={0} and an aria-label when the table is wider than the page, so the keyboard can scroll it."
+ },
+ {
+  "kind": "prop",
+  "page": "table",
+  "anchor": "table-prop-align",
+  "title": "align",
+  "text": "On <TableHead> and <TableCell>: end for numbers and amounts (cells at the end get tabular figures)."
+ },
+ {
+  "kind": "prop",
+  "page": "table",
+  "anchor": "table-prop-sort",
+  "title": "sort",
+  "text": "On <TableHead>: how the column is sorted now. Sets aria-sort."
+ },
+ {
+  "kind": "prop",
+  "page": "table",
+  "anchor": "table-prop-onsort",
+  "title": "onSort",
+  "text": "On <TableHead>: makes the label a button with an arrow. You choose the next order."
+ },
+ {
+  "kind": "prop",
+  "page": "table",
+  "anchor": "table-prop-selected",
+  "title": "selected",
+  "text": "On <TableRow>: a chosen row, on the brand tint (data-state=\"selected\")."
+ },
+ {
+  "kind": "prop",
+  "page": "table",
+  "anchor": "table-prop-colspan",
+  "title": "colSpan",
+  "text": "On <TableEmpty>: how many columns the message spans."
+ },
+ {
+  "kind": "prop",
+  "page": "table",
+  "anchor": "table-prop-columns",
+  "title": "columns",
+  "text": "React Native: on <Table>, each column’s flex or width and align, in order, so heads and cells line up."
+ },
+ {
+  "kind": "prop",
+  "page": "table",
+  "anchor": "table-prop-onpress-minwidth",
+  "title": "onPress / minWidth",
+  "text": "React Native: a pressable row (with a selection haptic), and the width under which the table scrolls sideways."
+ },
+ {
+  "kind": "prop",
   "page": "toast",
   "anchor": "toast-prop-title-description",
   "title": "title / description",

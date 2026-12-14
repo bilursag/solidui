@@ -90,3 +90,22 @@ export {
   type PaginationRangeItem,
   type PaginationRangeOptions,
 } from './pagination.js';
+export {
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableEmpty,
+  TableCaption,
+  type TableProps,
+  type TableRowProps,
+  type TableHeadProps,
+  type TableCellProps,
+  type TableEmptyProps,
+  type TableSize,
+  type TableAlign,
+  type TableSort,
+} from './table.js';
