@@ -208,7 +208,7 @@ const theme = createTheme(${JSON.stringify(options, null, 2).replace(/"(\w+)":/g
 
       {/* ── Result ── */}
       <div className="flex min-w-0 flex-col gap-10">
-        <section aria-label="Preview" className="grid gap-4 xl:grid-cols-2">
+        <section aria-label="Preview" className="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">
           {(['light', 'dark'] as const).map((scheme) => (
             <Themed key={scheme} theme={theme} scheme={scheme} className="relative rounded-panel p-5 pt-11 shadow-soft sm:p-6 sm:pt-12">
               <span className="absolute left-6 top-4 text-micro font-semibold uppercase tracking-wide text-ink-2">{scheme}</span>

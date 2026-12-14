@@ -57,12 +57,14 @@ export function Landing() {
   return (
     <main className="flex flex-col gap-28 pb-8">
       {/* ── Hero ── */}
-      <section className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pt-12 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_1fr]">
+      {/* min-w-0 on the columns: grid items otherwise never shrink below their content, which widened the phone layout. */}
+      <section className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pt-12 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_1fr] [&>*]:min-w-0">
         <div className="flex flex-col items-start gap-7">
           <span className="rounded-pill bg-brand-tint px-3 py-1 text-label font-semibold text-brand-ink">
             v{version} · React + React Native
           </span>
-          <h1 className="font-heading text-[2.75rem] leading-[1.05] font-extrabold tracking-heading text-ink sm:text-6xl">
+          {/* On a phone the size follows the screen, so "Soft components." never runs past it. */}
+          <h1 className="font-heading text-[min(2.75rem,calc((100vw-2rem)/10))] leading-[1.05] font-extrabold tracking-heading text-ink sm:text-6xl">
             Soft components.
             <br />
             <span className="bg-brand-gradient bg-clip-text text-transparent">Solid contrast.</span>

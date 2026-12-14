@@ -1079,7 +1079,7 @@ export function CheckoutPattern() {
       title="Checkout"
       description="The components together, the way a product page would use them: a card with media, a quantity stepper, a form and a total."
     >
-      <div className="grid gap-5 md:grid-cols-[1.1fr_1fr]">
+      <div className="grid gap-5 md:grid-cols-[1.1fr_1fr] [&>*]:min-w-0">
         <Card padding="none" className="overflow-hidden">
           <div className="relative h-44 bg-brand-gradient">
             <Badge variant="secondary" className="absolute bottom-4 left-5 bg-surface/90 text-ink backdrop-blur">Only 24 left</Badge>
@@ -1924,7 +1924,7 @@ function NavbarDemos() {
     <>
       <div ref={setPane} className="contents" />
       <DemoRow label="Drag the corner to make it narrower: under 768 px the links fold into the menu" className="block">
-        <div className="w-full min-w-72 max-w-full resize-x overflow-hidden rounded-card bg-surface shadow-soft">
+        <div className="w-full min-w-[min(18rem,100%)] max-w-full resize-x overflow-hidden rounded-card bg-surface shadow-soft">
           <DemoNavbar pane={pane} />
           <div className="flex flex-col gap-2 px-4 pb-5 pt-2" aria-hidden>
             <div className="h-3 w-2/5 rounded-pill bg-fill" />
@@ -2092,12 +2092,12 @@ function SidebarDemos() {
     <>
       <div ref={setPane} className="contents" />
       <DemoRow label="The button folds the column away. Drag the corner to make it narrower: under 768 px it becomes a drawer" className="block">
-        <div className="w-full min-w-72 max-w-full resize-x overflow-hidden rounded-card bg-canvas shadow-soft">
+        <div className="w-full min-w-[min(18rem,100%)] max-w-full resize-x overflow-hidden rounded-card bg-canvas shadow-soft">
           <DemoSidebarApp pane={pane} />
         </div>
       </DemoRow>
       <DemoRow label={'collapsible="icon": it folds to a rail of icons, with each label in a tooltip'} className="block">
-        <div className="w-full min-w-72 max-w-full resize-x overflow-hidden rounded-card bg-canvas shadow-soft">
+        <div className="w-full min-w-[min(18rem,100%)] max-w-full resize-x overflow-hidden rounded-card bg-canvas shadow-soft">
           <DemoSidebarApp pane={pane} collapsible="icon" defaultOpen={false} />
         </div>
       </DemoRow>
