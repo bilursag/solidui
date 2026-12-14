@@ -1471,6 +1471,111 @@
  },
  {
   "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-mode",
+  "title": "mode",
+  "text": "One day, or a first and a last day ({ from, to }). A range closes when both are chosen."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-value-defaultvalue",
+  "title": "value / defaultValue",
+  "text": "The chosen day or range, controlled (with onValueChange) or not. Days are local dates at midnight."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-onvaluechange",
+  "title": "onValueChange",
+  "text": "Called with the day, or the range so far (to is missing after the first pick)."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-min-max",
+  "title": "min / max",
+  "text": "The earliest and latest days that can be picked. The arrows stop at their months."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-disableddates",
+  "title": "disabledDates",
+  "text": "Days that can’t be picked: weekends, booked nights, holidays."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-locale",
+  "title": "locale",
+  "text": "Names, date format and the first day of the week (Monday where the browser can’t tell)."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-weekstartson",
+  "title": "weekStartsOn",
+  "text": "0 = Sunday … 6 = Saturday."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-formatoptions",
+  "title": "formatOptions",
+  "text": "On <DatePicker>: how the field writes the date."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-placeholder",
+  "title": "placeholder",
+  "text": "On <DatePicker>: shown while nothing is chosen."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-size-invalid-disabled",
+  "title": "size / invalid / disabled",
+  "text": "On <DatePicker>: like Select. Inside <Field error> it turns red by itself."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-name",
+  "title": "name",
+  "text": "On <DatePicker>: a hidden input with 2026-12-14 for forms (a range sends nameFrom and nameTo)."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-open-onopenchange",
+  "title": "open / onOpenChange",
+  "text": "On <DatePicker>: the calendar’s open state, if you need it."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-month-onmonthchange",
+  "title": "month / onMonthChange",
+  "text": "On <Calendar>: the month shown, controlled. defaultMonth sets the first one."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-showoutsidedays",
+  "title": "showOutsideDays",
+  "text": "On <Calendar>: the faint days of the months around it."
+ },
+ {
+  "kind": "prop",
+  "page": "date-picker",
+  "anchor": "date-picker-prop-labels",
+  "title": "labels",
+  "text": "previousMonth, nextMonth and (on DatePicker) dialog: what screen readers hear."
+ },
+ {
+  "kind": "prop",
   "page": "toast",
   "anchor": "toast-prop-title-description",
   "title": "title / description",

@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import {
-  AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Calendar, Car, ChevronDown, Copy, Ellipsis, Eye, EyeOff, Folder, Footprints, Globe, Heart,
+  AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Calendar as CalendarIcon, Car, ChevronDown, Copy, Ellipsis, Eye, EyeOff, Folder, Footprints, Globe, Heart,
   Inbox, LayoutGrid, List, LogOut, Mail, Menu, Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2, User, Users,
   Archive, FileDown, Package, Receipt, Send, UserPlus, Bold, Italic, Underline, Link2, House,
 } from 'lucide-react';
@@ -26,6 +26,7 @@ import {
   Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
   Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, paginationRange,
   Table, TableBody, TableCaption, TableCell, TableEmpty, TableFooter, TableHead, TableHeader, TableRow, type TableSort,
+  Calendar, DatePicker, type DateRange,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -1755,7 +1756,7 @@ const sideLinks = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid },
   { id: 'inbox', label: 'Inbox', icon: Inbox, badge: 3 },
   { id: 'projects', label: 'Projects', icon: Folder },
-  { id: 'calendar', label: 'Calendar', icon: Calendar },
+  { id: 'calendar', label: 'Calendar', icon: CalendarIcon },
   { id: 'team', label: 'Team', icon: Users },
 ];
 const topLinks = ['Overview', 'Projects', 'Team', 'Settings'];
@@ -3240,6 +3241,113 @@ const [sort, setSort] = useState<{ key: 'date' | 'total'; dir: TableSort }>({ ke
     </TableRow>
   </TableBody>
 </Table>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── DatePicker ───────────────────────────────────────────────────────────────
+const isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
+const nights = (r?: DateRange) => (r?.from && r.to ? Math.round((r.to.getTime() - r.from.getTime()) / 86_400_000) : 0);
+
+function DatePickerDemos() {
+  const today = React.useMemo(() => {
+    const d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }, []);
+  const [delivery, setDelivery] = React.useState<Date | undefined>(undefined);
+  const [trip, setTrip] = React.useState<DateRange | undefined>(undefined);
+  const [day, setDay] = React.useState<Date | undefined>(today);
+  const [stay, setStay] = React.useState<DateRange | undefined>(undefined);
+  const long = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' });
+
+  return (
+    <>
+      <DemoRow label="In a Field, from today on (earlier days are off)" className="block">
+        <div className="max-w-sm">
+          <Field label="Delivery date" hint={delivery ? `Arrives ${long.format(delivery)}.` : 'We deliver every day.'}>
+            <DatePicker value={delivery} onValueChange={setDelivery} min={today} />
+          </Field>
+        </div>
+      </DemoRow>
+      <DemoRow label="A range, in Spanish (es-CL: the week starts on Monday)" className="block">
+        <div className="max-w-sm">
+          <Field label="Fechas del viaje" hint={nights(trip) ? `${nights(trip)} noches` : 'Elige la ida y la vuelta.'}>
+            <DatePicker
+              mode="range"
+              locale="es-CL"
+              placeholder="Elige las fechas"
+              value={trip}
+              onValueChange={setTrip}
+              min={today}
+              labels={{ previousMonth: 'Mes anterior', nextMonth: 'Mes siguiente', dialog: 'Elige las fechas' }}
+            />
+          </Field>
+        </div>
+      </DemoRow>
+      <DemoRow label="Calendar on its own: one day, and a range with weekends off">
+        <Card className="w-fit" padding="sm">
+          <Calendar value={day} onValueChange={setDay} />
+        </Card>
+        <Card className="w-fit" padding="sm">
+          <Calendar mode="range" value={stay} onValueChange={setStay} disabledDates={isWeekend} min={today} />
+        </Card>
+      </DemoRow>
+    </>
+  );
+}
+
+export function DatePickerSection() {
+  return (
+    <Section
+      id="date-picker"
+      eyebrow="Components"
+      title="DatePicker"
+      description="A field that opens a calendar to pick a day or a range. It looks like Select, writes the date in the locale’s words, and takes the month names and the first day of the week from the locale too — no date library. The calendar works from the keyboard: arrows by day and week, Page Up/Down by month (with Shift, by year), Home/End to the week’s ends. Calendar is also there on its own."
+      importLine="import { DatePicker, Calendar } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <DatePickerDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'mode', type: "'single' | 'range'", default: "'single'", description: 'One day, or a first and a last day ({ from, to }). A range closes when both are chosen.' },
+          { name: 'value / defaultValue', type: 'Date | DateRange', default: '—', description: 'The chosen day or range, controlled (with onValueChange) or not. Days are local dates at midnight.' },
+          { name: 'onValueChange', type: '(value) => void', default: '—', description: 'Called with the day, or the range so far (to is missing after the first pick).' },
+          { name: 'min / max', type: 'Date', default: '—', description: 'The earliest and latest days that can be picked. The arrows stop at their months.' },
+          { name: 'disabledDates', type: '(date: Date) => boolean', default: '—', description: 'Days that can’t be picked: weekends, booked nights, holidays.' },
+          { name: 'locale', type: 'string', default: 'the browser’s', description: 'Names, date format and the first day of the week (Monday where the browser can’t tell).' },
+          { name: 'weekStartsOn', type: '0–6', default: 'the locale’s', description: '0 = Sunday … 6 = Saturday.' },
+          { name: 'formatOptions', type: 'Intl.DateTimeFormatOptions', default: "{ dateStyle: 'medium' }", description: 'On <DatePicker>: how the field writes the date.' },
+          { name: 'placeholder', type: 'string', default: "'Pick a date'", description: 'On <DatePicker>: shown while nothing is chosen.' },
+          { name: 'size / invalid / disabled', type: "'sm' | 'md' | 'lg' / boolean", default: "'md' / false", description: 'On <DatePicker>: like Select. Inside <Field error> it turns red by itself.' },
+          { name: 'name', type: 'string', default: '—', description: 'On <DatePicker>: a hidden input with 2026-12-14 for forms (a range sends nameFrom and nameTo).' },
+          { name: 'open / onOpenChange', type: 'boolean', default: '—', description: 'On <DatePicker>: the calendar’s open state, if you need it.' },
+          { name: 'month / onMonthChange', type: 'Date', default: '—', description: 'On <Calendar>: the month shown, controlled. defaultMonth sets the first one.' },
+          { name: 'showOutsideDays', type: 'boolean', default: 'true', description: 'On <Calendar>: the faint days of the months around it.' },
+          { name: 'labels', type: 'Partial<DatePickerLabels>', default: 'English', description: 'previousMonth, nextMonth and (on DatePicker) dialog: what screen readers hear.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+const [date, setDate] = useState<Date>()
+<Field label="Delivery date">
+  <DatePicker value={date} onValueChange={setDate} min={new Date()} />
+</Field>
+
+// A range, in Spanish
+const [trip, setTrip] = useState<DateRange>()
+<DatePicker mode="range" locale="es-CL" value={trip} onValueChange={setTrip} placeholder="Elige las fechas" />
+
+// In a form: sends delivery=2026-12-14
+<DatePicker name="delivery" defaultValue={new Date()} />
+
+// The calendar on its own
+<Calendar value={date} onValueChange={setDate} disabledDates={(d) => d.getDay() === 0} />
+
+// React Native: the same props; the calendar opens in a bottom sheet, days give on the spring with a haptic
+<DatePicker value={date} onValueChange={setDate} />
 `}
       />
     </Section>
