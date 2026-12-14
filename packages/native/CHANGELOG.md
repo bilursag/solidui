@@ -1,5 +1,12 @@
 # @bilursag/solidui-native
 
+## 0.15.0
+
+### Patch Changes
+
+- Updated dependencies [91fc7fa]
+  - @bilursag/solidui-tokens@0.15.0
+
 ## 0.14.2
 
 ### Patch Changes
