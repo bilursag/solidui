@@ -130,7 +130,7 @@ export function SegmentedTrack({
         accessibilityRole={kind === 'tab' ? 'tablist' : 'radiogroup'}
         accessibilityLabel={accessibilityLabel ?? field?.label}
         accessibilityHint={field?.hint}
-        accessibilityState={{ disabled: !!disabled }}
+        aria-disabled={!!disabled}
         onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
         className={cx('flex-row bg-fill', block ? 'self-stretch' : 'self-start', disabled && 'opacity-45', className)}
         style={[{ height: d.h, padding: PAD, borderRadius: outer }, style]}
@@ -180,7 +180,6 @@ export function SegmentedControlItem({ value, children, icon: Icon, disabled, ac
     <Pressable
       accessibilityRole={ctx.kind}
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={ctx.kind === 'tab' ? { selected: checked, disabled: !!isDisabled } : { checked, disabled: !!isDisabled }}
       aria-checked={ctx.kind === 'radio' ? checked : undefined}
       aria-selected={ctx.kind === 'tab' ? checked : undefined}
       aria-disabled={!!isDisabled}

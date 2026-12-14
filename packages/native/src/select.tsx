@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Pressable, ScrollView, View, useWindowDimensions, type ViewProps } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import { cx } from './lib.js';
+import { cx, pickedProps } from './lib.js';
 import { Text } from './text.js';
 import { useField, useFieldInvalid } from './input.js';
 import { useTheme } from './theme.js';
@@ -146,8 +146,9 @@ export function SelectTrigger({ size = 'md', invalid, leftIcon: Left, accessibil
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? field?.label}
       accessibilityHint={field?.hint}
-      accessibilityValue={typeof chosen === 'string' ? { text: chosen } : undefined}
-      accessibilityState={{ expanded: ctx.open, disabled: !!ctx.disabled }}
+      aria-valuetext={typeof chosen === 'string' ? chosen : undefined}
+      aria-expanded={ctx.open}
+      aria-disabled={!!ctx.disabled}
       aria-invalid={isInvalid || undefined}
       disabled={ctx.disabled}
       onPress={() => ctx.setOpen(true)}
@@ -229,7 +230,8 @@ export function SelectItem({ value, children, icon: Icon, disabled }: SelectItem
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected: checked, disabled: !!disabled }}
+      aria-disabled={!!disabled}
+      {...pickedProps(checked)}
       disabled={disabled}
       onPress={() => ctx.select(value)}
       className={cx(

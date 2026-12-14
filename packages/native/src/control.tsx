@@ -103,7 +103,8 @@ export function ControlRow({
       // In a <Field>, a lone checkbox takes the field's label; radios leave it to their group.
       accessibilityLabel={props.accessibilityLabel ?? label ?? (kind === 'checkbox' ? field?.label : undefined)}
       accessibilityHint={props.accessibilityHint ?? description ?? (kind === 'checkbox' ? field?.hint : undefined)}
-      accessibilityState={{ checked, disabled: !!disabled }}
+      aria-checked={checked}
+      aria-disabled={!!disabled}
       aria-invalid={isInvalid || undefined}
       disabled={disabled}
       hitSlop={slop}

@@ -3,7 +3,7 @@ import { Pressable, Text as RNText, View, StyleSheet, type PressableProps, type 
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { motion } from '@bilursag/solidui-tokens';
-import { cx } from './lib.js';
+import { currentPageProps, cx } from './lib.js';
 import { useTheme } from './theme.js';
 
 export type PaginationRangeItem = number | 'ellipsis-start' | 'ellipsis-end';
@@ -155,7 +155,7 @@ export function Pagination({
         {compact ? (
           <PaginationItem>
             <RNText
-              accessibilityLiveRegion="polite"
+              aria-live="polite"
               className={cx('px-2 font-rounded-medium text-ink-2', d.text, disabled && 'opacity-45')}
               style={styles.tabular}
             >
@@ -232,9 +232,8 @@ function ItemPressable({
     <Animated.View style={animated}>
       <Pressable
         accessibilityRole="button"
-        accessibilityState={{ disabled: !!disabled, selected: !!isActive }}
         aria-disabled={!!disabled}
-        aria-selected={!!isActive}
+        {...currentPageProps(!!isActive)}
         disabled={disabled}
         onPressIn={(e) => {
           if (!isActive) scale.value = withSpring(motion.pressScale.icon, motion.spring);

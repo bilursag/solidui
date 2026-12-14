@@ -226,7 +226,7 @@ export function CommandEmpty({ className, children }: CommandEmptyProps) {
   const ctx = useCommand('CommandEmpty');
   if (!ctx.ready || ctx.count > 0) return null;
   return (
-    <View className={cx('px-4 py-10', className)} accessibilityLiveRegion="polite">
+    <View className={cx('px-4 py-10', className)} aria-live="polite">
       {typeof children === 'string' ? (
         <Text variant="body" tone="ink-2" className="text-center">
           {children}
@@ -300,7 +300,7 @@ export function CommandItem({ value, keywords, onSelect, disabled, leading, clas
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: !!disabled }}
+      aria-disabled={!!disabled}
       disabled={disabled}
       onPress={() => onSelect?.(text)}
       className={cx(

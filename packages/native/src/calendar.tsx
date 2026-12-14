@@ -3,7 +3,7 @@ import { Pressable, View, StyleSheet, type ViewProps } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { motion } from '@bilursag/solidui-tokens';
-import { cx } from './lib.js';
+import { cx, pickedProps } from './lib.js';
 import { Text } from './text.js';
 import { useTheme } from './theme.js';
 import {
@@ -191,7 +191,7 @@ export function Calendar(props: CalendarProps) {
     <Spring
       accessibilityRole="button"
       accessibilityLabel={direction === 'left' ? labels.previousMonth : labels.nextMonth}
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={() => setMonth(addMonths(month, direction === 'left' ? -1 : 1))}
       className={cx('h-10 w-10 items-center justify-center rounded-pill active:bg-fill-press', disabled && 'opacity-35')}
@@ -204,12 +204,12 @@ export function Calendar(props: CalendarProps) {
     <View className={cx('gap-2', className)} {...viewProps}>
       <View className="flex-row items-center justify-between">
         {arrow('left', prevDisabled)}
-        <Text variant="body" weight="semibold" accessibilityRole="header" accessibilityLiveRegion="polite">
+        <Text variant="body" weight="semibold" accessibilityRole="header" aria-live="polite">
           {formatMonth(month, locale)}
         </Text>
         {arrow('right', nextDisabled)}
       </View>
-      <View className="flex-row" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+      <View className="flex-row" aria-hidden>
         {weekdays.map((w) => (
           <View key={w.long} className="h-8 flex-1 items-center justify-center">
             <Text variant="caption" weight="semibold" tone="ink-3">
@@ -249,8 +249,8 @@ export function Calendar(props: CalendarProps) {
                   <Spring
                     accessibilityRole="button"
                     accessibilityLabel={`${dayLabel.format(day)}${isToday ? `, ${labels.today}` : ''}`}
-                    accessibilityState={{ selected, disabled }}
-                    aria-selected={selected}
+                    aria-disabled={disabled}
+                    {...pickedProps(selected)}
                     disabled={disabled}
                     onPress={() => pick(day)}
                     className={cx(

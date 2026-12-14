@@ -142,7 +142,7 @@ export function Button({
     <Animated.View style={[block ? styles.block : styles.inline, animated, style]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityState={{ disabled: !!isDisabled, busy: !!loading }}
+        aria-disabled={!!isDisabled}
         aria-busy={!!loading}
         disabled={isDisabled}
         onPressIn={(e) => {

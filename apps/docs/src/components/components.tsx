@@ -557,7 +557,7 @@ export function SkeletonSection() {
   )}
 </div>
 
-// React Native: the same parts; mark the region with accessibilityState={{ busy: true }}
+// React Native: the same parts; mark the region with aria-busy
 <Skeleton shape="circle" className="size-10" />
 <SkeletonText lines={2} />
 `}

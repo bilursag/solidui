@@ -168,14 +168,14 @@ export function TooltipContent({ children, side = 'top', duration = 1500 }: Tool
     <Modal visible={mounted} transparent animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={() => setOpen(false)}>
       <ThemeProvider scheme={scheme} theme={theme}>
         <Pressable
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
+          aria-hidden
+          tabIndex={-1}
           style={StyleSheet.absoluteFill}
           onPress={() => setOpen(false)}
         />
         <Animated.View
           pointerEvents="none"
-          accessibilityLiveRegion="polite"
+          aria-live="polite"
           onLayout={(e) => {
             const { width, height } = e.nativeEvent.layout;
             if (!size || size.width !== width || size.height !== height) setSize({ width, height });

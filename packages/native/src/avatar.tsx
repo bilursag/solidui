@@ -96,8 +96,7 @@ export function Avatar({
       accessible={!!label}
       accessibilityRole={label ? 'image' : undefined}
       accessibilityLabel={label}
-      accessibilityElementsHidden={!label}
-      importantForAccessibility={label ? 'yes' : 'no-hide-descendants'}
+      aria-hidden={!label}
       style={[{ width: px, height: px }, style]}
       {...props}
     >

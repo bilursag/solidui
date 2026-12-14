@@ -216,7 +216,7 @@ export function NavbarMenu({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={label}
-            accessibilityState={{ expanded: open }}
+            aria-expanded={open}
             hitSlop={4}
             // At the far right, unless NavbarActions already pushed everything there.
             className={cx('h-control-sm w-control-sm items-center justify-center rounded-pill active:bg-fill', !hasActions && 'ml-auto')}

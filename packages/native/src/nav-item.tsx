@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Pressable, Text as RNText, View, type PressableProps } from 'react-native';
-import { cx } from './lib.js';
+import { currentPageProps, cx } from './lib.js';
 import { Text } from './text.js';
 import { useTheme } from './theme.js';
 import type { IconComponent } from './button.js';
@@ -52,7 +52,8 @@ export const NavItem: React.ForwardRefExoticComponent<NavItemProps & React.RefAt
       <Pressable
         ref={ref}
         accessibilityRole="link"
-        accessibilityState={{ selected: !!active, disabled: !!disabled }}
+        aria-disabled={!!disabled}
+        {...currentPageProps(!!active)}
         disabled={disabled}
         onPress={(e) => {
           onPress?.(e);

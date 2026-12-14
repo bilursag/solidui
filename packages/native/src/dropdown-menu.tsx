@@ -125,7 +125,7 @@ export function DropdownMenuItem({ children, onSelect, icon: Icon, variant = 'de
   return (
     <Pressable
       accessibilityRole="menuitem"
-      accessibilityState={{ disabled: !!disabled }}
+      aria-disabled={!!disabled}
       disabled={disabled}
       onPress={() => {
         menu.close();
@@ -156,7 +156,8 @@ export function DropdownMenuCheckboxItem({ children, checked = false, onCheckedC
   return (
     <Pressable
       accessibilityRole="checkbox"
-      accessibilityState={{ checked, disabled: !!disabled }}
+      aria-checked={checked}
+      aria-disabled={!!disabled}
       disabled={disabled}
       onPress={() => {
         if (menu.haptics) Haptics.selectionAsync().catch(() => {});
@@ -209,7 +210,8 @@ export function DropdownMenuRadioItem({ value, children, icon: Icon, disabled }:
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked, disabled: !!disabled }}
+      aria-checked={checked}
+      aria-disabled={!!disabled}
       disabled={disabled}
       onPress={() => {
         if (!checked) {

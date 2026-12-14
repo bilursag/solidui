@@ -140,9 +140,9 @@ export function DatePicker(props: DatePickerProps) {
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel ?? field?.label}
         accessibilityHint={field?.hint}
-        accessibilityValue={text ? { text } : undefined}
-        accessibilityState={{ expanded: open, disabled: !!disabled }}
+        aria-valuetext={text || undefined}
         aria-expanded={open}
+        aria-disabled={!!disabled}
         aria-invalid={isInvalid || undefined}
         disabled={disabled}
         onPress={() => setOpen(true)}
