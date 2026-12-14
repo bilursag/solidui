@@ -1,5 +1,49 @@
 # @bilursag/solidui-native
 
+## 0.14.0
+
+### Minor Changes
+
+- f7216f2: Add Calendar and DatePicker, with no date library.
+
+  **Calendar** is a month of days for picking one day, or a range with `mode="range"` (`{ from, to }`).
+
+  - Month and weekday names come from `locale`, and so does the first day of the week. Where the platform can't tell, the week starts on Monday; `weekStartsOn` overrides it.
+  - `min`, `max` and `disabledDates` turn days off.
+  - The chosen day sits on the brand, a range is one tinted strip, and today has a dot.
+  - On the web it's a grid that works from the keyboard. The arrows move by day and week, Page Up/Down by month (with Shift, by year), and Home/End go to the ends of the week. While you choose the end of a range, the days up to the one under the pointer are shown as a preview.
+
+  **DatePicker** is a field that looks like Select and opens a Calendar. On the web it opens in a popover, with focus on the chosen day. On React Native it opens in a bottom sheet.
+
+  - It writes the date in the locale's format; `formatOptions` changes that.
+  - Picking a day, or the last day of a range, closes it.
+  - Inside a Field it takes the label and the error.
+  - On the web, `name` adds a hidden input for forms (2026-12-14).
+  - `labels` translates what screen readers hear.
+  - On React Native, days give on the spring when pressed, with a selection haptic.
+
+- b8e5081: Add Table: rows and columns of data. Build it from `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableEmpty` and `TableCaption`.
+
+  - Rows are split by a hairline. By default the table sits on a soft surface; `variant="plain"` drops the surface for a table that is already inside a Card.
+  - `size` is `sm` or `md`.
+  - `align="end"` lines numbers up with tabular figures.
+  - A `TableHead` with `sort` and `onSort` becomes a button with an arrow.
+  - A row with `selected` sits on the brand tint.
+  - `TableFooter` holds totals, and `TableEmpty` spans every column with a message.
+
+  On the web it is a real `<table>`. Sorted heads set `aria-sort`, and the box scrolls sideways when the table is wider than the page; `containerProps` reaches that box.
+
+  On React Native the views are announced as a table, with its rows and cells.
+
+  - `columns` gives each column its flex or width and its alignment, so heads and cells line up.
+  - `minWidth` makes the table scroll sideways.
+  - Rows take `onPress`, with a selection haptic.
+  - `labels` translates what screen readers hear for a sorted column.
+
+### Patch Changes
+
+- @bilursag/solidui-tokens@0.14.0
+
 ## 0.13.0
 
 ### Minor Changes
