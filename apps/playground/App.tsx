@@ -24,6 +24,7 @@ import {
   Alert, AlertActions, AlertDescription, AlertTitle,
   Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
   Pagination,
+  Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow, type TableSort,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -59,6 +60,8 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [price, setPrice] = useState([40, 160]);
   const [alertShown, setAlertShown] = useState(true);
   const [resultsPage, setResultsPage] = useState(6);
+  const [totalSort, setTotalSort] = useState<TableSort>('descending');
+  const [openOrder, setOpenOrder] = useState('#1044');
   const [palette, setPalette] = useState(false);
   const { colors } = useTheme();
   const run = (what: string) => {
@@ -267,6 +270,52 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
               </BreadcrumbList>
             </Breadcrumb>
           </CardContent>
+        </Card>
+
+        <Card padding="none">
+          <CardHeader className="px-6 pt-6 pb-2">
+            <CardTitle>Table</CardTitle>
+            <CardDescription>Tap a row to pick it; tap Total to sort. Scrolls sideways under 380 pt.</CardDescription>
+          </CardHeader>
+          <Table variant="plain" size="sm" minWidth={380} columns={[{ width: 72 }, { flex: 1 }, { width: 92 }, { width: 84, align: 'end' }]}>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Order</TableHead>
+                <TableHead>Customer</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead sort={totalSort} onSort={() => setTotalSort((s) => (s === 'ascending' ? 'descending' : 'ascending'))}>
+                  Total
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {[
+                { id: '#1042', who: 'Ana Rojas', status: 'Paid', total: 120 },
+                { id: '#1043', who: 'Diego Soto', status: 'Pending', total: 48.5 },
+                { id: '#1044', who: 'Camila Pérez', status: 'Paid', total: 310 },
+                { id: '#1045', who: 'Tomás Vidal', status: 'Refunded', total: 75.9 },
+              ]
+                .sort((a, b) => (totalSort === 'ascending' ? a.total - b.total : b.total - a.total))
+                .map((o) => (
+                  <TableRow key={o.id} selected={openOrder === o.id} onPress={() => setOpenOrder(o.id)}>
+                    <TableCell>{o.id}</TableCell>
+                    <TableCell>{o.who}</TableCell>
+                    <TableCell>
+                      <Badge variant={o.status === 'Paid' ? 'success' : o.status === 'Pending' ? 'warning' : 'secondary'}>{o.status}</Badge>
+                    </TableCell>
+                    <TableCell>{`$${o.total.toFixed(2)}`}</TableCell>
+                  </TableRow>
+                ))}
+            </TableBody>
+            <TableFooter>
+              <TableRow>
+                <TableCell>Total</TableCell>
+                <TableCell />
+                <TableCell />
+                <TableCell>$554.40</TableCell>
+              </TableRow>
+            </TableFooter>
+          </Table>
         </Card>
 
         <Card>
