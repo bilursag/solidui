@@ -86,6 +86,7 @@ export const docsNav: DocsGroup[] = [
       component('date-picker', 'DatePicker', 'A field that opens a calendar to pick a day or a range, in the locale’s words and week. Calendar on its own, too. Keyboard-ready, no date library.'),
       component('dialog', 'Dialog', 'A modal built on Radix Dialog: a bottom sheet on phones and a centered window on larger screens, with focus kept inside.'),
       component('dropdown-menu', 'DropdownMenu', 'A menu of actions built on Radix DropdownMenu, with icons, shortcuts, danger items, checkbox and radio items. A bottom sheet on React Native.'),
+      component('empty', 'Empty', 'What a list, a table or a page shows while it has nothing in it: an icon, a title, a line on what to do, and the action that fixes it.'),
       component('field', 'Field and Fieldset', 'Field wires a label, a hint and an error to any control: inputs, selects, radio groups, steppers. Fieldset titles a group of checkboxes or fields.'),
       component('input', 'Input and Field', 'A borderless text input that becomes a raised surface on focus. Field wires the label, hint and error to screen readers.'),
       component('kbd', 'Kbd', 'Keyboard keys and shortcuts as hints: mod+k becomes ⌘ K on a Mac and Ctrl K elsewhere. useShortcut binds them.'),

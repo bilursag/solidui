@@ -129,3 +129,6 @@ export {
   Toggle, ToggleGroup, ToggleGroupItem, toggleVariants,
   type ToggleProps, type ToggleGroupProps, type ToggleGroupItemProps,
 } from './toggle.js';
+export {
+  Empty, EmptyMedia, EmptyTitle, EmptyDescription, EmptyActions, type EmptyProps, type EmptyMediaProps,
+} from './empty.js';
