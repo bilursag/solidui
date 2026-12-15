@@ -29,7 +29,7 @@ import {
   DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
   Empty, EmptyActions, EmptyDescription, EmptyMedia, EmptyTitle,
   Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue,
-  InputOTP, TimePicker,
+  InputOTP, TimePicker, TagInput,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -81,6 +81,8 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [delivery, setDelivery] = useState<Date>();
   const [trip, setTrip] = useState<DateRange>();
   const [pickup, setPickup] = useState<string>();
+  const [topics, setTopics] = useState(['Design', 'React']);
+  const [topicError, setTopicError] = useState<string>();
   const [palette, setPalette] = useState(false);
   const { colors } = useTheme();
   const run = (what: string) => {
@@ -503,6 +505,26 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
               />
             </Field>
             <InputOTP length={4} size="sm" pattern="alphanumeric" accessibilityLabel="Room code" />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>TagInput</CardTitle>
+            <CardDescription>Return or a comma adds a tag; Backspace in the empty box removes the last.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Field label="Topics" hint="Up to 5, no repeats." error={topicError}>
+              <TagInput
+                value={topics}
+                onValueChange={(next) => { setTopics(next); setTopicError(undefined); }}
+                max={5}
+                onReject={(tag, reason) =>
+                  setTopicError(reason === 'max' ? 'Up to 5 topics.' : `${tag} is already there.`)
+                }
+                placeholder="Add a topic"
+              />
+            </Field>
           </CardContent>
         </Card>
 

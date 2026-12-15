@@ -29,7 +29,7 @@ import {
   Calendar, DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
   Empty, EmptyActions, EmptyDescription, EmptyMedia, EmptyTitle,
   Combobox, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue,
-  InputOTP, TimePicker,
+  InputOTP, TimePicker, TagInput, type TagRejectReason,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -3928,6 +3928,101 @@ export function TimePickerSection() {
 
 // React Native: the same props; the columns open in a bottom sheet
 <TimePicker value={time} onValueChange={setTime} />
+`}
+      />
+    </Section>
+  );
+}
+
+// ── TagInput ─────────────────────────────────────────────────────────────────
+const isEmail = (t: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t);
+const rejectMessage: Record<TagRejectReason, (tag: string) => string> = {
+  invalid: (tag) => `“${tag}” is not an email address.`,
+  duplicate: (tag) => `${tag} is already on the list.`,
+  max: () => 'Up to 5 people per invite.',
+};
+
+function TagInputDemos() {
+  const [topics, setTopics] = React.useState(['Design', 'React']);
+  const [people, setPeople] = React.useState<string[]>(['ada@example.com']);
+  const [error, setError] = React.useState<string>();
+  return (
+    <>
+      <DemoRow label="In a Field: Enter or a comma adds a tag; Backspace in the empty box removes the last" className="block">
+        <div className="max-w-md">
+          <Field label="Topics" hint={`${topics.length} topics. Repeats are skipped, whatever the case.`}>
+            <TagInput value={topics} onValueChange={setTopics} placeholder="Add a topic" />
+          </Field>
+        </div>
+      </DemoRow>
+      <DemoRow label="validate, max={5} and onReject: paste “bob@example.com; nope, cy@example.com”" className="block">
+        <div className="max-w-md">
+          <Field label="Invite people" hint="Separate addresses with commas, spaces or semicolons." error={error}>
+            <TagInput
+              name="invite"
+              value={people}
+              onValueChange={(next) => { setPeople(next); setError(undefined); }}
+              delimiters={[',', ';', ' ']}
+              validate={isEmail}
+              max={5}
+              onReject={(tag, reason) => setError(rejectMessage[reason](tag))}
+              placeholder="name@example.com"
+            />
+          </Field>
+        </div>
+      </DemoRow>
+      <DemoRow label="size=&quot;sm&quot;, and disabled" className="block">
+        <div className="flex max-w-md flex-col gap-3">
+          <TagInput size="sm" defaultValue={['urgent']} placeholder="Add a label" aria-label="Labels" />
+          <TagInput disabled defaultValue={['read-only', 'archived']} aria-label="Labels, disabled" />
+        </div>
+      </DemoRow>
+    </>
+  );
+}
+
+export function TagInputSection() {
+  return (
+    <Section
+      id="tag-input"
+      eyebrow="Components"
+      title="TagInput"
+      description="A text box that turns what you type into tags: topics, labels, email addresses. Enter or a comma adds one, and pasting “a, b, c” or a list on several lines adds them all. Each tag is a chip with an ✕. Backspace in the empty box removes the last tag; ← moves to the tags, where Backspace or Delete removes the one in focus. Repeats are turned down ignoring case, and so are tags that validate refuses or past max: onReject says why, and the text stays in the box to fix. Screen readers hear each tag added or removed."
+      importLine="import { TagInput } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <TagInputDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'value / defaultValue', type: 'string[]', default: '[]', description: 'The tags, controlled or starting. onValueChange gets the new list after each add or removal.' },
+          { name: 'delimiters', type: 'string[]', default: "[',']", description: 'Characters that end a tag as you type or paste, besides Enter. Line breaks always do.' },
+          { name: 'validate', type: '(tag, tags) => boolean', default: '—', description: 'Return false to turn a tag down. It stays in the box, with the red ring, to fix.' },
+          { name: 'max', type: 'number', default: '—', description: 'The most tags it takes. Past it, tags are turned down with the reason max.' },
+          { name: 'allowDuplicates', type: 'boolean', default: 'false', description: 'Off: “Design” and “design” count as one, and the second is turned down as a duplicate.' },
+          { name: 'onReject', type: "(tag, 'invalid' | 'duplicate' | 'max') => void", default: '—', description: 'Called for each tag turned down, with why. Show a Field error with it.' },
+          { name: 'addOnBlur', type: 'boolean', default: 'true', description: 'Adds what’s typed when the box loses focus, so nothing is lost on submit.' },
+          { name: 'name', type: 'string', default: '—', description: 'Sends one form value per tag, under that name. Web only.' },
+          { name: 'size / invalid / disabled', type: '—', default: "'md'", description: 'As on Input. The box grows a row at a time as the tags wrap.' },
+          { name: 'labels', type: 'Partial<TagInputLabels>', default: 'English', description: 'remove, added and removed: functions of the tag, for the ✕ button and the announcements.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Field label="Invite people" error={error}>
+  <TagInput
+    name="invite"
+    value={emails}
+    onValueChange={setEmails}
+    delimiters={[',', ';', ' ']}
+    validate={(tag) => isEmail(tag)}
+    max={5}
+    onReject={(tag, reason) => setError(messages[reason](tag))}
+  />
+</Field>
+
+// React Native: the same props; the return key adds a tag
+<TagInput value={topics} onValueChange={setTopics} placeholder="Add a topic" />
 `}
       />
     </Section>

@@ -109,6 +109,7 @@ export const docsNav: DocsGroup[] = [
       component('switch', 'Switch', 'An on or off toggle applied at once, with a spring thumb and contrast-checked track colors.'),
       component('table', 'Table', 'Rows and columns of data in a real table: sortable heads, selectable rows, amounts lined up at the end, totals, and an empty state. Scrolls sideways when wide.'),
       component('tabs', 'Tabs', 'Tabs built on Radix Tabs with a sliding thumb, arrow-key navigation and panels that fade in.'),
+      component('tag-input', 'TagInput', 'A text box that turns what you type into tags: Enter or a comma adds one, a pasted list adds them all. Validation, a maximum, no repeats.'),
       component('textarea', 'Textarea', 'Multi-line text input with the look of Input, and autoResize to grow with its text up to a maximum.'),
       component('time-picker', 'TimePicker', 'A field that opens columns of hours and minutes, with AM/PM where the locale uses it. The value is HH:mm, like a time input.'),
       component('toast', 'Toast', 'Toast notifications built on Radix Toast: success, error and action toasts that stack, swipe away, pause while hovered and reach screen readers.'),

@@ -139,3 +139,4 @@ export {
 } from './combobox.js';
 export { InputOTP, type InputOTPProps, type InputOTPPattern } from './input-otp.js';
 export { TimePicker, type TimePickerProps, type TimePickerLabels } from './time-picker.js';
+export { TagInput, type TagInputProps, type TagInputLabels, type TagRejectReason } from './tag-input.js';
