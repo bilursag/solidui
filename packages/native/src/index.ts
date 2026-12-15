@@ -134,3 +134,9 @@ export {
 export {
   Empty, EmptyMedia, EmptyTitle, EmptyDescription, EmptyActions, type EmptyProps, type EmptyMediaProps, type EmptyTextProps,
 } from './empty.js';
+export {
+  Combobox, ComboboxTrigger, ComboboxValue, ComboboxContent, ComboboxInput, ComboboxList, ComboboxEmpty, ComboboxGroup,
+  ComboboxSeparator, ComboboxItem,
+  type ComboboxProps, type ComboboxTriggerProps, type ComboboxValueProps, type ComboboxContentProps, type ComboboxInputProps,
+  type ComboboxItemProps,
+} from './combobox.js';

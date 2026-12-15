@@ -28,6 +28,7 @@ import {
   Table, TableBody, TableCaption, TableCell, TableEmpty, TableFooter, TableHead, TableHeader, TableRow, type TableSort,
   Calendar, DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
   Empty, EmptyActions, EmptyDescription, EmptyMedia, EmptyTitle,
+  Combobox, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -3021,6 +3022,158 @@ export function EmptySection() {
   <EmptyTitle>No projects yet</EmptyTitle>
   <EmptyDescription>Start one from scratch, or bring in your files.</EmptyDescription>
 </Empty>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Combobox ─────────────────────────────────────────────────────────────────
+const comboboxCountries = [
+  ['ar', 'Argentina'], ['au', 'Australia'], ['br', 'Brazil'], ['ca', 'Canada'], ['cl', 'Chile'], ['co', 'Colombia'],
+  ['de', 'Germany'], ['es', 'Spain'], ['fr', 'France'], ['gb', 'United Kingdom'], ['it', 'Italy'], ['jp', 'Japan'],
+  ['mx', 'Mexico'], ['nl', 'Netherlands'], ['pe', 'Peru'], ['pt', 'Portugal'], ['se', 'Sweden'], ['us', 'United States'],
+  ['uy', 'Uruguay'],
+] as const;
+
+const comboboxZones = [
+  { region: 'Americas', zones: [['America/Santiago', 'Santiago', ['Chile']], ['America/Buenos_Aires', 'Buenos Aires', ['Argentina']], ['America/Mexico_City', 'Mexico City', ['México', 'CDMX']], ['America/New_York', 'New York', ['Eastern', 'EST']], ['America/Los_Angeles', 'Los Angeles', ['Pacific', 'PST']]] },
+  { region: 'Europe', zones: [['Europe/London', 'London', ['GMT', 'UK']], ['Europe/Madrid', 'Madrid', ['España', 'CET']], ['Europe/Berlin', 'Berlin', ['Deutschland', 'CET']]] },
+  { region: 'Asia and Pacific', zones: [['Asia/Tokyo', 'Tokyo', ['Japan', 'JST']], ['Australia/Sydney', 'Sydney', ['Australia', 'AEST']]] },
+] as const;
+
+/** The lists mount in the pane (container) to take the pane's colors. */
+function ComboboxDemos() {
+  const [pane, setPane] = React.useState<HTMLDivElement | null>(null);
+  const [country, setCountry] = React.useState('cl');
+  const [zone, setZone] = React.useState<string>();
+  const [category, setCategory] = React.useState<string>();
+  return (
+    <>
+      <div ref={setPane} className="contents" />
+      <DemoRow label="In a Field: type to filter, ↑ ↓ and Enter to pick. Try “united” or a code like “jp”">
+        <div className="w-full max-w-xs">
+          <Field label="Country">
+            <Combobox value={country} onValueChange={setCountry}>
+              <ComboboxTrigger leading={<Globe />}>
+                <ComboboxValue placeholder="Choose a country" />
+              </ComboboxTrigger>
+              <ComboboxContent container={pane} label="Countries">
+                <ComboboxInput placeholder="Search countries…" />
+                <ComboboxList>
+                  <ComboboxEmpty>No country found</ComboboxEmpty>
+                  {comboboxCountries.map(([code, name]) => (
+                    <ComboboxItem key={code} value={code} keywords={[code]}>{name}</ComboboxItem>
+                  ))}
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+          </Field>
+        </div>
+      </DemoRow>
+      <DemoRow label="Groups with headings, and keywords that find a city by its country or its zone’s short name">
+        <div className="w-full max-w-xs">
+          <Field label="Time zone" hint="Used for reminders and reports.">
+            <Combobox value={zone} onValueChange={setZone}>
+              <ComboboxTrigger>
+                <ComboboxValue placeholder="Choose a time zone" />
+              </ComboboxTrigger>
+              <ComboboxContent container={pane} label="Time zones">
+                <ComboboxInput placeholder="Search cities…" />
+                <ComboboxList>
+                  <ComboboxEmpty>No city found</ComboboxEmpty>
+                  {comboboxZones.map(({ region, zones }) => (
+                    <ComboboxGroup key={region} heading={region}>
+                      {zones.map(([id, city, keywords]) => (
+                        <ComboboxItem key={id} value={id} keywords={keywords}>{city}</ComboboxItem>
+                      ))}
+                    </ComboboxGroup>
+                  ))}
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+          </Field>
+        </div>
+      </DemoRow>
+      <DemoRow label="With an error from Field, size=&quot;sm&quot;, and disabled">
+        <div className="flex w-full max-w-xs flex-col gap-4">
+          <Field label="Category" error={category ? undefined : 'Choose a category to publish.'}>
+            <Combobox value={category} onValueChange={setCategory}>
+              <ComboboxTrigger size="sm">
+                <ComboboxValue placeholder="Choose a category" />
+              </ComboboxTrigger>
+              <ComboboxContent container={pane} label="Categories">
+                <ComboboxInput placeholder="Search…" />
+                <ComboboxList>
+                  <ComboboxEmpty>Nothing found</ComboboxEmpty>
+                  <ComboboxItem value="lighting" leading={<Package />}>Lighting</ComboboxItem>
+                  <ComboboxItem value="furniture" leading={<Package />}>Furniture</ComboboxItem>
+                  <ComboboxItem value="kitchen" leading={<Package />}>Kitchen</ComboboxItem>
+                  <ComboboxItem value="garden" leading={<Package />} disabled>Garden (coming soon)</ComboboxItem>
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+          </Field>
+          <Combobox disabled defaultValue="cl">
+            <ComboboxTrigger size="sm" aria-label="Country">
+              <ComboboxValue>Chile</ComboboxValue>
+            </ComboboxTrigger>
+          </Combobox>
+        </div>
+      </DemoRow>
+    </>
+  );
+}
+
+export function ComboboxSection() {
+  return (
+    <Section
+      id="combobox"
+      eyebrow="Components"
+      title="Combobox"
+      description="Pick one option from a long list by typing: a field like Select’s, with a search box over the list. Typing filters it, ignoring case and accents, and an item’s keywords find it too; ↑ ↓ move through it and Enter picks. The chosen option is ticked, and highlighted when the list opens again. Built on Popover and Command. On React Native the list opens in a bottom sheet whose search box takes the keyboard. For a handful of options, Select is quicker."
+      importLine="import { Combobox, ComboboxTrigger, ComboboxValue, ComboboxContent, ComboboxInput, ComboboxList, ComboboxEmpty, ComboboxItem } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <ComboboxDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'value / defaultValue', type: 'string', default: '—', description: 'On <Combobox>: the chosen item’s value, controlled or starting. onValueChange gets the new one.' },
+          { name: 'name', type: 'string', default: '—', description: 'Adds a hidden input with the value, so forms get it. Web only.' },
+          { name: 'search / onSearchChange', type: 'string', default: '—', description: 'The search text, controlled. Otherwise it starts empty each time the list opens.' },
+          { name: 'shouldFilter', type: 'boolean', default: 'true', description: 'Turn it off to filter yourself, for instance with results from a server, and show only the items you want.' },
+          { name: 'filter', type: '(value, search, keywords) => boolean', default: 'every word', description: 'Decides whether an item matches. By default every word of the search appears in its text or keywords.' },
+          { name: 'ComboboxTrigger', type: 'component', default: '—', description: 'The field, like SelectTrigger: size, invalid and leading. Inside a Field it takes the label, the hint and the error.' },
+          { name: 'ComboboxValue', type: 'component', default: '—', description: 'The chosen item’s text, or the placeholder. Children replace the text.' },
+          { name: 'ComboboxContent', type: 'component', default: '—', description: 'The panel, as wide as the field. label names it for screen readers; align and container as on PopoverContent. On React Native, a title.' },
+          { name: 'ComboboxItem', type: 'component', default: '—', description: 'One option: value, keywords, disabled, leading (icon on React Native) and onSelect. Its text is what the field shows.' },
+          { name: 'ComboboxInput / List / Empty / Group / Separator', type: 'component', default: '—', description: 'The search box, the scrolling list, what shows when nothing matches, headed groups and a line between them, as in Command.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Field label="Country">
+  <Combobox value={country} onValueChange={setCountry}>
+    <ComboboxTrigger>
+      <ComboboxValue placeholder="Choose a country" />
+    </ComboboxTrigger>
+    <ComboboxContent label="Countries">
+      <ComboboxInput placeholder="Search countries…" />
+      <ComboboxList>
+        <ComboboxEmpty>No country found</ComboboxEmpty>
+        {countries.map((c) => (
+          <ComboboxItem key={c.code} value={c.code} keywords={[c.code]}>
+            {c.name}
+          </ComboboxItem>
+        ))}
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+</Field>
+
+// React Native: the same parts; the list opens in a bottom sheet
+<ComboboxContent title="Country" label="Search countries">…</ComboboxContent>
 `}
       />
     </Section>
