@@ -29,7 +29,7 @@ import {
   DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
   Empty, EmptyActions, EmptyDescription, EmptyMedia, EmptyTitle,
   Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue,
-  InputOTP,
+  InputOTP, TimePicker,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -80,6 +80,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [openOrder, setOpenOrder] = useState('#1044');
   const [delivery, setDelivery] = useState<Date>();
   const [trip, setTrip] = useState<DateRange>();
+  const [pickup, setPickup] = useState<string>();
   const [palette, setPalette] = useState(false);
   const { colors } = useTheme();
   const run = (what: string) => {
@@ -307,6 +308,26 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 value={trip}
                 onValueChange={setTrip}
                 labels={{ previousMonth: 'Mes anterior', nextMonth: 'Mes siguiente', today: 'hoy', dialog: 'Elige las fechas' }}
+              />
+            </Field>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>TimePicker</CardTitle>
+            <CardDescription>Hours and minutes in a bottom sheet; the value is HH:mm.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Field label="Pickup time" hint={pickup ? `The value is "${pickup}".` : 'Every 15 minutes, 9 AM to 6 PM.'}>
+              <TimePicker locale="en-US" value={pickup} onValueChange={setPickup} min="09:00" max="18:00" minuteStep={15} />
+            </Field>
+            <Field label="Hora de la reserva">
+              <TimePicker
+                locale="es-ES"
+                placeholder="Elige una hora"
+                defaultValue="20:30"
+                labels={{ dialog: 'Elige una hora', hours: 'Horas', minutes: 'Minutos', done: 'Listo' }}
               />
             </Field>
           </CardContent>

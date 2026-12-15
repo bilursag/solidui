@@ -29,7 +29,7 @@ import {
   Calendar, DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
   Empty, EmptyActions, EmptyDescription, EmptyMedia, EmptyTitle,
   Combobox, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue,
-  InputOTP,
+  InputOTP, TimePicker,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -3850,6 +3850,84 @@ const [trip, setTrip] = useState<DateRange>()
 
 // React Native: the same props; the calendar opens in a bottom sheet, days give on the spring with a haptic
 <DatePicker value={date} onValueChange={setDate} />
+`}
+      />
+    </Section>
+  );
+}
+
+// ── TimePicker ───────────────────────────────────────────────────────────────
+function TimePickerDemos() {
+  const [pickup, setPickup] = React.useState<string | undefined>(undefined);
+  const [reserva, setReserva] = React.useState('20:30');
+  return (
+    <>
+      <DemoRow label="In a Field, every 15 minutes between 9:00 and 18:00, on a 12-hour clock (en-US)" className="block">
+        <div className="max-w-sm">
+          <Field label="Pickup time" hint={pickup ? `The value is "${pickup}".` : 'We open from 9 AM to 6 PM.'}>
+            <TimePicker locale="en-US" value={pickup} onValueChange={setPickup} min="09:00" max="18:00" minuteStep={15} />
+          </Field>
+        </div>
+      </DemoRow>
+      <DemoRow label="In Spanish (es-ES, a 24-hour clock), with translated labels" className="block">
+        <div className="max-w-sm">
+          <Field label="Hora de la reserva">
+            <TimePicker
+              locale="es-ES"
+              placeholder="Elige una hora"
+              value={reserva}
+              onValueChange={setReserva}
+              labels={{ dialog: 'Elige una hora', hours: 'Horas', minutes: 'Minutos', done: 'Listo' }}
+            />
+          </Field>
+        </div>
+      </DemoRow>
+      <DemoRow label="hourCycle={24} with every minute, size=&quot;sm&quot;, and disabled" className="block">
+        <div className="flex max-w-sm flex-col gap-3">
+          <TimePicker locale="en-US" hourCycle={24} minuteStep={1} size="sm" aria-label="Alarm" />
+          <TimePicker locale="en-US" defaultValue="07:45" disabled aria-label="Alarm, disabled" />
+        </div>
+      </DemoRow>
+    </>
+  );
+}
+
+export function TimePickerSection() {
+  return (
+    <Section
+      id="time-picker"
+      eyebrow="Components"
+      title="TimePicker"
+      description="A field that opens a panel to pick a time of day: a column of hours and one of minutes, plus AM/PM where the locale writes times that way. It looks like DatePicker and writes the time in the locale’s words, but the value is always “HH:mm” on a 24-hour clock, like <input type=&quot;time&quot;>. Picking in a column changes the time at once; Done, Enter, Escape or a click outside close it. From the keyboard, ↑ ↓ pick in a column and ← → move between columns. On React Native the columns open in a bottom sheet."
+      importLine="import { TimePicker } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <TimePickerDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'value / defaultValue', type: 'string', default: '—', description: 'The time as "HH:mm", 24-hour: "14:30". onValueChange gets the new one each time a column changes.' },
+          { name: 'minuteStep', type: 'number', default: '5', description: 'Minutes between the offered ones; 1 offers all 60. A value between them is offered too.' },
+          { name: 'min / max', type: 'string', default: '—', description: 'The earliest and latest times that can be picked, as "HH:mm". Hours and minutes outside are off.' },
+          { name: 'locale', type: 'string', default: 'the browser’s', description: 'How the time is written, the AM/PM words, and whether there is an AM/PM column. Rendering on a server? Pass one, so the server and the browser write the time alike.' },
+          { name: 'hourCycle', type: '12 | 24', default: 'the locale’s', description: 'Shows or hides the AM/PM column whatever the locale. The value stays 24-hour.' },
+          { name: 'name', type: 'string', default: '—', description: 'Adds a hidden input with the value as "HH:mm", so forms get it. Web only.' },
+          { name: 'size / invalid / disabled', type: '—', default: "'md'", description: 'As on DatePicker. Inside <Field error> it shows as invalid by itself.' },
+          { name: 'labels', type: 'Partial<TimePickerLabels>', default: 'English', description: 'dialog, hours, minutes, period and done: the panel’s and columns’ names for screen readers, and the button.' },
+          { name: 'open / onOpenChange', type: 'boolean', default: '—', description: 'The panel’s open state, controlled.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Field label="Pickup time">
+  <TimePicker name="pickup" value={time} onValueChange={setTime} min="09:00" max="18:00" minuteStep={15} />
+</Field>
+
+// Spanish, 24-hour
+<TimePicker locale="es-ES" labels={{ dialog: 'Elige una hora', hours: 'Horas', minutes: 'Minutos', done: 'Listo' }} />
+
+// React Native: the same props; the columns open in a bottom sheet
+<TimePicker value={time} onValueChange={setTime} />
 `}
       />
     </Section>
