@@ -8,6 +8,7 @@ import {
   ArrowRightIcon, CopyIcon, DotsThreeIcon, EnvelopeSimpleIcon, FolderIcon, PencilSimpleIcon, GlobeIcon, GridFourIcon, HeartIcon, ListIcon, MoonIcon,
   BellIcon, GearIcon, TrayIcon, SlidersHorizontalIcon, SunIcon, TrashIcon,
   MagnifyingGlassIcon, PackageIcon, PlusIcon, ReceiptIcon, UsersIcon, HouseIcon,
+  TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon, TextBIcon, TextItalicIcon, TextUnderlineIcon,
 } from 'phosphor-react-native';
 import {
   Avatar, AvatarGroup, Badge, BrandGradient, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
@@ -25,7 +26,7 @@ import {
   Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
   Pagination,
   Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow, type TableSort,
-  DatePicker, type DateRange, Separator,
+  DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -60,6 +61,9 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [volume, setVolume] = useState(60);
   const [price, setPrice] = useState([40, 160]);
   const [alertShown, setAlertShown] = useState(true);
+  const [marks, setMarks] = useState<string[]>(['bold']);
+  const [align, setAlign] = useState('left');
+  const [saved, setSaved] = useState(false);
   const [resultsPage, setResultsPage] = useState(6);
   const [totalSort, setTotalSort] = useState<TableSort>('descending');
   const [openOrder, setOpenOrder] = useState('#1044');
@@ -398,6 +402,37 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
               <Text variant="body-sm" weight="semibold" tone="ink-2">Components</Text>
             </View>
             <Separator>or</Separator>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Toggle</CardTitle>
+            <CardDescription>Buttons that stay pressed: alone, or in a group with one or many on.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <View className="flex-row flex-wrap items-center gap-3">
+              <ToggleGroup type="multiple" value={marks} onValueChange={setMarks} accessibilityLabel="Text style">
+                <ToggleGroupItem value="bold" icon={TextBIcon} accessibilityLabel="Bold" />
+                <ToggleGroupItem value="italic" icon={TextItalicIcon} accessibilityLabel="Italic" />
+                <ToggleGroupItem value="underline" icon={TextUnderlineIcon} accessibilityLabel="Underline" />
+              </ToggleGroup>
+              <Separator orientation="vertical" className="h-6" />
+              <ToggleGroup type="single" value={align} onValueChange={setAlign} accessibilityLabel="Alignment">
+                <ToggleGroupItem value="left" icon={TextAlignLeftIcon} accessibilityLabel="Align left" />
+                <ToggleGroupItem value="center" icon={TextAlignCenterIcon} accessibilityLabel="Align center" />
+                <ToggleGroupItem value="right" icon={TextAlignRightIcon} accessibilityLabel="Align right" />
+              </ToggleGroup>
+            </View>
+            <View className="flex-row flex-wrap gap-2">
+              <Toggle variant="secondary" icon={HeartIcon} pressed={saved} onPressedChange={setSaved}>
+                {saved ? 'Saved' : 'Save'}
+              </Toggle>
+              <ToggleGroup type="single" variant="secondary" shape="rounded" size="sm" defaultValue="grid" accessibilityLabel="View">
+                <ToggleGroupItem value="grid" icon={GridFourIcon}>Grid</ToggleGroupItem>
+                <ToggleGroupItem value="list" icon={ListIcon}>List</ToggleGroupItem>
+              </ToggleGroup>
+            </View>
           </CardContent>
         </Card>
 

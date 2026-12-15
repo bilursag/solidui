@@ -26,7 +26,7 @@ import {
   Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
   Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, paginationRange,
   Table, TableBody, TableCaption, TableCell, TableEmpty, TableFooter, TableHead, TableHeader, TableRow, type TableSort,
-  Calendar, DatePicker, type DateRange, Separator,
+  Calendar, DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -2833,6 +2833,101 @@ export function SeparatorSection() {
 
 // React Native: the same props
 <Separator decorative={false} />
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Toggle ───────────────────────────────────────────────────────────────────
+function ToggleDemos() {
+  const [favorite, setFavorite] = React.useState(true);
+  const [marks, setMarks] = React.useState<string[]>(['bold']);
+  const [align, setAlign] = React.useState('left');
+  const [view, setView] = React.useState('grid');
+  return (
+    <>
+      <DemoRow label="A Toggle alone: ghost (default) and secondary, off and on">
+        <Toggle aria-label="Bold"><Bold /></Toggle>
+        <Toggle aria-label="Italic" defaultPressed><Italic /></Toggle>
+        <Toggle variant="secondary" pressed={favorite} onPressedChange={setFavorite}>
+          <Heart />
+          {favorite ? 'Saved' : 'Save'}
+        </Toggle>
+        <Toggle variant="secondary" disabled>Disabled</Toggle>
+      </DemoRow>
+      <DemoRow label="type=&quot;multiple&quot;: any number on, as in a text editor’s toolbar">
+        <ToggleGroup type="multiple" value={marks} onValueChange={setMarks} aria-label="Text style">
+          <ToggleGroupItem value="bold" aria-label="Bold"><Bold /></ToggleGroupItem>
+          <ToggleGroupItem value="italic" aria-label="Italic"><Italic /></ToggleGroupItem>
+          <ToggleGroupItem value="underline" aria-label="Underline"><Underline /></ToggleGroupItem>
+        </ToggleGroup>
+        <Separator orientation="vertical" className="h-6 self-center" />
+        <ToggleGroup type="single" value={align} onValueChange={setAlign} aria-label="Alignment">
+          <ToggleGroupItem value="left" aria-label="Align left"><AlignLeft /></ToggleGroupItem>
+          <ToggleGroupItem value="center" aria-label="Align center"><AlignCenter /></ToggleGroupItem>
+          <ToggleGroupItem value="right" aria-label="Align right"><AlignRight /></ToggleGroupItem>
+        </ToggleGroup>
+      </DemoRow>
+      <DemoRow label="type=&quot;single&quot; with text, variant=&quot;secondary&quot; and shape=&quot;rounded&quot;">
+        <ToggleGroup type="single" variant="secondary" shape="rounded" value={view} onValueChange={(v) => v && setView(v)} aria-label="View">
+          <ToggleGroupItem value="grid"><LayoutGrid />Grid</ToggleGroupItem>
+          <ToggleGroupItem value="list"><List />List</ToggleGroupItem>
+        </ToggleGroup>
+      </DemoRow>
+      <DemoRow label="size: sm, md (default), lg">
+        {(['sm', 'md', 'lg'] as const).map((size) => (
+          <ToggleGroup key={size} type="multiple" size={size} defaultValue={['bold']} aria-label={`Text style, ${size}`}>
+            <ToggleGroupItem value="bold" aria-label="Bold"><Bold /></ToggleGroupItem>
+            <ToggleGroupItem value="italic" aria-label="Italic"><Italic /></ToggleGroupItem>
+            <ToggleGroupItem value="link" aria-label="Link"><Link2 /></ToggleGroupItem>
+          </ToggleGroup>
+        ))}
+      </DemoRow>
+    </>
+  );
+}
+
+export function ToggleSection() {
+  return (
+    <Section
+      id="toggle"
+      eyebrow="Components"
+      title="Toggle"
+      description="A button that stays pressed until it’s pressed again: bold in an editor, a favorite, a grid view. The ghost variant is quiet while off and takes the brand tint while on; secondary sits on the gray fill and takes the brand color. ToggleGroup puts a few in a row that work as one: at most one on, or any number. Built on Radix Toggle and ToggleGroup, so screen readers hear whether each is pressed, and Tab enters a group once while the arrow keys move inside it. For a setting that applies at once, use a Switch; for exactly one choice always made, a SegmentedControl."
+      importLine="import { Toggle, ToggleGroup, ToggleGroupItem } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <ToggleDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'pressed / defaultPressed', type: 'boolean', default: 'false', description: 'On <Toggle>: whether it’s on, controlled or starting. onPressedChange gets the new state.' },
+          { name: 'variant', type: "'ghost' | 'secondary'", default: "'ghost'", description: 'ghost: quiet while off, the brand tint while on. secondary: the gray fill while off, the brand color while on.' },
+          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: '36, 44 or 52 px tall (32, 36 or 40 on a desktop), and square with an icon alone.' },
+          { name: 'shape', type: "'pill' | 'rounded'", default: "'pill'", description: 'Fully round ends, or rounded corners like Button’s shape="rounded".' },
+          { name: 'type', type: "'single' | 'multiple'", default: '—', description: 'On <ToggleGroup>, required: at most one on (pressing it again turns it off), or any number.' },
+          { name: 'value / defaultValue', type: 'string | string[]', default: '—', description: 'On <ToggleGroup>: the value that’s on (single, "" for none) or the values that are (multiple). onValueChange gets the new one.' },
+          { name: 'ToggleGroupItem', type: 'component', default: '—', description: 'One toggle in the group, with its value. It takes the group’s variant, size and shape unless you give it its own.' },
+          { name: 'icon', type: 'IconComponent', default: '—', description: 'React Native only: the icon before the text (or alone, with accessibilityLabel). On the web, put the icon inside.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Toggle aria-label="Bold" pressed={bold} onPressedChange={setBold}>
+  <Bold />
+</Toggle>
+
+<ToggleGroup type="multiple" value={marks} onValueChange={setMarks} aria-label="Text style">
+  <ToggleGroupItem value="bold" aria-label="Bold"><Bold /></ToggleGroupItem>
+  <ToggleGroupItem value="italic" aria-label="Italic"><Italic /></ToggleGroupItem>
+</ToggleGroup>
+
+// React Native: icons go in the icon prop
+<ToggleGroup type="single" value={align} onValueChange={setAlign} accessibilityLabel="Alignment">
+  <ToggleGroupItem value="left" icon={TextAlignLeftIcon} accessibilityLabel="Align left" />
+  <ToggleGroupItem value="center" icon={TextAlignCenterIcon} accessibilityLabel="Align center" />
+</ToggleGroup>
 `}
       />
     </Section>
