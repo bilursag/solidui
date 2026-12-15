@@ -1,0 +1,6 @@
+---
+"@bilursag/solidui-react": minor
+"@bilursag/solidui-native": minor
+---
+
+Add FileUpload: a drop zone and the list of files picked. On the web, clicking the zone (or pressing Enter on it) opens the file dialog, and files can be dropped on it; on React Native it opens the picker you pass in `pick` (expo-document-picker or expo-image-picker assets go straight in; under React Native Web it defaults to the browser's dialog). `accept` ("image/*", ".pdf", "application/pdf"), `maxSize` in bytes, `maxFiles` and `multiple` (off: one file, and a new one replaces it) decide what gets in. Files turned down call `onReject` with the reason (`'type'`, `'size'`, `'duplicate'` for the same name and size, or `'max'`), after `onValueChange`. Each file shows as a row with a preview for images (the file icon for others and for images that don't load), its size, an ✕ and, with `progress`, an upload bar: uploading is up to you. `description` and `icon` dress the zone, `locale` formats the sizes, and `formatBytes` is exported. `name` sends the files with a form on the web. Inside a Field it takes the label, the hint and the error. Screen readers hear each file added or removed; `labels` translates the text.

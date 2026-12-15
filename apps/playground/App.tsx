@@ -29,9 +29,10 @@ import {
   DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
   Empty, EmptyActions, EmptyDescription, EmptyMedia, EmptyTitle,
   Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue,
-  InputOTP, TimePicker, TagInput,
+  InputOTP, TimePicker, TagInput, FileUpload, type PickedFile,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
+import * as DocumentPicker from 'expo-document-picker';
 import Svg, { G, Path } from 'react-native-svg';
 
 /** The two capsules of the SolidUI "S" (brand/isotipo.svg), in the color given. */
@@ -83,6 +84,8 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [pickup, setPickup] = useState<string>();
   const [topics, setTopics] = useState(['Design', 'React']);
   const [topicError, setTopicError] = useState<string>();
+  const [attachments, setAttachments] = useState<PickedFile[]>([]);
+  const [attachmentError, setAttachmentError] = useState<string>();
   const [palette, setPalette] = useState(false);
   const { colors } = useTheme();
   const run = (what: string) => {
@@ -523,6 +526,37 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                   setTopicError(reason === 'max' ? 'Up to 5 topics.' : `${tag} is already there.`)
                 }
                 placeholder="Add a topic"
+              />
+            </Field>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>FileUpload</CardTitle>
+            <CardDescription>Opens the document picker; images get a preview. Try a fourth file, or a video.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Field label="Attachments" error={attachmentError}>
+              <FileUpload
+                value={attachments}
+                onValueChange={(next) => { setAttachments(next); setAttachmentError(undefined); }}
+                accept="image/*, application/pdf"
+                maxFiles={3}
+                maxSize={10_000_000}
+                onReject={(file, reason) =>
+                  setAttachmentError(
+                    reason === 'type' ? `${file.name} is not an image or a PDF.`
+                      : reason === 'size' ? `${file.name} is over 10 MB.`
+                      : reason === 'duplicate' ? `${file.name} is already attached.`
+                      : 'Up to 3 files.',
+                  )
+                }
+                pick={async ({ multiple, accept }) => {
+                  const result = await DocumentPicker.getDocumentAsync({ multiple, type: accept.length ? accept : '*/*' });
+                  return result.canceled ? null : result.assets;
+                }}
+                description="Images or PDFs, up to 10 MB. 3 at most."
               />
             </Field>
           </CardContent>
