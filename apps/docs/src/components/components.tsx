@@ -26,7 +26,7 @@ import {
   Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
   Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, paginationRange,
   Table, TableBody, TableCaption, TableCell, TableEmpty, TableFooter, TableHead, TableHeader, TableRow, type TableSort,
-  Calendar, DatePicker, type DateRange,
+  Calendar, DatePicker, type DateRange, Separator,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -2759,6 +2759,80 @@ export function AlertSection() {
   <AlertTitle>We couldn’t save your changes</AlertTitle>
   <AlertDescription>Check your connection and try again.</AlertDescription>
 </Alert>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Separator ────────────────────────────────────────────────────────────────
+export function SeparatorSection() {
+  return (
+    <Section
+      id="separator"
+      eyebrow="Components"
+      title="Separator"
+      description="A thin line in the theme’s line color between groups of content: the parts of a card, links in a footer, buttons in a toolbar. Give it text and the text sits in the middle, as in “or” between two ways to sign in. It’s decorative by default, so screen readers skip it; pass decorative={false} when it splits the content into parts."
+      importLine="import { Separator } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <DemoRow label="Across, between the parts of a card">
+          <Card className="w-full max-w-sm">
+            <CardHeader>
+              <CardTitle>Order #1042</CardTitle>
+              <CardDescription>Placed on 14 December</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-4">
+              <Separator />
+              <div className="flex justify-between text-body-sm font-medium text-ink-2">
+                <span>2 items</span>
+                <span className="font-semibold text-ink">$48.00</span>
+              </div>
+            </CardContent>
+          </Card>
+        </DemoRow>
+        <DemoRow label="orientation=&quot;vertical&quot;, between items in a row">
+          <div className="flex h-5 items-center gap-3 font-rounded text-body-sm font-semibold text-ink-2">
+            <a href="#separator" className="hover:text-ink">Docs</a>
+            <Separator orientation="vertical" />
+            <a href="#separator" className="hover:text-ink">Components</a>
+            <Separator orientation="vertical" />
+            <a href="#separator" className="hover:text-ink">Changelog</a>
+          </div>
+        </DemoRow>
+        <DemoRow label="With text in the middle">
+          <div className="flex w-full max-w-sm flex-col gap-4">
+            <Button variant="surface" block>
+              <Mail />
+              Continue with email
+            </Button>
+            <Separator>or</Separator>
+            <Button variant="secondary" block>
+              <Globe />
+              Continue with Google
+            </Button>
+          </div>
+        </DemoRow>
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'A line across, or up and down between items in a row (it stretches to the row’s height).' },
+          { name: 'decorative', type: 'boolean', default: 'true', description: 'Screen readers skip it. Set it to false when it splits the content into parts, and it’s announced as a separator.' },
+          { name: 'children', type: 'ReactNode', default: '—', description: 'Text in the middle of the line, such as “or”.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Separator />
+
+<div className="flex h-5 items-center gap-3">
+  Docs <Separator orientation="vertical" /> Components
+</div>
+
+<Separator>or</Separator>
+
+// React Native: the same props
+<Separator decorative={false} />
 `}
       />
     </Section>

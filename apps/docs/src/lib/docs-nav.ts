@@ -98,6 +98,7 @@ export const docsNav: DocsGroup[] = [
       component('radio-group', 'RadioGroup', 'One choice out of a few, with real radio inputs: Tab enters once and the arrow keys move the choice.'),
       component('segmented-control', 'SegmentedControl', 'A few options side by side, one chosen, with a thumb that slides on a spring. Keyboard and form friendly.'),
       component('select', 'Select', 'A select built on Radix Select, with typeahead, keyboard support, groups and icons, and a hidden native select so forms get the value.'),
+      component('separator', 'Separator', 'A thin line between groups of content, across or up and down, with optional text in the middle such as “or”. Decorative unless you say otherwise.'),
       component('sidebar', 'Sidebar', 'A column of navigation beside the page for apps and dashboards: it folds away, and becomes a drawer on narrow screens. Web only.'),
       component('skeleton', 'Skeleton', 'Placeholders in the shape of content that’s still loading, so the layout doesn’t jump. They pulse softly and hold still under reduced motion.'),
       component('slider', 'Slider', 'Pick a number or a range by dragging along a track, built on Radix Slider: keyboard steps, a value bubble, and a spring thumb.'),
