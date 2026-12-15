@@ -4,7 +4,7 @@ import * as React from 'react';
 import {
   AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Calendar as CalendarIcon, Car, ChevronDown, Copy, Ellipsis, Eye, EyeOff, Folder, Footprints, Globe, Heart,
   Inbox, LayoutGrid, List, LogOut, Mail, Menu, Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2, User, Users,
-  Archive, FileDown, Package, Receipt, Send, UserPlus, Bold, Italic, Underline, Link2, House,
+  Archive, FileDown, Package, Receipt, Send, UserPlus, Bold, Italic, Underline, Link2, House, FileText,
 } from 'lucide-react';
 import {
   Avatar, AvatarGroup, Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Field, Fieldset, Input,
@@ -29,7 +29,7 @@ import {
   Calendar, DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
   Empty, EmptyActions, EmptyDescription, EmptyMedia, EmptyTitle,
   Combobox, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue,
-  InputOTP, TimePicker, TagInput, type TagRejectReason,
+  InputOTP, TimePicker, TagInput, type TagRejectReason, FileUpload, type FileRejectReason,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -4023,6 +4023,134 @@ export function TagInputSection() {
 
 // React Native: the same props; the return key adds a tag
 <TagInput value={topics} onValueChange={setTopics} placeholder="Add a topic" />
+`}
+      />
+    </Section>
+  );
+}
+
+// ── FileUpload ───────────────────────────────────────────────────────────────
+const photoRejectMessage: Record<FileRejectReason, (name: string) => string> = {
+  type: (name) => `${name} is not a PNG, JPG or WebP image.`,
+  size: (name) => `${name} is over 5 MB.`,
+  duplicate: (name) => `${name} is already on the list.`,
+  max: () => 'Up to 4 photos.',
+};
+
+/** Pretends to upload each file: a bit more every few hundred milliseconds. */
+function useFakeUpload(files: File[]) {
+  const [sent, setSent] = React.useState(() => new Map<File, number>());
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setSent((prev) => {
+        if (files.every((f) => (prev.get(f) ?? 0) >= 100)) return prev;
+        const next = new Map(prev);
+        for (const f of files) next.set(f, Math.min(100, (prev.get(f) ?? 0) + 6 + Math.random() * 14));
+        return next;
+      });
+    }, 350);
+    return () => clearInterval(timer);
+  }, [files]);
+  return (file: File) => sent.get(file) ?? 0;
+}
+
+function FileUploadDemos() {
+  const [photos, setPhotos] = React.useState<File[]>([]);
+  const [error, setError] = React.useState<string>();
+  const [reports, setReports] = React.useState<File[]>([]);
+  const progress = useFakeUpload(reports);
+  return (
+    <>
+      <DemoRow label="In a Field, with accept, maxSize, maxFiles and onReject: try a PDF, or a fifth photo" className="block">
+        <div className="max-w-md">
+          <Field label="Photos" hint="They show on your listing in this order." error={error}>
+            <FileUpload
+              name="photos"
+              accept="image/png, image/jpeg, image/webp"
+              maxSize={5_000_000}
+              maxFiles={4}
+              value={photos}
+              onValueChange={(next) => { setPhotos(next); setError(undefined); }}
+              onReject={(file, reason) => setError(photoRejectMessage[reason](file.name))}
+              description="PNG, JPG or WebP, up to 5 MB each. 4 at most."
+            />
+          </Field>
+        </div>
+      </DemoRow>
+      <DemoRow label="progress: a bar under each file while you upload it (here, a pretend upload)" className="block">
+        <div className="max-w-md">
+          <Field label="Reports">
+            <FileUpload value={reports} onValueChange={setReports} progress={progress} description="Any file. They upload as soon as you add them." />
+          </Field>
+        </div>
+      </DemoRow>
+      <DemoRow label="multiple={false}: one file, a new one replaces it; a custom icon; and disabled" className="block">
+        <div className="flex max-w-md flex-col gap-4">
+          <Field label="Résumé">
+            <FileUpload multiple={false} accept=".pdf,.doc,.docx" icon={<FileText />} description="PDF or Word." />
+          </Field>
+          <FileUpload disabled aria-label="Attachments, disabled" description="Uploads are paused." />
+        </div>
+      </DemoRow>
+    </>
+  );
+}
+
+export function FileUploadSection() {
+  return (
+    <Section
+      id="file-upload"
+      eyebrow="Components"
+      title="FileUpload"
+      description="A drop zone and the files picked: photos for a listing, a résumé, attachments. Click it (or press Enter) to open the file dialog, or drop files on it. Files of other types, over maxSize, repeats and those past maxFiles are turned down, and onReject says why. Each file shows as a row with a preview for images, its size, an optional upload bar and an ✕. It picks; uploading is up to you. On React Native it opens the picker you pass, such as expo-document-picker."
+      importLine="import { FileUpload } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <FileUploadDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'value / defaultValue', type: 'File[]', default: '[]', description: 'The files, controlled or starting. onValueChange gets the new list after each add or removal. On React Native, PickedFile[]: { uri, name, size, mimeType }.' },
+          { name: 'accept', type: 'string', default: '—', description: 'As in <input accept>: "image/*", ".pdf", "application/pdf", comma-separated. It filters the dialog, and dropped files are checked against it too.' },
+          { name: 'maxSize', type: 'number', default: '—', description: 'The largest file it takes, in bytes (5 MB is 5_000_000).' },
+          { name: 'maxFiles', type: 'number', default: '—', description: 'The most files it holds.' },
+          { name: 'multiple', type: 'boolean', default: 'true', description: 'Off: it holds one file, and a new one takes its place.' },
+          { name: 'onReject', type: "(file, 'type' | 'size' | 'duplicate' | 'max') => void", default: '—', description: 'Called for each file turned down, with why. Show a Field error with it. A repeat is the same name and size.' },
+          { name: 'progress', type: '(file) => number | null | undefined', default: '—', description: 'How far each file has uploaded, 0–100, as a bar under its name. null while unknown, undefined for no bar.' },
+          { name: 'description / icon', type: 'ReactNode', default: '—', description: 'A line under the call to action, and an icon to replace the upload arrow.' },
+          { name: 'name', type: 'string', default: '—', description: 'Sends the files with a <form>, under that name. Web only.' },
+          { name: 'pick', type: '(options) => Promise<PickedFile[] | null>', default: 'web: file dialog', description: 'React Native only: opens a picker and returns what was picked. Required on iOS and Android.' },
+          { name: 'locale', type: 'string', default: 'the browser’s', description: 'For the sizes: “4.2 MB” or “4,2 MB”. formatBytes is exported for your own text.' },
+          { name: 'invalid / disabled', type: 'boolean', default: 'false', description: 'As on Input. Inside a <Field>, the label names the zone.' },
+          { name: 'labels', type: 'Partial<FileUploadLabels>', default: 'English', description: 'choose and drop (the zone’s text), remove and progress (functions of the file name), and the added and removed announcements.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Field label="Photos" error={error}>
+  <FileUpload
+    accept="image/png, image/jpeg"
+    maxSize={5_000_000}
+    maxFiles={4}
+    value={photos}
+    onValueChange={setPhotos}
+    onReject={(file, reason) => setError(messages[reason](file.name))}
+    progress={(file) => uploads.get(file)}
+    description="PNG or JPG, up to 5 MB each"
+  />
+</Field>
+
+// React Native: pass a picker (on the web it opens the browser's dialog)
+import * as DocumentPicker from 'expo-document-picker';
+
+<FileUpload
+  value={files}
+  onValueChange={setFiles}
+  pick={async ({ multiple }) => {
+    const result = await DocumentPicker.getDocumentAsync({ multiple });
+    return result.canceled ? null : result.assets;
+  }}
+/>
 `}
       />
     </Section>

@@ -1947,6 +1947,97 @@
  },
  {
   "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-value-defaultvalue",
+  "title": "value / defaultValue",
+  "text": "The files, controlled or starting. onValueChange gets the new list after each add or removal. On React Native, PickedFile[]: { uri, name, size, mimeType }."
+ },
+ {
+  "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-accept",
+  "title": "accept",
+  "text": "As in <input accept>: \"image/*\", \".pdf\", \"application/pdf\", comma-separated. It filters the dialog, and dropped files are checked against it too."
+ },
+ {
+  "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-maxsize",
+  "title": "maxSize",
+  "text": "The largest file it takes, in bytes (5 MB is 5_000_000)."
+ },
+ {
+  "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-maxfiles",
+  "title": "maxFiles",
+  "text": "The most files it holds."
+ },
+ {
+  "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-multiple",
+  "title": "multiple",
+  "text": "Off: it holds one file, and a new one takes its place."
+ },
+ {
+  "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-onreject",
+  "title": "onReject",
+  "text": "Called for each file turned down, with why. Show a Field error with it. A repeat is the same name and size."
+ },
+ {
+  "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-progress",
+  "title": "progress",
+  "text": "How far each file has uploaded, 0–100, as a bar under its name. null while unknown, undefined for no bar."
+ },
+ {
+  "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-description-icon",
+  "title": "description / icon",
+  "text": "A line under the call to action, and an icon to replace the upload arrow."
+ },
+ {
+  "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-name",
+  "title": "name",
+  "text": "Sends the files with a <form>, under that name. Web only."
+ },
+ {
+  "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-pick",
+  "title": "pick",
+  "text": "React Native only: opens a picker and returns what was picked. Required on iOS and Android."
+ },
+ {
+  "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-locale",
+  "title": "locale",
+  "text": "For the sizes: “4.2 MB” or “4,2 MB”. formatBytes is exported for your own text."
+ },
+ {
+  "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-invalid-disabled",
+  "title": "invalid / disabled",
+  "text": "As on Input. Inside a <Field>, the label names the zone."
+ },
+ {
+  "kind": "prop",
+  "page": "file-upload",
+  "anchor": "file-upload-prop-labels",
+  "title": "labels",
+  "text": "choose and drop (the zone’s text), remove and progress (functions of the file name), and the added and removed announcements."
+ },
+ {
+  "kind": "prop",
   "page": "toast",
   "anchor": "toast-prop-title-description",
   "title": "title / description",

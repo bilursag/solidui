@@ -143,3 +143,6 @@ export {
 export { InputOTP, type InputOTPProps, type InputOTPRef, type InputOTPPattern } from './input-otp.js';
 export { TimePicker, type TimePickerProps, type TimePickerLabels } from './time-picker.js';
 export { TagInput, type TagInputProps, type TagInputLabels, type TagRejectReason } from './tag-input.js';
+export {
+  FileUpload, formatBytes, type FileUploadProps, type FileUploadLabels, type FileRejectReason, type PickedFile,
+} from './file-upload.js';

@@ -89,6 +89,7 @@ export const docsNav: DocsGroup[] = [
       component('dropdown-menu', 'DropdownMenu', 'A menu of actions built on Radix DropdownMenu, with icons, shortcuts, danger items, checkbox and radio items. A bottom sheet on React Native.'),
       component('empty', 'Empty', 'What a list, a table or a page shows while it has nothing in it: an icon, a title, a line on what to do, and the action that fixes it.'),
       component('field', 'Field and Fieldset', 'Field wires a label, a hint and an error to any control: inputs, selects, radio groups, steppers. Fieldset titles a group of checkboxes or fields.'),
+      component('file-upload', 'FileUpload', 'A drop zone and the files picked, with image previews, sizes and upload bars. Checks type, size and count; uploading is up to you.'),
       component('input', 'Input and Field', 'A borderless text input that becomes a raised surface on focus. Field wires the label, hint and error to screen readers.'),
       component('input-otp', 'InputOTP', 'A one-time code, one character per slot: paste it whole, or let the phone fill it from a text message. Takes a Field’s label and error.'),
       component('kbd', 'Kbd', 'Keyboard keys and shortcuts as hints: mod+k becomes ⌘ K on a Mac and Ctrl K elsewhere. useShortcut binds them.'),
