@@ -1,5 +1,21 @@
 # @bilursag/solidui-native
 
+## 0.16.0
+
+### Minor Changes
+
+- c66815f: Add Combobox, to pick one option from a long list by typing. The field looks like Select's, and the list has a search box on top: typing filters it, ignoring case and accents, and an item's `keywords` find it too. The chosen option is ticked. Parts: `ComboboxTrigger` with `ComboboxValue`, then `ComboboxContent` with `ComboboxInput`, `ComboboxList`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxSeparator` and `ComboboxItem`. Inside a Field it takes the label, the hint and the error. `search`, `onSearchChange` and `shouldFilter={false}` let you filter yourself, for instance with results from a server. On the web it's built on Popover and Command: ↑ ↓ move through the list, Enter picks, the chosen option is highlighted when it opens again, and `name` adds a hidden form input. On React Native the list opens in a bottom sheet whose search box takes the keyboard.
+
+  Command: when nothing is highlighted yet, an item marked `data-checked` is highlighted first and scrolled into view, instead of the first item. Combobox uses this for the chosen option.
+
+- 7b0c9b3: Add Empty: what a list, a table or a page shows while it has nothing in it. Inside it go `EmptyMedia` (an icon in a soft circle, or with `variant="default"` an illustration as it is), `EmptyTitle`, `EmptyDescription` and `EmptyActions`, centered with room around them. `variant="fill"` puts it on the gray fill with large corners, to mark out an area of a page. On React Native, `EmptyMedia` takes an `icon` component.
+- 40ccae2: Add Separator: a thin line in the theme's line color between groups of content, across (default) or up and down with `orientation="vertical"`. Give it text, such as `<Separator>or</Separator>`, and the text sits in the middle of the line. It's decorative by default, so screen readers skip it. Pass `decorative={false}` when it splits the content into parts, and it's announced as a separator.
+- 5286f15: Add Toggle and ToggleGroup. A Toggle is a button that stays pressed until it's pressed again, such as bold in an editor or a favorite. The `ghost` variant (the default) is quiet while off and takes the brand tint while on. The `secondary` variant sits on the gray fill while off and takes the brand color while on, because a tint would barely differ from the fill. Sizes are `sm`, `md` and `lg`, with `shape` like Button's, and it's square with an icon alone. ToggleGroup puts a few in a row that work as one: `type="single"` keeps at most one on, and `type="multiple"` any number. Its items take the group's variant, size and shape. On the web they're built on Radix Toggle and ToggleGroup: screen readers hear aria-pressed, and Tab enters the group once while the arrow keys move between its items. On React Native they're toggle buttons with a selection haptic.
+
+### Patch Changes
+
+- @bilursag/solidui-tokens@0.16.0
+
 ## 0.15.0
 
 ### Patch Changes
