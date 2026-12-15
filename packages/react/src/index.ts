@@ -125,3 +125,7 @@ export {
   type DatePickerLabels,
 } from './date-picker.js';
 export { Separator, type SeparatorProps } from './separator.js';
+export {
+  Toggle, ToggleGroup, ToggleGroupItem, toggleVariants,
+  type ToggleProps, type ToggleGroupProps, type ToggleGroupItemProps,
+} from './toggle.js';

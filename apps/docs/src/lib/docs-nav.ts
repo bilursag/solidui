@@ -108,6 +108,7 @@ export const docsNav: DocsGroup[] = [
       component('tabs', 'Tabs', 'Tabs built on Radix Tabs with a sliding thumb, arrow-key navigation and panels that fade in.'),
       component('textarea', 'Textarea', 'Multi-line text input with the look of Input, and autoResize to grow with its text up to a maximum.'),
       component('toast', 'Toast', 'Toast notifications built on Radix Toast: success, error and action toasts that stack, swipe away, pause while hovered and reach screen readers.'),
+      component('toggle', 'Toggle', 'A button that stays pressed until it’s pressed again, and ToggleGroup for a row of them: one on at most, or any number, with arrow keys between them.'),
       component('tooltip', 'Tooltip', 'A short label over an element while it’s hovered or focused, built on Radix Tooltip. Shows on a long press on React Native.'),
     ],
   },

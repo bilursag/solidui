@@ -31,3 +31,13 @@ export function currentPageProps(current: boolean) {
 export function pickedProps(picked: boolean) {
   return (web ? { 'aria-pressed': picked } : { 'aria-selected': picked }) as { 'aria-selected'?: boolean };
 }
+
+/**
+ * A button that stays on or off (Toggle): a toggle button, checked or not, on iOS and
+ * Android; a button with aria-pressed on the web, where ARIA has no toggle-button role.
+ */
+export function toggleProps(on: boolean) {
+  return (
+    web ? { accessibilityRole: 'button', 'aria-pressed': on } : { accessibilityRole: 'togglebutton', 'aria-checked': on }
+  ) as { accessibilityRole: 'button' | 'togglebutton'; 'aria-checked'?: boolean };
+}

@@ -1310,6 +1310,62 @@
  },
  {
   "kind": "prop",
+  "page": "toggle",
+  "anchor": "toggle-prop-pressed-defaultpressed",
+  "title": "pressed / defaultPressed",
+  "text": "On <Toggle>: whether it’s on, controlled or starting. onPressedChange gets the new state."
+ },
+ {
+  "kind": "prop",
+  "page": "toggle",
+  "anchor": "toggle-prop-variant",
+  "title": "variant",
+  "text": "How it looks while off: quiet, or on the gray fill. On, both take the brand tint."
+ },
+ {
+  "kind": "prop",
+  "page": "toggle",
+  "anchor": "toggle-prop-size",
+  "title": "size",
+  "text": "36, 44 or 52 px tall (32, 36 or 40 on a desktop), and square with an icon alone."
+ },
+ {
+  "kind": "prop",
+  "page": "toggle",
+  "anchor": "toggle-prop-shape",
+  "title": "shape",
+  "text": "Fully round ends, or rounded corners like Button’s shape=\"rounded\"."
+ },
+ {
+  "kind": "prop",
+  "page": "toggle",
+  "anchor": "toggle-prop-type",
+  "title": "type",
+  "text": "On <ToggleGroup>, required: at most one on (pressing it again turns it off), or any number."
+ },
+ {
+  "kind": "prop",
+  "page": "toggle",
+  "anchor": "toggle-prop-value-defaultvalue",
+  "title": "value / defaultValue",
+  "text": "On <ToggleGroup>: the value that’s on (single, \"\" for none) or the values that are (multiple). onValueChange gets the new one."
+ },
+ {
+  "kind": "prop",
+  "page": "toggle",
+  "anchor": "toggle-prop-togglegroupitem",
+  "title": "ToggleGroupItem",
+  "text": "One toggle in the group, with its value. It takes the group’s variant, size and shape unless you give it its own."
+ },
+ {
+  "kind": "prop",
+  "page": "toggle",
+  "anchor": "toggle-prop-icon",
+  "title": "icon",
+  "text": "React Native only: the icon before the text (or alone, with accessibilityLabel). On the web, put the icon inside."
+ },
+ {
+  "kind": "prop",
   "page": "breadcrumb",
   "anchor": "breadcrumb-prop-aria-label",
   "title": "aria-label",
