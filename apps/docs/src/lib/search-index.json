@@ -1289,6 +1289,27 @@
  },
  {
   "kind": "prop",
+  "page": "separator",
+  "anchor": "separator-prop-orientation",
+  "title": "orientation",
+  "text": "A line across, or up and down between items in a row (it stretches to the row’s height)."
+ },
+ {
+  "kind": "prop",
+  "page": "separator",
+  "anchor": "separator-prop-decorative",
+  "title": "decorative",
+  "text": "Screen readers skip it. Set it to false when it splits the content into parts, and it’s announced as a separator."
+ },
+ {
+  "kind": "prop",
+  "page": "separator",
+  "anchor": "separator-prop-children",
+  "title": "children",
+  "text": "Text in the middle of the line, such as “or”."
+ },
+ {
+  "kind": "prop",
   "page": "breadcrumb",
   "anchor": "breadcrumb-prop-aria-label",
   "title": "aria-label",

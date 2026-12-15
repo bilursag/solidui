@@ -25,7 +25,7 @@ import {
   Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
   Pagination,
   Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow, type TableSort,
-  DatePicker, type DateRange,
+  DatePicker, type DateRange, Separator,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -382,6 +382,22 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
             ) : (
               <Button size="sm" variant="secondary" onPress={() => setAlertShown(true)}>Show the alert again</Button>
             )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Separator</CardTitle>
+            <CardDescription>A thin line across, up and down, or with text in the middle.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Separator />
+            <View className="h-5 flex-row items-center gap-3">
+              <Text variant="body-sm" weight="semibold" tone="ink-2">Docs</Text>
+              <Separator orientation="vertical" />
+              <Text variant="body-sm" weight="semibold" tone="ink-2">Components</Text>
+            </View>
+            <Separator>or</Separator>
           </CardContent>
         </Card>
 

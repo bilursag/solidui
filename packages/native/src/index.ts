@@ -126,3 +126,4 @@ export {
   type DatePickerRangeProps,
   type DatePickerLabels,
 } from './date-picker.js';
+export { Separator, type SeparatorProps } from './separator.js';
