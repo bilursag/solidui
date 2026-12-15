@@ -82,6 +82,7 @@ export const docsNav: DocsGroup[] = [
       component('button', 'Button', 'A pill or rounded button with variants, sizes, icons and a spring press. Accessible, themeable, light and dark.'),
       component('card', 'Card', 'A surface with a large radius and a soft shadow: default, muted, brand and interactive cards with header, content and footer.'),
       component('checkbox', 'Checkbox', 'A styled native checkbox: forms, labels and required work as usual, and the tick draws itself.'),
+      component('combobox', 'Combobox', 'Pick one option from a long list by typing: a field like Select’s with a search box over the list, filtered as you type, ignoring case and accents.'),
       component('command', 'Command', 'A search field over a list of places and actions, filtered as you type and run with the arrow keys and Enter. In a dialog, it is the ⌘K palette.'),
       component('date-picker', 'DatePicker', 'A field that opens a calendar to pick a day or a range, in the locale’s words and week. Calendar on its own, too. Keyboard-ready, no date library.'),
       component('dialog', 'Dialog', 'A modal built on Radix Dialog: a bottom sheet on phones and a centered window on larger screens, with focus kept inside.'),

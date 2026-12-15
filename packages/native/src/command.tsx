@@ -13,7 +13,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { typeScale } from '@bilursag/solidui-tokens';
-import { cx } from './lib.js';
+import { cx, pickedProps } from './lib.js';
 import { Text } from './text.js';
 import { useTheme } from './theme.js';
 import { Dialog, DialogContent } from './dialog.js';
@@ -30,7 +30,8 @@ export function defaultCommandFilter(value: string, search: string, keywords: re
     .every((word) => haystack.includes(word));
 }
 
-function textOf(node: React.ReactNode): string {
+/** The plain text inside some children. Internal (Combobox uses it too). */
+export function textOf(node: React.ReactNode): string {
   if (node == null || typeof node === 'boolean') return '';
   if (typeof node === 'string' || typeof node === 'number') return String(node);
   if (Array.isArray(node)) return node.map(textOf).join(' ');
@@ -51,7 +52,10 @@ type CommandCtx = Registry & {
 
 const CommandContext = React.createContext<CommandCtx | null>(null);
 const GroupContext = React.createContext<Registry | null>(null);
-const InDialogContext = React.createContext(false);
+/** Whether Command sits in a bottom sheet (CommandDialog, Combobox). Internal. */
+export const InDialogContext = React.createContext(false);
+/** Set by ComboboxItem: whether the item is the chosen one, so it's ticked and announced as selected. Internal. */
+export const ItemCheckedContext = React.createContext<boolean | null>(null);
 
 function useCommand(part: string) {
   const ctx = React.useContext(CommandContext);
@@ -284,6 +288,8 @@ export interface CommandItemProps {
 export function CommandItem({ value, keywords, onSelect, disabled, leading, className, style, children }: CommandItemProps) {
   const ctx = useCommand('CommandItem');
   const group = React.useContext(GroupContext);
+  const checked = React.useContext(ItemCheckedContext);
+  const { colors } = useTheme();
   const id = React.useId();
   const text = value ?? textOf(children);
   const visible = ctx.matches(text, keywords);
@@ -301,10 +307,12 @@ export function CommandItem({ value, keywords, onSelect, disabled, leading, clas
     <Pressable
       accessibilityRole="button"
       aria-disabled={!!disabled}
+      {...(checked === null ? null : pickedProps(checked))}
       disabled={disabled}
       onPress={() => onSelect?.(text)}
       className={cx(
-        'min-h-12 flex-row items-center gap-3 rounded-item px-3 py-2 active:bg-fill',
+        'min-h-12 flex-row items-center gap-3 rounded-item px-3 py-2',
+        checked ? 'bg-fill' : 'active:bg-fill',
         disabled && 'opacity-45',
         className,
       )}
@@ -312,12 +320,13 @@ export function CommandItem({ value, keywords, onSelect, disabled, leading, clas
     >
       {leading}
       {typeof children === 'string' ? (
-        <Text variant="body" tone="ink" numberOfLines={1} className="flex-1">
+        <Text variant="body" weight={checked ? 'semibold' : undefined} tone="ink" numberOfLines={1} className="flex-1">
           {children}
         </Text>
       ) : (
         <View className="flex-1 flex-row items-center gap-2">{children}</View>
       )}
+      {checked && <View style={[styles.tick, { borderColor: colors['brand-ink'] }]} />}
     </Pressable>
   );
 }
@@ -395,6 +404,16 @@ export function CommandDialog({
 
 const styles = StyleSheet.create({
   hidden: { display: 'none' },
+  // A tick: the bottom and right edges of a narrow box, turned 45°.
+  tick: {
+    width: 7,
+    height: 13,
+    marginRight: 4,
+    borderRightWidth: 2.5,
+    borderBottomWidth: 2.5,
+    borderBottomRightRadius: 1,
+    transform: [{ translateY: -2 }, { rotate: '45deg' }],
+  },
   icon: { width: 20, height: 20 },
   lens: { position: 'absolute', left: 2, top: 2, width: 13, height: 13, borderRadius: 7, borderWidth: 2.25 },
   handle: {

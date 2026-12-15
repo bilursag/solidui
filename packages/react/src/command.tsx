@@ -19,8 +19,8 @@ export function defaultCommandFilter(value: string, search: string, keywords: re
     .every((word) => haystack.includes(word));
 }
 
-/** The plain text inside some children, to filter an item that has no `value`. */
-function textOf(node: React.ReactNode): string {
+/** The plain text inside some children, to filter an item that has no `value`. Internal (Combobox uses it too). */
+export function textOf(node: React.ReactNode): string {
   if (node == null || typeof node === 'boolean') return '';
   if (typeof node === 'string' || typeof node === 'number') return String(node);
   if (Array.isArray(node)) return node.map(textOf).join(' ');
@@ -140,8 +140,16 @@ export const Command = React.forwardRef<HTMLDivElement, CommandProps>(
       const searchChanged = lastSearch.current !== search;
       lastSearch.current = search;
       if (searchChanged || !all.some((el) => el.id === activeId)) {
-        setActiveId(all[0]?.id ?? null);
-        if (searchChanged) rootRef.current?.querySelector('[role="listbox"]')?.scrollTo({ top: 0 });
+        // On the first highlight, a chosen item (a Combobox's value, marked data-checked) wins over the first one.
+        const checked = !searchChanged && activeId === null ? all.find((el) => el.hasAttribute('data-checked')) : undefined;
+        setActiveId((checked ?? all[0])?.id ?? null);
+        const list = rootRef.current?.querySelector<HTMLElement>('[role="listbox"]');
+        if (searchChanged) list?.scrollTo({ top: 0 });
+        else if (checked && list) {
+          // Centered in the list, without scrolling the page (scrollIntoView would, before a popover is placed).
+          const offset = checked.getBoundingClientRect().top - list.getBoundingClientRect().top;
+          list.scrollTop += offset - (list.clientHeight - checked.offsetHeight) / 2;
+        }
       }
     }, [search, registry.count, activeId]);
 

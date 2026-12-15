@@ -28,6 +28,7 @@ import {
   Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow, type TableSort,
   DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
   Empty, EmptyActions, EmptyDescription, EmptyMedia, EmptyTitle,
+  Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -47,6 +48,12 @@ function SolidUIMark({ size, color }: { size: number; color: string }) {
 // SolidUI's ink first (the default theme), then a few brand colors.
 const brands = ['#181b1d', '#0053cc', '#0a7d5a', '#e11d48', '#f59e0b'];
 
+const countries = [
+  ['ar', 'Argentina'], ['br', 'Brazil'], ['ca', 'Canada'], ['cl', 'Chile'], ['co', 'Colombia'], ['de', 'Germany'],
+  ['es', 'Spain'], ['fr', 'France'], ['gb', 'United Kingdom'], ['jp', 'Japan'], ['mx', 'Mexico'], ['pe', 'Peru'],
+  ['us', 'United States'], ['uy', 'Uruguay'],
+] as const;
+
 function Screen({ scheme, onToggle, brand, onBrand }: {
   scheme: ColorScheme; onToggle: () => void; brand: string; onBrand: (b: string) => void;
 }) {
@@ -65,6 +72,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [marks, setMarks] = useState<string[]>(['bold']);
   const [align, setAlign] = useState('left');
   const [saved, setSaved] = useState(false);
+  const [homeCountry, setHomeCountry] = useState('cl');
   const [resultsPage, setResultsPage] = useState(6);
   const [totalSort, setTotalSort] = useState<TableSort>('descending');
   const [openOrder, setOpenOrder] = useState('#1044');
@@ -451,6 +459,31 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 <Button size="sm" leftIcon={EnvelopeSimpleIcon}>Write a message</Button>
               </EmptyActions>
             </Empty>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Combobox</CardTitle>
+            <CardDescription>A long list in a sheet, with a search box that takes the keyboard.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Field label="Country">
+              <Combobox value={homeCountry} onValueChange={setHomeCountry}>
+                <ComboboxTrigger leftIcon={GlobeIcon}>
+                  <ComboboxValue placeholder="Choose a country" />
+                </ComboboxTrigger>
+                <ComboboxContent title="Country" label="Search countries">
+                  <ComboboxInput placeholder="Search countries…" />
+                  <ComboboxList>
+                    <ComboboxEmpty>No country found</ComboboxEmpty>
+                    {countries.map(([code, name]) => (
+                      <ComboboxItem key={code} value={code} keywords={[code]}>{name}</ComboboxItem>
+                    ))}
+                  </ComboboxList>
+                </ComboboxContent>
+              </Combobox>
+            </Field>
           </CardContent>
         </Card>
 

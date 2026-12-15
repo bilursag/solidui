@@ -1401,6 +1401,76 @@
  },
  {
   "kind": "prop",
+  "page": "combobox",
+  "anchor": "combobox-prop-value-defaultvalue",
+  "title": "value / defaultValue",
+  "text": "On <Combobox>: the chosen item’s value, controlled or starting. onValueChange gets the new one."
+ },
+ {
+  "kind": "prop",
+  "page": "combobox",
+  "anchor": "combobox-prop-name",
+  "title": "name",
+  "text": "Adds a hidden input with the value, so forms get it. Web only."
+ },
+ {
+  "kind": "prop",
+  "page": "combobox",
+  "anchor": "combobox-prop-search-onsearchchange",
+  "title": "search / onSearchChange",
+  "text": "The search text, controlled. Otherwise it starts empty each time the list opens."
+ },
+ {
+  "kind": "prop",
+  "page": "combobox",
+  "anchor": "combobox-prop-shouldfilter",
+  "title": "shouldFilter",
+  "text": "Turn it off to filter yourself, for instance with results from a server, and show only the items you want."
+ },
+ {
+  "kind": "prop",
+  "page": "combobox",
+  "anchor": "combobox-prop-filter",
+  "title": "filter",
+  "text": "Decides whether an item matches. By default every word of the search appears in its text or keywords."
+ },
+ {
+  "kind": "prop",
+  "page": "combobox",
+  "anchor": "combobox-prop-comboboxtrigger",
+  "title": "ComboboxTrigger",
+  "text": "The field, like SelectTrigger: size, invalid and leading. Inside a Field it takes the label, the hint and the error."
+ },
+ {
+  "kind": "prop",
+  "page": "combobox",
+  "anchor": "combobox-prop-comboboxvalue",
+  "title": "ComboboxValue",
+  "text": "The chosen item’s text, or the placeholder. Children replace the text."
+ },
+ {
+  "kind": "prop",
+  "page": "combobox",
+  "anchor": "combobox-prop-comboboxcontent",
+  "title": "ComboboxContent",
+  "text": "The panel, as wide as the field. label names it for screen readers; align and container as on PopoverContent. On React Native, a title."
+ },
+ {
+  "kind": "prop",
+  "page": "combobox",
+  "anchor": "combobox-prop-comboboxitem",
+  "title": "ComboboxItem",
+  "text": "One option: value, keywords, disabled, leading (icon on React Native) and onSelect. Its text is what the field shows."
+ },
+ {
+  "kind": "prop",
+  "page": "combobox",
+  "anchor": "combobox-prop-comboboxinput-list-empty-group-separator",
+  "title": "ComboboxInput / List / Empty / Group / Separator",
+  "text": "The search box, the scrolling list, what shows when nothing matches, headed groups and a line between them, as in Command."
+ },
+ {
+  "kind": "prop",
   "page": "breadcrumb",
   "anchor": "breadcrumb-prop-aria-label",
   "title": "aria-label",
