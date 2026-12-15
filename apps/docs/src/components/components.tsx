@@ -29,6 +29,7 @@ import {
   Calendar, DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
   Empty, EmptyActions, EmptyDescription, EmptyMedia, EmptyTitle,
   Combobox, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue,
+  InputOTP,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -183,6 +184,92 @@ export function InputSection() {
 
 <Field label="Código" optional="(opcional)">
   <Input />
+</Field>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── InputOTP ─────────────────────────────────────────────────────────────────
+function InputOTPDemos() {
+  const [code, setCode] = React.useState('');
+  const [wrong, setWrong] = React.useState(false);
+  const [licence, setLicence] = React.useState('');
+  return (
+    <>
+      <DemoRow label="In a Field: onComplete checks the code once the last slot is filled (try 424242)">
+        <Field
+          label="Verification code"
+          hint="We sent a 6-digit code to ada@example.com."
+          error={wrong ? 'That code is not right. Check the message and try again.' : undefined}
+        >
+          <InputOTP
+            value={code}
+            onValueChange={(v) => { setCode(v); setWrong(false); }}
+            onComplete={(v) => {
+              if (v === '424242') toast.success('Email verified');
+              else setWrong(true);
+            }}
+          />
+        </Field>
+      </DemoRow>
+      <DemoRow label="groups={[3, 3]} and size=&quot;lg&quot;: paste 123-456 and the dash is dropped">
+        <InputOTP groups={[3, 3]} size="lg" aria-label="Sign-in code" />
+      </DemoRow>
+      <DemoRow label="pattern=&quot;alphanumeric&quot;, 8 characters in groups of 4, uppercased in onValueChange">
+        <InputOTP
+          length={8}
+          groups={[4, 4]}
+          pattern="alphanumeric"
+          value={licence}
+          onValueChange={(v) => setLicence(v.toUpperCase())}
+          aria-label="Licence key"
+        />
+      </DemoRow>
+      <DemoRow label="A 4-digit PIN, size=&quot;sm&quot;, and disabled">
+        <InputOTP length={4} size="sm" aria-label="PIN" />
+        <InputOTP length={4} size="sm" disabled defaultValue="12" aria-label="PIN, disabled" />
+      </DemoRow>
+    </>
+  );
+}
+
+export function InputOTPSection() {
+  return (
+    <Section
+      id="input-otp"
+      eyebrow="Components"
+      title="InputOTP"
+      description="A one-time code, one character per slot. Underneath it is a single text field, so pasting the whole code, the code the phone suggests from a text message, screen readers and forms work as with any input. Typing fills the next slot and Backspace clears the last one; only the characters the pattern takes get in, so a pasted 123-456 becomes 123456. Inside a Field it takes the label, the hint and the error."
+      importLine="import { InputOTP } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <InputOTPDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'length', type: 'number', default: '6', description: 'How many characters the code has: one slot each.' },
+          { name: 'value / defaultValue', type: 'string', default: '—', description: 'The code so far, controlled or starting. onValueChange gets it after every change.' },
+          { name: 'onComplete', type: '(value: string) => void', default: '—', description: 'Called when the last slot is filled, with the whole code: check or submit it here.' },
+          { name: 'pattern', type: "'digits' | 'alphanumeric' | RegExp", default: "'digits'", description: 'Which characters it takes. A RegExp tests one character. Digits also bring up the number pad on phones.' },
+          { name: 'groups', type: 'number[]', default: '—', description: 'Splits the slots with a dash: [3, 3] shows 123–456.' },
+          { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Slot height, as Input’s: 44 · 52 · 56 px on touch, 36 · 40 · 44 on a desktop.' },
+          { name: 'invalid', type: 'boolean', default: '—', description: 'Red ring on every slot. Inside <Field error> it turns on by itself.' },
+          { name: 'name / autoFocus / required…', type: 'input props', default: '—', description: 'Go to the input under the slots, so forms get the code. className goes to the row of slots.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Field label="Verification code" hint="We sent a code to your email." error={error}>
+  <InputOTP name="code" autoFocus onComplete={(code) => verify(code)} />
+</Field>
+
+<InputOTP length={8} groups={[4, 4]} pattern="alphanumeric" aria-label="Licence key" />
+
+// React Native: the same props; iOS and Android offer the code from a text message
+<Field label="Verification code">
+  <InputOTP groups={[3, 3]} onComplete={verify} />
 </Field>
 `}
       />

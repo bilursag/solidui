@@ -25,6 +25,12 @@
   @keyframes sui-pulse {
     50% { opacity: 0.6; }
   }
+  /* InputOTP's caret in the empty slot: on, then off. It stays on under reduced motion (motion-reduce:animate-none). */
+  --animate-sui-caret-blink: sui-caret-blink 1.1s ease-out infinite;
+  @keyframes sui-caret-blink {
+    0%, 70%, 100% { opacity: 1; }
+    20%, 50% { opacity: 0; }
+  }
   /* A number rolling in and out. --sui-roll is 1 (rolls up) or -1 (rolls down). */
   @keyframes sui-roll-in {
     from { opacity: 0; translate: 0 calc(var(--sui-roll, 1) * 70%); }

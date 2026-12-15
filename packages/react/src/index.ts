@@ -137,3 +137,4 @@ export {
   ComboboxSeparator, ComboboxItem,
   type ComboboxProps, type ComboboxTriggerProps, type ComboboxValueProps, type ComboboxContentProps, type ComboboxItemProps,
 } from './combobox.js';
+export { InputOTP, type InputOTPProps, type InputOTPPattern } from './input-otp.js';

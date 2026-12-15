@@ -85,6 +85,62 @@
  },
  {
   "kind": "prop",
+  "page": "input-otp",
+  "anchor": "input-otp-prop-length",
+  "title": "length",
+  "text": "How many characters the code has: one slot each."
+ },
+ {
+  "kind": "prop",
+  "page": "input-otp",
+  "anchor": "input-otp-prop-value-defaultvalue",
+  "title": "value / defaultValue",
+  "text": "The code so far, controlled or starting. onValueChange gets it after every change."
+ },
+ {
+  "kind": "prop",
+  "page": "input-otp",
+  "anchor": "input-otp-prop-oncomplete",
+  "title": "onComplete",
+  "text": "Called when the last slot is filled, with the whole code: check or submit it here."
+ },
+ {
+  "kind": "prop",
+  "page": "input-otp",
+  "anchor": "input-otp-prop-pattern",
+  "title": "pattern",
+  "text": "Which characters it takes. A RegExp tests one character. Digits also bring up the number pad on phones."
+ },
+ {
+  "kind": "prop",
+  "page": "input-otp",
+  "anchor": "input-otp-prop-groups",
+  "title": "groups",
+  "text": "Splits the slots with a dash: [3, 3] shows 123–456."
+ },
+ {
+  "kind": "prop",
+  "page": "input-otp",
+  "anchor": "input-otp-prop-size",
+  "title": "size",
+  "text": "Slot height, as Input’s: 44 · 52 · 56 px on touch, 36 · 40 · 44 on a desktop."
+ },
+ {
+  "kind": "prop",
+  "page": "input-otp",
+  "anchor": "input-otp-prop-invalid",
+  "title": "invalid",
+  "text": "Red ring on every slot. Inside <Field error> it turns on by itself."
+ },
+ {
+  "kind": "prop",
+  "page": "input-otp",
+  "anchor": "input-otp-prop-name-autofocus-required",
+  "title": "name / autoFocus / required…",
+  "text": "Go to the input under the slots, so forms get the code. className goes to the row of slots."
+ },
+ {
+  "kind": "prop",
   "page": "field",
   "anchor": "field-prop-label",
   "title": "label",

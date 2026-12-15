@@ -90,6 +90,7 @@ export const docsNav: DocsGroup[] = [
       component('empty', 'Empty', 'What a list, a table or a page shows while it has nothing in it: an icon, a title, a line on what to do, and the action that fixes it.'),
       component('field', 'Field and Fieldset', 'Field wires a label, a hint and an error to any control: inputs, selects, radio groups, steppers. Fieldset titles a group of checkboxes or fields.'),
       component('input', 'Input and Field', 'A borderless text input that becomes a raised surface on focus. Field wires the label, hint and error to screen readers.'),
+      component('input-otp', 'InputOTP', 'A one-time code, one character per slot: paste it whole, or let the phone fill it from a text message. Takes a Field’s label and error.'),
       component('kbd', 'Kbd', 'Keyboard keys and shortcuts as hints: mod+k becomes ⌘ K on a Mac and Ctrl K elsewhere. useShortcut binds them.'),
       component('navbar', 'Navbar', 'The bar at the top of a site or an app: brand, links and actions, with a menu button and a drawer on narrow screens. Folds by its own width.'),
       component('nav-item', 'NavItem', 'A navigation link with an icon, a count and a current-page state, for navbars, sidebars and menu drawers. Works with your router’s Link.'),
