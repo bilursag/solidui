@@ -1,6 +1,6 @@
 {
   "name": "playground",
-  "version": "0.0.21",
+  "version": "0.0.22",
   "private": true,
   "main": "index.ts",
   "scripts": {
@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@bilursag/solidui-native": "0.16.0",
+    "@bilursag/solidui-native": "0.17.0",
     "@expo/metro-runtime": "~58.0.0",
     "expo": "~58.0.26",
     "expo-document-picker": "~58.0.5",
