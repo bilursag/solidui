@@ -1320,7 +1320,7 @@
   "page": "toggle",
   "anchor": "toggle-prop-variant",
   "title": "variant",
-  "text": "How it looks while off: quiet, or on the gray fill. On, both take the brand tint."
+  "text": "ghost: quiet while off, the brand tint while on. secondary: the gray fill while off, the brand color while on."
  },
  {
   "kind": "prop",
@@ -1363,6 +1363,41 @@
   "anchor": "toggle-prop-icon",
   "title": "icon",
   "text": "React Native only: the icon before the text (or alone, with accessibilityLabel). On the web, put the icon inside."
+ },
+ {
+  "kind": "prop",
+  "page": "empty",
+  "anchor": "empty-prop-variant",
+  "title": "variant",
+  "text": "On <Empty>: on whatever is behind it, or on the gray fill with large corners."
+ },
+ {
+  "kind": "prop",
+  "page": "empty",
+  "anchor": "empty-prop-emptymedia",
+  "title": "EmptyMedia",
+  "text": "The icon on top, in a soft circle. variant=\"default\" shows an illustration or an avatar as it is. On React Native, pass the icon component as icon."
+ },
+ {
+  "kind": "prop",
+  "page": "empty",
+  "anchor": "empty-prop-emptytitle",
+  "title": "EmptyTitle",
+  "text": "What’s missing, in semibold: an <h3>, like CardTitle. A heading for screen readers on React Native."
+ },
+ {
+  "kind": "prop",
+  "page": "empty",
+  "anchor": "empty-prop-emptydescription",
+  "title": "EmptyDescription",
+  "text": "A line or two on why it’s empty or what to do. Links in it are underlined."
+ },
+ {
+  "kind": "prop",
+  "page": "empty",
+  "anchor": "empty-prop-emptyactions",
+  "title": "EmptyActions",
+  "text": "The buttons that fix it, centered under the text; sm Buttons fit best."
  },
  {
   "kind": "prop",

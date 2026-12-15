@@ -27,6 +27,7 @@ import {
   Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, paginationRange,
   Table, TableBody, TableCaption, TableCell, TableEmpty, TableFooter, TableHead, TableHeader, TableRow, type TableSort,
   Calendar, DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
+  Empty, EmptyActions, EmptyDescription, EmptyMedia, EmptyTitle,
 } from '@bilursag/solidui-react';
 import { CodeBlock } from './code';
 import { Mark } from './site-header';
@@ -2928,6 +2929,98 @@ export function ToggleSection() {
   <ToggleGroupItem value="left" icon={TextAlignLeftIcon} accessibilityLabel="Align left" />
   <ToggleGroupItem value="center" icon={TextAlignCenterIcon} accessibilityLabel="Align center" />
 </ToggleGroup>
+`}
+      />
+    </Section>
+  );
+}
+
+// ── Empty ────────────────────────────────────────────────────────────────────
+function EmptyDemos() {
+  const [query, setQuery] = React.useState('desk lamp');
+  return (
+    <>
+      <DemoRow label="In a card: an icon, a title, a line and the action that fixes it">
+        <Card className="w-full max-w-md">
+          <Empty>
+            <EmptyMedia><Inbox /></EmptyMedia>
+            <EmptyTitle>No messages yet</EmptyTitle>
+            <EmptyDescription>When someone writes to you, their message shows up here.</EmptyDescription>
+            <EmptyActions>
+              <Button size="sm"><Send />Write a message</Button>
+            </EmptyActions>
+          </Empty>
+        </Card>
+      </DemoRow>
+      <DemoRow label="variant=&quot;fill&quot;, to mark out an area of a page, with two actions">
+        <Empty variant="fill" className="max-w-xl">
+          <EmptyMedia><Folder /></EmptyMedia>
+          <EmptyTitle>No projects yet</EmptyTitle>
+          <EmptyDescription>Start one from scratch, or bring in the files you already have.</EmptyDescription>
+          <EmptyActions>
+            <Button size="sm"><Plus />New project</Button>
+            <Button size="sm" variant="surface"><FileDown />Import</Button>
+          </EmptyActions>
+        </Empty>
+      </DemoRow>
+      <DemoRow label="No results: the description says how to get some">
+        <div className="flex w-full max-w-md flex-col gap-2">
+          <Input leading={<Search />} value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search products" />
+          <Empty className="py-8">
+            <EmptyMedia><Search /></EmptyMedia>
+            <EmptyTitle>{query ? `Nothing found for “${query}”` : 'Search the shop'}</EmptyTitle>
+            <EmptyDescription>
+              {query ? (
+                <>Check the spelling or try fewer words. <a href="#empty" onClick={(e) => { e.preventDefault(); setQuery(''); }}>Clear the search</a></>
+              ) : (
+                'Type a product name, a brand or a color.'
+              )}
+            </EmptyDescription>
+          </Empty>
+        </div>
+      </DemoRow>
+    </>
+  );
+}
+
+export function EmptySection() {
+  return (
+    <Section
+      id="empty"
+      eyebrow="Components"
+      title="Empty"
+      description="What a list, a table or a page shows while it has nothing in it: an icon, a title that says what’s missing, a line on what to do about it, and the action that fixes it, centered with room around them. It works in a card, on the page, or on the gray fill to mark out an area. Inside a Command use CommandEmpty, and inside a Table, TableEmpty."
+      importLine="import { Empty, EmptyMedia, EmptyTitle, EmptyDescription, EmptyActions } from '@bilursag/solidui-react'"
+    >
+      <Showcase stacked>
+        <EmptyDemos />
+      </Showcase>
+      <PropsTable
+        rows={[
+          { name: 'variant', type: "'plain' | 'fill'", default: "'plain'", description: 'On <Empty>: on whatever is behind it, or on the gray fill with large corners.' },
+          { name: 'EmptyMedia', type: 'component', default: '—', description: 'The icon on top, in a soft circle. variant="default" shows an illustration or an avatar as it is. On React Native, pass the icon component as icon.' },
+          { name: 'EmptyTitle', type: 'component', default: '—', description: 'What’s missing, in semibold: an <h3>, like CardTitle. A heading for screen readers on React Native.' },
+          { name: 'EmptyDescription', type: 'component', default: '—', description: 'A line or two on why it’s empty or what to do. Links in it are underlined.' },
+          { name: 'EmptyActions', type: 'component', default: '—', description: 'The buttons that fix it, centered under the text; sm Buttons fit best.' },
+        ]}
+      />
+      <CodeBlock
+        code={`
+<Empty>
+  <EmptyMedia><Inbox /></EmptyMedia>
+  <EmptyTitle>No messages yet</EmptyTitle>
+  <EmptyDescription>When someone writes to you, their message shows up here.</EmptyDescription>
+  <EmptyActions>
+    <Button size="sm">Write a message</Button>
+  </EmptyActions>
+</Empty>
+
+// React Native: the icon goes in EmptyMedia's icon prop
+<Empty variant="fill">
+  <EmptyMedia icon={FolderIcon} />
+  <EmptyTitle>No projects yet</EmptyTitle>
+  <EmptyDescription>Start one from scratch, or bring in your files.</EmptyDescription>
+</Empty>
 `}
       />
     </Section>

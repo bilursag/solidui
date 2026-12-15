@@ -27,6 +27,7 @@ import {
   Pagination,
   Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow, type TableSort,
   DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
+  Empty, EmptyActions, EmptyDescription, EmptyMedia, EmptyTitle,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -433,6 +434,23 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 <ToggleGroupItem value="list" icon={ListIcon}>List</ToggleGroupItem>
               </ToggleGroup>
             </View>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Empty</CardTitle>
+            <CardDescription>What a list shows while it has nothing in it.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Empty variant="fill">
+              <EmptyMedia icon={TrayIcon} />
+              <EmptyTitle>No messages yet</EmptyTitle>
+              <EmptyDescription>When someone writes to you, their message shows up here.</EmptyDescription>
+              <EmptyActions>
+                <Button size="sm" leftIcon={EnvelopeSimpleIcon}>Write a message</Button>
+              </EmptyActions>
+            </Empty>
           </CardContent>
         </Card>
 
