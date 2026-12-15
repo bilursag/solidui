@@ -1814,6 +1814,69 @@
  },
  {
   "kind": "prop",
+  "page": "time-picker",
+  "anchor": "time-picker-prop-value-defaultvalue",
+  "title": "value / defaultValue",
+  "text": "The time as \"HH:mm\", 24-hour: \"14:30\". onValueChange gets the new one each time a column changes."
+ },
+ {
+  "kind": "prop",
+  "page": "time-picker",
+  "anchor": "time-picker-prop-minutestep",
+  "title": "minuteStep",
+  "text": "Minutes between the offered ones; 1 offers all 60. A value between them is offered too."
+ },
+ {
+  "kind": "prop",
+  "page": "time-picker",
+  "anchor": "time-picker-prop-min-max",
+  "title": "min / max",
+  "text": "The earliest and latest times that can be picked, as \"HH:mm\". Hours and minutes outside are off."
+ },
+ {
+  "kind": "prop",
+  "page": "time-picker",
+  "anchor": "time-picker-prop-locale",
+  "title": "locale",
+  "text": "How the time is written, the AM/PM words, and whether there is an AM/PM column. Rendering on a server? Pass one, so the server and the browser write the time alike."
+ },
+ {
+  "kind": "prop",
+  "page": "time-picker",
+  "anchor": "time-picker-prop-hourcycle",
+  "title": "hourCycle",
+  "text": "Shows or hides the AM/PM column whatever the locale. The value stays 24-hour."
+ },
+ {
+  "kind": "prop",
+  "page": "time-picker",
+  "anchor": "time-picker-prop-name",
+  "title": "name",
+  "text": "Adds a hidden input with the value as \"HH:mm\", so forms get it. Web only."
+ },
+ {
+  "kind": "prop",
+  "page": "time-picker",
+  "anchor": "time-picker-prop-size-invalid-disabled",
+  "title": "size / invalid / disabled",
+  "text": "As on DatePicker. Inside <Field error> it shows as invalid by itself."
+ },
+ {
+  "kind": "prop",
+  "page": "time-picker",
+  "anchor": "time-picker-prop-labels",
+  "title": "labels",
+  "text": "dialog, hours, minutes, period and done: the panel’s and columns’ names for screen readers, and the button."
+ },
+ {
+  "kind": "prop",
+  "page": "time-picker",
+  "anchor": "time-picker-prop-open-onopenchange",
+  "title": "open / onOpenChange",
+  "text": "The panel’s open state, controlled."
+ },
+ {
+  "kind": "prop",
   "page": "toast",
   "anchor": "toast-prop-title-description",
   "title": "title / description",
