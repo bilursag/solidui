@@ -29,6 +29,7 @@ import {
   DatePicker, type DateRange, Separator, Toggle, ToggleGroup, ToggleGroupItem,
   Empty, EmptyActions, EmptyDescription, EmptyMedia, EmptyTitle,
   Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue,
+  InputOTP,
 } from '@bilursag/solidui-native';
 import { fonts } from '@bilursag/solidui-native/fonts';
 import Svg, { G, Path } from 'react-native-svg';
@@ -73,6 +74,7 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
   const [align, setAlign] = useState('left');
   const [saved, setSaved] = useState(false);
   const [homeCountry, setHomeCountry] = useState('cl');
+  const [otpWrong, setOtpWrong] = useState(false);
   const [resultsPage, setResultsPage] = useState(6);
   const [totalSort, setTotalSort] = useState<TableSort>('descending');
   const [openOrder, setOpenOrder] = useState('#1044');
@@ -459,6 +461,27 @@ function Screen({ scheme, onToggle, brand, onBrand }: {
                 <Button size="sm" leftIcon={EnvelopeSimpleIcon}>Write a message</Button>
               </EmptyActions>
             </Empty>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>InputOTP</CardTitle>
+            <CardDescription>A one-time code; the keyboard offers it from a text message. Try 424242.</CardDescription>
+          </CardHeader>
+          <CardContent className="gap-5">
+            <Field
+              label="Verification code"
+              hint="We sent a 6-digit code to ada@example.com."
+              error={otpWrong ? 'That code is not right.' : undefined}
+            >
+              <InputOTP
+                groups={[3, 3]}
+                onValueChange={() => setOtpWrong(false)}
+                onComplete={(code) => (code === '424242' ? toast.success('Email verified') : setOtpWrong(true))}
+              />
+            </Field>
+            <InputOTP length={4} size="sm" pattern="alphanumeric" accessibilityLabel="Room code" />
           </CardContent>
         </Card>
 
