@@ -2,19 +2,19 @@ import * as React from 'react';
 import { cn } from './lib/cn.js';
 
 const tones = {
-  brand: 'bg-brand-gradient text-on-brand shadow-overlay',
-  dark: 'dark bg-panel text-ink shadow-overlay',
-  muted: 'bg-fill text-ink',
+  brand: 'border-transparent bg-brand text-on-brand',
+  dark: 'dark border-mk-line bg-canvas text-ink',
+  muted: 'border-mk-line bg-panel text-ink',
 } as const;
 
 export interface CtaBannerProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** brand (default): the brand gradient with a dot pattern. dark: dark in both modes. muted: the gray fill. */
+  /** brand (default): the brand color. dark: dark in both modes. muted: a step darker than the page. A faint grid fades in on the right of the first two. */
   tone?: keyof typeof tones;
 }
 
 /**
- * The last push of a page: a big rounded panel with a title, a line and the
- * actions, and optionally a picture beside them from 1024 px.
+ * The last push of a page: a panel with a title, a line and the actions, and
+ * optionally a picture beside them from 1024 px.
  * Use SectionTitle and SectionDescription for the text; with tone="brand",
  * Buttons with variant="surface" read best.
  *
@@ -33,31 +33,23 @@ export const CtaBanner = React.forwardRef<HTMLDivElement, CtaBannerProps>(({ ton
     data-slot="cta-banner"
     data-tone={tone === 'brand' ? 'brand' : undefined}
     className={cn(
-      'relative isolate grid items-center gap-12 overflow-hidden rounded-panel px-8 py-16 font-rounded sm:px-16 sm:py-20 lg:grid-cols-[1.3fr_1fr]',
+      'sui-marketing @container relative isolate grid items-center gap-10 overflow-hidden rounded-mk-xl border px-6 py-12 font-marketing',
+      'sm:px-12 sm:py-16 lg:grid-cols-[1.3fr_1fr] lg:px-16',
       tones[tone],
       className,
     )}
     {...props}
   >
     {tone !== 'muted' && (
-      <>
-        <div
-          aria-hidden
-          className={cn(
-            'absolute inset-0 -z-10 bg-size-[20px_20px] mask-[linear-gradient(120deg,black,transparent_70%)]',
-            tone === 'brand'
-              ? 'bg-[radial-gradient(rgb(255_255_255/0.18)_1px,transparent_1px)]'
-              : 'bg-[radial-gradient(var(--sui-line)_1px,transparent_1px)]',
-          )}
-        />
-        <div
-          aria-hidden
-          className={cn(
-            'absolute -bottom-32 -right-20 -z-10 size-96 rounded-pill blur-3xl',
-            tone === 'brand' ? 'bg-white/15' : 'bg-brand-gradient opacity-40',
-          )}
-        />
-      </>
+      <div
+        aria-hidden
+        className={cn(
+          'absolute inset-0 -z-10 bg-size-[48px_48px] bg-position-[right_top] mask-[linear-gradient(to_left,black,transparent_65%)]',
+          tone === 'brand'
+            ? 'bg-[linear-gradient(color-mix(in_oklab,var(--sui-on-brand)_12%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_oklab,var(--sui-on-brand)_12%,transparent)_1px,transparent_1px)]'
+            : 'bg-[linear-gradient(color-mix(in_oklab,var(--sui-ink)_8%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_oklab,var(--sui-ink)_8%,transparent)_1px,transparent_1px)]',
+        )}
+      />
     )}
     {children}
   </div>
@@ -69,7 +61,7 @@ export const CtaBannerContent = React.forwardRef<HTMLDivElement, React.HTMLAttri
   <div
     ref={ref}
     data-slot="cta-banner-content"
-    className={cn('flex flex-col items-start gap-6 lg:only:col-span-2 lg:only:max-w-2xl', className)}
+    className={cn('flex flex-col items-start gap-4 [&>[data-slot=hero-actions]]:mt-4 lg:only:col-span-2 lg:only:max-w-2xl', className)}
     {...props}
   />
 ));

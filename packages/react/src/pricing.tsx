@@ -12,16 +12,16 @@ export interface PricingGridProps extends React.HTMLAttributes<HTMLDivElement> {
   columns?: keyof typeof columnClasses;
 }
 
-/** Lays out PricingCards in equal columns; a featured card stands a little taller than the rest. */
+/** Lays out PricingCards in equal columns of the same height, so prices, buttons and lists line up. */
 export const PricingGrid = React.forwardRef<HTMLDivElement, PricingGridProps>(({ columns = 3, className, ...props }, ref) => (
-  <div ref={ref} data-slot="pricing-grid" className={cn('grid items-stretch gap-4', columnClasses[columns], className)} {...props} />
+  <div ref={ref} data-slot="pricing-grid" className={cn('sui-marketing grid items-stretch gap-4', columnClasses[columns], className)} {...props} />
 ));
 PricingGrid.displayName = 'PricingGrid';
 
 export interface PricingCardProps extends React.HTMLAttributes<HTMLDivElement> {
   /**
    * The plan to choose: a dark card (dark in light mode too, so every component
-   * in it takes its dark colors) with a brand glow and a brand ring, a little taller.
+   * in it takes its dark colors) with a brand ring. Same height as the rest.
    */
   featured?: boolean;
 }
@@ -48,35 +48,30 @@ export const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(({
     data-featured={featured || undefined}
     data-tone="surface"
     className={cn(
-      'relative isolate flex min-w-0 flex-col gap-7 overflow-hidden rounded-card bg-surface p-8 font-rounded text-ink shadow-soft',
-      featured && 'dark shadow-overlay ring-2 ring-brand lg:-my-4 lg:py-12',
+      'sui-marketing relative isolate flex min-w-0 flex-col gap-6 overflow-hidden rounded-mk-xl border border-mk-line bg-surface p-6 font-marketing text-ink sm:p-8',
+      featured && 'dark border-transparent bg-[color-mix(in_oklab,var(--sui-brand)_6%,var(--sui-surface))] shadow-mk-lg ring-1 ring-brand',
       className,
     )}
     {...props}
   >
-    {featured && (
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 overflow-hidden">
-        <div className="absolute -top-28 left-1/2 h-48 w-80 -translate-x-1/2 rounded-pill bg-brand-gradient opacity-60 blur-3xl" />
-      </div>
-    )}
     {children}
   </div>
 ));
 PricingCard.displayName = 'PricingCard';
 
 export interface PricingNameProps extends React.HTMLAttributes<HTMLHeadingElement> {
-  /** A pill on the right of the name ("Most popular"). */
+  /** A small tinted tag on the right of the name ("Most popular"). */
   badge?: React.ReactNode;
 }
 
 /** The plan's name, an <h3>, with an optional badge beside it. */
 export const PricingName = React.forwardRef<HTMLHeadingElement, PricingNameProps>(({ badge, className, children, ...props }, ref) => (
   <div className="flex items-center justify-between gap-3">
-    <h3 ref={ref} data-slot="pricing-name" className={cn('font-heading text-xl font-bold tracking-tight', className)} {...props}>
+    <h3 ref={ref} data-slot="pricing-name" className={cn('text-mk-title', className)} {...props}>
       {children}
     </h3>
     {badge && (
-      <span className="inline-flex shrink-0 items-center rounded-pill bg-brand-gradient px-2.5 py-0.5 text-xs font-semibold leading-5 text-on-brand">
+      <span className="inline-flex shrink-0 items-center rounded-mk-sm bg-brand-tint px-2 text-xs font-medium leading-6 text-brand-ink">
         {badge}
       </span>
     )}
@@ -84,10 +79,10 @@ export const PricingName = React.forwardRef<HTMLHeadingElement, PricingNameProps
 ));
 PricingName.displayName = 'PricingName';
 
-/** Who the plan is for, in a line. */
+/** Who the plan is for, in a line (two lines' room from 768 px, so the prices line up). */
 export const PricingDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
   ({ className, ...props }, ref) => (
-    <p ref={ref} data-slot="pricing-description" className={cn('-mt-4 text-body-sm font-medium text-ink-2', className)} {...props} />
+    <p ref={ref} data-slot="pricing-description" className={cn('-mt-4 text-pretty text-mk-small text-ink-2 md:min-h-[3em]', className)} {...props} />
   ),
 );
 PricingDescription.displayName = 'PricingDescription';
@@ -99,21 +94,21 @@ export interface PricingPriceProps extends React.HTMLAttributes<HTMLDivElement> 
   note?: React.ReactNode;
 }
 
-/** The amount, big, with its unit and an optional note. */
+/** The amount, large, with its unit and an optional note. */
 export const PricingPrice = React.forwardRef<HTMLDivElement, PricingPriceProps>(({ unit, note, className, children, ...props }, ref) => (
-  <div ref={ref} data-slot="pricing-price" className={cn('flex flex-col gap-1', className)} {...props}>
+  <div ref={ref} data-slot="pricing-price" className={cn('flex flex-col gap-2', className)} {...props}>
     <p className="flex flex-wrap items-baseline gap-x-1.5">
-      <span className="font-heading text-5xl font-extrabold tracking-tight">{children}</span>
-      {unit && <span className="text-body-sm font-semibold text-ink-2">{unit}</span>}
+      <span className="text-[2.75rem] font-[560] leading-none tracking-[-0.045em] tabular-nums">{children}</span>
+      {unit && <span className="text-mk-small text-ink-2">{unit}</span>}
     </p>
-    {note && <p className="text-caption font-medium text-ink-3">{note}</p>}
+    {note && <p className="text-[0.8125rem] leading-5 text-ink-2">{note}</p>}
   </div>
 ));
 PricingPrice.displayName = 'PricingPrice';
 
-/** What the plan includes, as a list. */
+/** What the plan includes, as a list under a hairline. */
 export const PricingFeatures = React.forwardRef<HTMLUListElement, React.HTMLAttributes<HTMLUListElement>>(({ className, ...props }, ref) => (
-  <ul ref={ref} data-slot="pricing-features" className={cn('flex flex-col gap-3', className)} {...props} />
+  <ul ref={ref} data-slot="pricing-features" className={cn('flex flex-col gap-3 border-t border-mk-line pt-6', className)} {...props} />
 ));
 PricingFeatures.displayName = 'PricingFeatures';
 
@@ -129,7 +124,7 @@ export const PricingFeature = React.forwardRef<HTMLLIElement, PricingFeatureProp
     <li
       ref={ref}
       data-slot="pricing-feature"
-      className={cn('flex gap-3 text-body-sm font-medium', included ? 'text-ink-2' : 'text-ink-3', className)}
+      className={cn('flex gap-3 text-mk-small', included ? 'text-ink' : 'text-ink-2', className)}
       {...props}
     >
       <svg
@@ -137,7 +132,7 @@ export const PricingFeature = React.forwardRef<HTMLLIElement, PricingFeatureProp
         viewBox="0 0 16 16"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
         className={cn('mt-0.5 size-4 shrink-0', included ? 'text-brand-ink' : 'text-ink-3')}

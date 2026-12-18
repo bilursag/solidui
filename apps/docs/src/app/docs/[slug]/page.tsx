@@ -11,7 +11,7 @@ import {
 } from '@/components/components';
 import {
   BentoSection, CtaBannerSection, DeviceFramesSection, FeatureSection, FooterSection, HeroSection, LandingPattern, LogoCloudSection,
-  MarketingSectionSection, PricingSection, StatsSection, StepsSection, TestimonialSection,
+  MarketingOverview, MarketingSectionSection, PricingSection, StatsSection, StepsSection, TestimonialSection,
 } from '@/components/marketing-docs';
 
 const sections: Record<string, React.ComponentType> = {
@@ -65,6 +65,7 @@ const sections: Record<string, React.ComponentType> = {
   combobox: ComboboxSection,
   toast: ToastSection,
   checkout: CheckoutPattern,
+  marketing: MarketingOverview,
   hero: HeroSection,
   section: MarketingSectionSection,
   feature: FeatureSection,

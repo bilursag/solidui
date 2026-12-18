@@ -22,8 +22,13 @@ import { Container } from './section.js';
  *   </Footer>
  */
 export const Footer = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(({ className, children, ...props }, ref) => (
-  <footer ref={ref} data-slot="footer" className={cn('bg-panel font-rounded text-ink', className)} {...props}>
-    <Container className="grid gap-12 py-16 lg:grid-cols-[1.4fr_2fr]">{children}</Container>
+  <footer
+    ref={ref}
+    data-slot="footer"
+    className={cn('sui-marketing border-t border-mk-line bg-canvas font-marketing text-ink', className)}
+    {...props}
+  >
+    <Container className="grid gap-12 pb-10 pt-14 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">{children}</Container>
   </footer>
 ));
 Footer.displayName = 'Footer';
@@ -33,7 +38,7 @@ export const FooterBrand = React.forwardRef<HTMLDivElement, React.HTMLAttributes
   <div
     ref={ref}
     data-slot="footer-brand"
-    className={cn('flex max-w-sm flex-col items-start gap-5 [&>p]:text-body-sm [&>p]:font-medium [&>p]:leading-relaxed [&>p]:text-ink-2', className)}
+    className={cn('flex max-w-xs flex-col items-start gap-4 [&>p]:text-mk-small [&>p]:text-ink-2', className)}
     {...props}
   />
 ));
@@ -41,7 +46,7 @@ FooterBrand.displayName = 'FooterBrand';
 
 /** The columns of links: two on phones, up to four side by side from 640 px. */
 export const FooterColumns = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} data-slot="footer-columns" className={cn('grid grid-cols-2 gap-8 sm:grid-cols-4', className)} {...props} />
+  <div ref={ref} data-slot="footer-columns" className={cn('grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4', className)} {...props} />
 ));
 FooterColumns.displayName = 'FooterColumns';
 
@@ -54,8 +59,8 @@ export const FooterColumn = React.forwardRef<HTMLElement, FooterColumnProps>(({ 
   const id = React.useId();
   return (
     <nav ref={ref} aria-labelledby={id} data-slot="footer-column" className={cn('flex flex-col gap-4', className)} {...props}>
-      <span id={id} className="text-label font-bold">{title}</span>
-      <ul className="flex flex-col gap-3">
+      <span id={id} className="text-[0.8125rem] font-medium text-ink">{title}</span>
+      <ul className="flex flex-col gap-2.5">
         {React.Children.map(children, (child) => (child == null || child === false ? null : <li>{child}</li>))}
       </ul>
     </nav>
@@ -75,7 +80,7 @@ export const FooterLink = React.forwardRef<HTMLAnchorElement, FooterLinkProps>((
       ref={ref}
       data-slot="footer-link"
       className={cn(
-        'rounded-check text-body-sm font-medium text-ink-2 transition-colors duration-(--sui-dur-fast) hover:text-ink focus-visible:focus-ring',
+        'rounded-mk-sm text-sm text-ink-2 transition-colors duration-(--sui-dur-fast) ease-mk hover:text-ink focus-visible:focus-ring',
         className,
       )}
       {...props}
@@ -90,7 +95,7 @@ export const FooterBottom = React.forwardRef<HTMLDivElement, React.HTMLAttribute
     ref={ref}
     data-slot="footer-bottom"
     className={cn(
-      'col-span-full flex flex-col gap-4 border-t border-line pt-8 text-caption font-medium text-ink-3 sm:flex-row sm:items-center sm:justify-between',
+      'col-span-full flex flex-col gap-3 border-t border-mk-line pt-6 text-[0.8125rem] text-ink-2 sm:flex-row sm:items-center sm:justify-between',
       className,
     )}
     {...props}

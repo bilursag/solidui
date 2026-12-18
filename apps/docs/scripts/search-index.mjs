@@ -25,8 +25,8 @@ const unquote = (m, i) => (m[i] ?? m[i + 1] ?? m[i + 2] ?? '').replace(/\\(.)/g,
 const entries = [];
 for (const file of files) {
   const source = readFileSync(file, 'utf8');
-  // Each <Section … id="x"> runs until the next one.
-  const starts = [...source.matchAll(/<Section\s+id="([^"]+)"/g)];
+  // Each <Section … id="x"> (or <DocsSection, its alias in marketing-docs.tsx) runs until the next one.
+  const starts = [...source.matchAll(/<(?:Docs)?Section\s+id="([^"]+)"/g)];
   starts.forEach((start, i) => {
     const page = start[1];
     const body = source.slice(start.index, starts[i + 1]?.index ?? source.length);

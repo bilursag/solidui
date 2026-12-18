@@ -215,7 +215,8 @@ const radiusUse: Record<keyof typeof radius, string> = {
   card: 'Cards',
   sheet: 'Sheets, dialogs',
   panel: 'Large panels',
-  pill: 'Buttons, badges',
+  pill: 'Switches, sliders, avatars',
+  control: 'Buttons, badges (8 px in Marketing)',
 };
 // Written out in full: Tailwind only generates classes it finds as literal text.
 const heightClass: Record<keyof typeof size, string> = {

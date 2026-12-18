@@ -28,7 +28,7 @@ export const Rating = React.forwardRef<HTMLSpanElement, RatingProps>(
         role="img"
         aria-label={label ?? `${v} out of ${max}`}
         data-slot="rating"
-        className={cn('inline-flex items-center gap-0.5 font-rounded', className)}
+        className={cn('inline-flex items-center gap-0.5', className)}
         {...props}
       >
         {Array.from({ length: max }, (_, i) => {
@@ -50,7 +50,7 @@ export const Rating = React.forwardRef<HTMLSpanElement, RatingProps>(
             </span>
           );
         })}
-        {showValue && <span aria-hidden className="ml-1.5 text-label font-bold text-ink">{v}</span>}
+        {showValue && <span aria-hidden className="ml-1.5 text-[0.8125rem] font-semibold tabular-nums text-ink">{v}</span>}
       </span>
     );
   },

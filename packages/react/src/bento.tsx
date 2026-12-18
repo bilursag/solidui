@@ -15,7 +15,7 @@ import { cn } from './lib/cn.js';
  *   </BentoGrid>
  */
 export const BentoGrid = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} data-slot="bento-grid" className={cn('grid gap-4 sm:grid-cols-2 lg:grid-cols-6', className)} {...props} />
+  <div ref={ref} data-slot="bento-grid" className={cn('sui-marketing grid gap-4 sm:grid-cols-2 lg:grid-cols-6', className)} {...props} />
 ));
 BentoGrid.displayName = 'BentoGrid';
 
@@ -27,9 +27,9 @@ const spans = {
 } as const;
 
 const tones = {
-  surface: 'bg-surface text-ink shadow-soft',
-  muted: 'bg-fill text-ink',
-  brand: 'bg-brand-gradient text-on-brand shadow-raised',
+  surface: 'border-mk-line bg-surface text-ink',
+  muted: 'border-mk-line bg-panel text-ink',
+  brand: 'border-transparent bg-brand text-on-brand',
 } as const;
 
 export interface BentoCardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -37,7 +37,7 @@ export interface BentoCardProps extends React.HTMLAttributes<HTMLDivElement> {
   span?: keyof typeof spans;
   /** Rows it takes from 1024 px. */
   rowSpan?: 1 | 2;
-  /** surface (default): white with a soft shadow. muted: the gray fill. brand: the brand gradient, to make one card stand out. */
+  /** surface (default): white with a hairline border. muted: a step darker. brand: the brand color, to make one card stand out. */
   tone?: keyof typeof tones;
 }
 
@@ -48,8 +48,8 @@ export const BentoCard = React.forwardRef<HTMLDivElement, BentoCardProps>(
       data-slot="bento-card"
       data-tone={tone === 'brand' ? 'brand' : 'surface'}
       className={cn(
-        'relative flex min-w-0 flex-col overflow-hidden rounded-card font-rounded',
-        '[&>[data-slot=feature]]:p-7 [&>[data-slot=bento-visual]+[data-slot=feature]]:pt-6',
+        'sui-marketing relative flex min-w-0 flex-col overflow-hidden rounded-mk-xl border font-marketing',
+        '[&>[data-slot=feature]]:p-6 sm:[&>[data-slot=feature]]:p-7 [&>[data-slot=bento-visual]+[data-slot=feature]]:pt-5',
         tones[tone],
         spans[span],
         rowSpan === 2 && 'lg:row-span-2',
@@ -62,15 +62,19 @@ export const BentoCard = React.forwardRef<HTMLDivElement, BentoCardProps>(
 BentoCard.displayName = 'BentoCard';
 
 /**
- * The picture at the top of a BentoCard, centered, at least 208 px tall. It
- * grows to fill the card when the row is taller, and clips what overflows, so
- * a screenshot can bleed off the bottom edge.
+ * The picture at the top of a BentoCard, centered on a quiet stage with a
+ * hairline under it, at least 224 px tall. It grows to fill the card when the
+ * row is taller, and clips what overflows, so a screenshot can bleed off its bottom edge.
  */
 export const BentoVisual = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
   <div
     ref={ref}
     data-slot="bento-visual"
-    className={cn('relative flex min-h-52 flex-1 items-center justify-center overflow-hidden px-6 pt-6', className)}
+    className={cn(
+      'relative flex min-h-56 flex-1 items-center justify-center overflow-hidden border-b border-mk-line bg-mk-subtle px-6 pt-6',
+      'tone-brand:border-on-brand/15 tone-brand:bg-on-brand/[0.06]',
+      className,
+    )}
     {...props}
   />
 ));

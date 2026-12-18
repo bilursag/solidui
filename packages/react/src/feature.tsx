@@ -7,7 +7,7 @@ export interface FeatureProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * One thing the product does: an icon in a tinted square, a title and a line.
+ * One thing the product does: a small icon in a hairline square, a title and a line.
  * Put several in a FeatureList, or one in a BentoCard.
  *
  *   <Feature>
@@ -24,8 +24,8 @@ export const Feature = React.forwardRef<HTMLDivElement, FeatureProps>(({ layout 
     data-slot="feature"
     data-layout={layout}
     className={cn(
-      'group/feature flex min-w-0 font-rounded',
-      layout === 'stacked' ? 'flex-col gap-2' : 'flex-row items-start gap-4 [&>div]:flex [&>div]:min-w-0 [&>div]:flex-col [&>div]:gap-0.5',
+      'sui-marketing group/feature flex min-w-0 font-marketing',
+      layout === 'stacked' ? 'flex-col gap-2' : 'flex-row items-start gap-4 [&>div]:flex [&>div]:min-w-0 [&>div]:flex-col [&>div]:gap-1',
       className,
     )}
     {...props}
@@ -33,17 +33,17 @@ export const Feature = React.forwardRef<HTMLDivElement, FeatureProps>(({ layout 
 ));
 Feature.displayName = 'Feature';
 
-/** The icon in a tinted square (40 px stacked, 36 px inline). Hidden from screen readers. */
+/** The icon (16 px) in a 32 px square with a hairline border, in the brand's text color. Hidden from screen readers. */
 export const FeatureIcon = React.forwardRef<HTMLSpanElement, React.HTMLAttributes<HTMLSpanElement>>(({ className, ...props }, ref) => (
   <span
     ref={ref}
     aria-hidden
     data-slot="feature-icon"
     className={cn(
-      'inline-flex size-10 shrink-0 items-center justify-center rounded-item bg-brand-tint text-brand-ink [&_svg:not([class*=size-])]:size-5',
-      'group-data-[layout=stacked]/feature:mb-2 group-data-[layout=inline]/feature:mt-0.5 group-data-[layout=inline]/feature:size-9',
-      'group-data-[layout=inline]/feature:[&_svg:not([class*=size-])]:size-4.5',
-      'tone-brand:bg-on-brand/15 tone-brand:text-on-brand',
+      'inline-flex size-8 shrink-0 items-center justify-center rounded-mk-md border border-mk-line bg-surface text-brand-ink shadow-mk-xs',
+      '[&_svg:not([class*=size-])]:size-4 [&_svg]:stroke-[1.75]',
+      'group-data-[layout=stacked]/feature:mb-3 group-data-[layout=inline]/feature:-mt-1',
+      'tone-brand:border-on-brand/20 tone-brand:bg-on-brand/10 tone-brand:text-on-brand tone-brand:shadow-none',
       className,
     )}
     {...props}
@@ -51,15 +51,15 @@ export const FeatureIcon = React.forwardRef<HTMLSpanElement, React.HTMLAttribute
 ));
 FeatureIcon.displayName = 'FeatureIcon';
 
-/** The feature's name: an <h3>, bold in the heading font (semibold body text when inline). */
+/** The feature's name: an <h3> of 18 px (16 px when inline), semibold and tightly set. */
 export const FeatureTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
   ({ className, ...props }, ref) => (
     <h3
       ref={ref}
       data-slot="feature-title"
       className={cn(
-        'font-heading text-xl font-bold tracking-tight',
-        'group-data-[layout=inline]/feature:font-rounded group-data-[layout=inline]/feature:text-body group-data-[layout=inline]/feature:font-semibold group-data-[layout=inline]/feature:tracking-normal',
+        'text-mk-title',
+        'group-data-[layout=inline]/feature:text-base group-data-[layout=inline]/feature:tracking-[-0.011em]',
         className,
       )}
       {...props}
@@ -73,7 +73,7 @@ export const FeatureDescription = React.forwardRef<HTMLParagraphElement, React.H
     <p
       ref={ref}
       data-slot="feature-description"
-      className={cn('text-pretty text-body-sm font-medium leading-relaxed text-ink-2 tone-brand:text-on-brand/80', className)}
+      className={cn('text-pretty text-mk-body text-ink-2 tone-brand:text-on-brand', className)}
       {...props}
     />
   ),
@@ -97,7 +97,7 @@ export const FeatureList = React.forwardRef<HTMLUListElement, FeatureListProps>(
   <ul
     ref={ref}
     data-slot="feature-list"
-    className={cn('grid gap-x-8 gap-y-10', columns === 1 && 'gap-y-5', columnClasses[columns], className)}
+    className={cn('grid gap-x-10 gap-y-12', columns === 1 && 'gap-y-7', columnClasses[columns], className)}
     {...props}
   >
     {React.Children.map(children, (child) => (child == null || child === false ? null : <li className="flex [&>*]:flex-1">{child}</li>))}
@@ -127,7 +127,7 @@ export const Split = React.forwardRef<HTMLDivElement, SplitProps>(({ reverse, cl
     ref={ref}
     data-slot="split"
     className={cn(
-      'grid items-center gap-14 lg:grid-cols-2 lg:gap-20 [&>*]:min-w-0',
+      'grid items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24 [&>*]:min-w-0',
       reverse && 'lg:[&>*:first-child]:order-2',
       className,
     )}

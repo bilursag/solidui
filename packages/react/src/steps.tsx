@@ -2,9 +2,10 @@ import * as React from 'react';
 import { cn } from './lib/cn.js';
 
 /**
- * How something works in a few numbered steps, side by side from 768 px with a
- * line joining them, one under another on phones. An ordered list; each Step
- * shows its number on its icon.
+ * How something works in a few numbered steps: side by side from 768 px, one
+ * under another on phones. Each step hangs from a hairline with a short brand
+ * segment at its start, its icon and its number (01, 02…) on top. An ordered
+ * list; the numbers come from a CSS counter.
  *
  *   <Steps>
  *     <Step icon={<CalendarPlus />} title="Create your event">Date, venue and ticket types.</Step>
@@ -18,17 +19,13 @@ export const Steps = React.forwardRef<HTMLOListElement, React.OlHTMLAttributes<H
     <ol
       ref={ref}
       data-slot="steps"
-      className={cn('relative grid gap-10 font-rounded [counter-reset:sui-step] md:grid-cols-(--sui-steps) md:gap-4', className)}
+      className={cn(
+        'sui-marketing relative grid gap-10 font-marketing [counter-reset:sui-step] md:grid-cols-(--sui-steps) md:gap-8 lg:gap-10',
+        className,
+      )}
       style={{ '--sui-steps': `repeat(${Math.max(count, 1)}, minmax(0, 1fr))`, ...style } as React.CSSProperties}
       {...props}
     >
-      {/* The line between the first icon's center and the last one's, behind them. */}
-      <li
-        aria-hidden
-        role="presentation"
-        className="pointer-events-none absolute top-7 hidden h-px bg-[linear-gradient(90deg,transparent,var(--sui-line)_12%,var(--sui-line)_88%,transparent)] md:block"
-        style={{ left: `calc(100% / ${2 * Math.max(count, 1)})`, right: `calc(100% / ${2 * Math.max(count, 1)})` }}
-      />
       {children}
     </ol>
   );
@@ -36,28 +33,31 @@ export const Steps = React.forwardRef<HTMLOListElement, React.OlHTMLAttributes<H
 Steps.displayName = 'Steps';
 
 export interface StepProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, 'title'> {
-  /** The icon in the circle; its number goes on its corner. */
+  /** The icon, small, in a hairline square; the step's number sits across from it. */
   icon: React.ReactNode;
   title: React.ReactNode;
 }
 
-/** One step: an icon in a raised circle with its number, a title, and the children as its description. */
+/** One step: a hairline with a brand segment, the icon and the number, a title, and the children as its description. */
 export const Step = React.forwardRef<HTMLLIElement, StepProps>(({ icon, title, className, children, ...props }, ref) => (
   <li
     ref={ref}
     data-slot="step"
-    className={cn('relative flex flex-col items-center gap-4 px-4 text-center [counter-increment:sui-step]', className)}
+    className={cn(
+      'relative flex flex-col gap-3 border-t border-mk-line pt-6 [counter-increment:sui-step]',
+      'before:absolute before:-top-px before:left-0 before:h-px before:w-10 before:bg-brand',
+      className,
+    )}
     {...props}
   >
-    <span className="relative flex size-14 items-center justify-center rounded-pill bg-surface text-brand-ink shadow-raised [&_svg:not([class*=size-])]:size-6">
-      <span aria-hidden className="contents">{icon}</span>
-      <span
-        aria-hidden
-        className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-pill bg-brand text-micro font-bold text-on-brand before:content-[counter(sui-step)]"
-      />
-    </span>
-    <h3 className="font-heading text-lg font-bold tracking-tight">{title}</h3>
-    {children && <p className="max-w-xs text-pretty text-body-sm font-medium leading-relaxed text-ink-2">{children}</p>}
+    <div aria-hidden className="mb-2 flex items-center justify-between gap-3">
+      <span className="flex size-8 items-center justify-center rounded-mk-md border border-mk-line bg-surface text-brand-ink shadow-mk-xs [&_svg:not([class*=size-])]:size-4 [&_svg]:stroke-[1.75]">
+        {icon}
+      </span>
+      <span className="text-[0.8125rem] font-medium tabular-nums text-ink-2 before:content-[counter(sui-step,decimal-leading-zero)]" />
+    </div>
+    <h3 className="text-mk-title">{title}</h3>
+    {children && <p className="max-w-sm text-pretty text-mk-body text-ink-2">{children}</p>}
   </li>
 ));
 Step.displayName = 'Step';
