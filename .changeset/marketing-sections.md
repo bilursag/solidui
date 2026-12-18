@@ -1,0 +1,5 @@
+---
+"@bilursag/solidui-react": minor
+---
+
+Add marketing sections, web only, for landing pages in the same soft style: `Hero` (split or centered, with `HeroContent`, `HeroTitle`, `HeroDescription`, `HeroActions`, `HeroVisual`) and `Announcement`; `Section` (tones canvas, panel, brand and dark, which keeps everything in it dark in light mode too), `Container`, `SectionHeader`, `SectionTitle`, `SectionDescription`, `Eyebrow`, `GradientText` and `Backdrop` (dots or a grid with a brand glow); `Feature`, `FeatureList` and `Split`; `BentoGrid`, `BentoCard` and `BentoVisual`; `LogoCloud`; `Stats` and `Stat`; `Steps` and `Step`; `Testimonial` (default or featured, with `TestimonialQuote`, `TestimonialMetric`, `TestimonialAuthor`) and `Rating`; `PricingGrid` and `PricingCard` with its parts (a featured plan is dark with a brand ring); `CtaBanner`; `Footer` with brand, link columns and a bottom row; `BrowserFrame` and `PhoneFrame`. On brand surfaces the text parts switch to on-brand colors by themselves, through a new `tone-brand:` variant in the stylesheet. See the docs' Marketing group and the full landing page example.

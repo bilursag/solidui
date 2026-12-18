@@ -1,6 +1,6 @@
 # @bilursag/solidui-react
 
-[SolidUI](https://solidui.fmnzs.dev) for React and Tailwind CSS v4: Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Calendar, Card, Checkbox, Combobox, Command, DatePicker, Dialog, DropdownMenu, Empty, FileUpload, Input + Field + Fieldset, InputOTP, Kbd, Navbar, NavItem, Pagination, Popover, Progress, QuantityStepper, RadioGroup, SegmentedControl, Select, Separator, Sidebar, Skeleton, Slider, Spinner, Switch, Table, Tabs, TagInput, Textarea, TimePicker, Toast, Toggle + ToggleGroup and Tooltip. Soft surfaces, pill-shaped controls, spring motion and WCAG-checked themes.
+[SolidUI](https://solidui.fmnzs.dev) for React and Tailwind CSS v4: Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Calendar, Card, Checkbox, Combobox, Command, DatePicker, Dialog, DropdownMenu, Empty, FileUpload, Input + Field + Fieldset, InputOTP, Kbd, Navbar, NavItem, Pagination, Popover, Progress, QuantityStepper, RadioGroup, SegmentedControl, Select, Separator, Sidebar, Skeleton, Slider, Spinner, Switch, Table, Tabs, TagInput, Textarea, TimePicker, Toast, Toggle + ToggleGroup and Tooltip, plus marketing sections for landing pages: Hero, Section, Feature, Bento, LogoCloud, Stats, Steps, Testimonial, Rating, PricingCard, CtaBanner, Footer, BrowserFrame and PhoneFrame. Soft surfaces, pill-shaped controls, spring motion and WCAG-checked themes.
 
 ```bash
 npm install @bilursag/solidui-react

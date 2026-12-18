@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const files = ['components.tsx', 'foundations.tsx', 'guides.tsx'].map((f) => join(root, 'src/components', f));
+const files = ['components.tsx', 'marketing-docs.tsx', 'foundations.tsx', 'guides.tsx'].map((f) => join(root, 'src/components', f));
 
 /** Same as slugify() in src/components/parts.tsx: the ids the entries link to. */
 const slugify = (s) =>

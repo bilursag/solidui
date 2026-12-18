@@ -8,6 +8,14 @@
 @source "./dist";
 
 /*
+ * tone-brand: styles for text on a brand surface (a brand Section, BentoCard or
+ * CtaBanner, a featured Testimonial), where ink-2 and brand-ink would not read.
+ * It skips anything inside a white surface (data-tone="surface") on that brand
+ * surface, such as a default Testimonial in a brand Section.
+ */
+@custom-variant tone-brand (&:where([data-tone=brand] *):not(:where([data-tone=surface] *)));
+
+/*
  * Component animations. Durations come from the motion tokens, which drop to
  * 0ms under prefers-reduced-motion, so these turn into instant changes there.
  */

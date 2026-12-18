@@ -2184,6 +2184,349 @@
   "text": "Options of useShortcut. By default a shortcut without a modifier (“/”) doesn’t fire while typing in a field."
  },
  {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-layout",
+  "title": "layout",
+  "text": "On <Feature>: the icon above the text, or beside it. Inline, wrap the title and the description in a <div>."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-featureicon",
+  "title": "FeatureIcon",
+  "text": "The icon in a tinted square: 40 px stacked, 36 px inline. On a brand surface it turns translucent white. Hidden from screen readers."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-featuretitle",
+  "title": "FeatureTitle",
+  "text": "An <h3>: bold in the heading font, or semibold body text when inline."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-featuredescription",
+  "title": "FeatureDescription",
+  "text": "A line or two in the secondary text color."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-columns",
+  "title": "columns",
+  "text": "On <FeatureList>: columns on wide screens; they drop to 2 and then 1. Each child goes in its own <li>."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-reverse",
+  "title": "reverse",
+  "text": "On <Split>: the second child (the picture) on the left from 1024 px. On phones the order stays as written."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-span",
+  "title": "span",
+  "text": "On <BentoCard>: columns out of 6 from 1024 px. Two columns from 640 px; a span of 6 takes both there too."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-rowspan",
+  "title": "rowSpan",
+  "text": "On <BentoCard>: rows it takes from 1024 px, for a tall card beside two short ones."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-tone",
+  "title": "tone",
+  "text": "On <BentoCard>: white with a soft shadow, the gray fill, or the brand gradient (the Feature inside switches to on-brand colors)."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-bentovisual",
+  "title": "BentoVisual",
+  "text": "The picture on top, centered and at least 208 px tall. It grows with the row and clips what overflows, so a screenshot can bleed off the edge."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-title",
+  "title": "title",
+  "text": "On <LogoCloud>: the line over the logos; it names the list for screen readers."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-columns",
+  "title": "columns",
+  "text": "On <LogoCloud>: logos per row on wide screens; two on phones."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-logoclouditem",
+  "title": "LogoCloudItem",
+  "text": "One logo, at most 32 px tall: an <img> or <svg> with alt text, or a wordmark in text."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-variant",
+  "title": "variant",
+  "text": "On <Stats>: white cells in a rounded panel with hairlines between them, or only the numbers on whatever is behind."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-columns",
+  "title": "columns",
+  "text": "On <Stats>: columns from 1024 px; two on narrower screens."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-value",
+  "title": "value",
+  "text": "On <Stat>: the number as it should read: “250K”, “99.9 %”, “3 s”."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-label",
+  "title": "label",
+  "text": "On <Stat>: what it counts, under the number."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-description",
+  "title": "description",
+  "text": "On <Stat>: a smaller line under the label."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-gradient",
+  "title": "gradient",
+  "text": "On <Stat>: paints the number with the brand gradient. On a brand surface the number is on-brand instead."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-icon",
+  "title": "icon",
+  "text": "On <Step>: the icon in the raised circle. Its number goes on the corner."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-title",
+  "title": "title",
+  "text": "On <Step>: the step’s name, an <h3>. The children are its description."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-variant",
+  "title": "variant",
+  "text": "On <Testimonial>: a white card, or the brand gradient with a larger quote and a quotation mark behind, for the one that leads."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-testimonialquote",
+  "title": "TestimonialQuote",
+  "text": "The quote, in a <blockquote>. Curly quotation marks are added around it."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-testimonialmetric",
+  "title": "TestimonialMetric",
+  "text": "A result as a big number with a line: value and label."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-name",
+  "title": "name",
+  "text": "On <TestimonialAuthor>: who said it. Their initials show when there’s no photo."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-subtitle",
+  "title": "subtitle",
+  "text": "On <TestimonialAuthor>: their role and company, under the name."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-src",
+  "title": "src",
+  "text": "On <TestimonialAuthor>: their photo."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-value",
+  "title": "value",
+  "text": "On <Rating>: the score from 0 to max. Fractions fill part of a star."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-max",
+  "title": "max",
+  "text": "On <Rating>: the number of stars."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-showvalue",
+  "title": "showValue",
+  "text": "On <Rating>: the number after the stars."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-size",
+  "title": "size",
+  "text": "On <Rating>: stars of 14, 16 or 20 px."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-label",
+  "title": "label",
+  "text": "On <Rating>: what screen readers hear, as one image. Translate it here."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-columns",
+  "title": "columns",
+  "text": "On <PricingGrid>: plans side by side on wide screens."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-featured",
+  "title": "featured",
+  "text": "On <PricingCard>: the plan to choose. Dark in both modes, with a brand ring and glow, a little taller from 1024 px."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-badge",
+  "title": "badge",
+  "text": "On <PricingName>: a pill in the brand gradient beside the name (“Most popular”)."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-unit",
+  "title": "unit",
+  "text": "On <PricingPrice>: after the amount, smaller: “/ month”, “per ticket”."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-note",
+  "title": "note",
+  "text": "On <PricingPrice>: a line under it: “Billed yearly”, “Fees included”."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-included",
+  "title": "included",
+  "text": "On <PricingFeature>: false shows a dash, muted, and tells screen readers it’s not included."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-notincludedlabel",
+  "title": "notIncludedLabel",
+  "text": "On <PricingFeature>: what screen readers hear before a feature that isn’t included. Translate it here."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-tone",
+  "title": "tone",
+  "text": "On <CtaBanner>: the brand gradient with a dot pattern, dark in both modes with a brand glow, or the gray fill."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-ctabannercontent",
+  "title": "CtaBannerContent",
+  "text": "The text and the actions. Without a CtaBannerVisual it takes the whole width."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-ctabannervisual",
+  "title": "CtaBannerVisual",
+  "text": "A picture beside the text, hidden from screen readers and below 1024 px."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-footerbrand",
+  "title": "FooterBrand",
+  "text": "The left column: the logo, a <p> about the product, and anything else (a form, social links)."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-footercolumns",
+  "title": "FooterColumns",
+  "text": "The link columns: two on phones, up to four side by side from 640 px."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-title",
+  "title": "title",
+  "text": "On <FooterColumn>: the column’s heading, which names its <nav>. Each child goes in its own <li>."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-aschild",
+  "title": "asChild",
+  "text": "On <FooterLink>: renders your router’s Link with the link’s styles."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-footerbottom",
+  "title": "FooterBottom",
+  "text": "The last row above a hairline, across the whole footer: copyright on one end, links on the other."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-url",
+  "title": "url",
+  "text": "On <BrowserFrame>: the address in the bar. Leave it out for an empty bar."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-size",
+  "title": "size",
+  "text": "On <PhoneFrame>: a width of 192, 224 or 256 px; the height follows the content. Leave 36 px at the top of the screen for the camera island."
+ },
+ {
   "kind": "heading",
   "page": "colors",
   "anchor": "brand-gradient",
