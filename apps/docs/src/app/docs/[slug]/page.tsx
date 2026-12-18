@@ -9,6 +9,10 @@ import {
   RadioGroupSection, SegmentedControlSection, SelectSection, SwitchSection, TabsSection, TextareaSection, ToastSection,
   CommandSection, KbdSection, PopoverSection, AccordionSection, ProgressSection, SliderSection, AlertSection, BreadcrumbSection, PaginationSection, TableSection, DatePickerSection, SeparatorSection, ToggleSection, EmptySection, ComboboxSection, InputOTPSection, TimePickerSection, TagInputSection, FileUploadSection, FieldSection, SpinnerSection, SkeletonSection,
 } from '@/components/components';
+import {
+  BentoSection, CtaBannerSection, DeviceFramesSection, FeatureSection, FooterSection, HeroSection, LandingPattern, LogoCloudSection,
+  MarketingOverview, MarketingSectionSection, PricingSection, StatsSection, StepsSection, TestimonialSection,
+} from '@/components/marketing-docs';
 
 const sections: Record<string, React.ComponentType> = {
   install: InstallSection,
@@ -61,6 +65,20 @@ const sections: Record<string, React.ComponentType> = {
   combobox: ComboboxSection,
   toast: ToastSection,
   checkout: CheckoutPattern,
+  marketing: MarketingOverview,
+  hero: HeroSection,
+  section: MarketingSectionSection,
+  feature: FeatureSection,
+  bento: BentoSection,
+  'logo-cloud': LogoCloudSection,
+  stats: StatsSection,
+  steps: StepsSection,
+  testimonial: TestimonialSection,
+  pricing: PricingSection,
+  'cta-banner': CtaBannerSection,
+  footer: FooterSection,
+  'device-frames': DeviceFramesSection,
+  'landing-page': LandingPattern,
 };
 
 type Props = { params: Promise<{ slug: string }> };

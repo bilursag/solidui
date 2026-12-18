@@ -77,6 +77,8 @@ export function ThemeSwitch() {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  // /examples pages are full pages with their own header and footer.
+  if (pathname.startsWith('/examples')) return null;
   return (
     <header className="sticky top-0 z-40 bg-canvas/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
@@ -119,6 +121,8 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  if (pathname.startsWith('/examples')) return null;
   return (
     <footer className="mt-24 bg-panel">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">

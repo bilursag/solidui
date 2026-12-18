@@ -12,7 +12,13 @@
 
 export type ColorScheme = 'light' | 'dark';
 
-/** Radii (px). A pill is half the control height. */
+/**
+ * Radii (px). A pill is half the control height.
+ * `control` is the pill of buttons and badges: equal to `pill` here, but a scope
+ * can square it (the web's Marketing scope makes it 8 px) without touching the
+ * pills that must stay round (switches, sliders, progress bars, avatars).
+ * On the web every radius is a variable (--sui-radius-*), so a scope can remap them.
+ */
 export const radius = {
   item: 10,
   check: 8,
@@ -21,6 +27,7 @@ export const radius = {
   sheet: 32,
   panel: 40,
   pill: 9999,
+  control: 9999,
 } as const;
 
 /** Control heights (px): buttons, inputs, tabs, chips. Touch sizes: React Native, and the web on phones and tablets. */
