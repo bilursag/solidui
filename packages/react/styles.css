@@ -10,8 +10,11 @@
  *   scripts/subset-fonts.py), so Latin text downloads ~27 KB per weight.
  * - Montserrat variable → titles (`font-heading`). Each subset has a
  *   unicode-range, so browsers only download the ones they need.
+ * - Geist variable → the marketing sections (`font-marketing`). Only
+ *   downloaded on pages that render one.
  * Using your own fonts? Import "@bilursag/solidui-react/no-fonts.css" instead.
  */
 @import "./fonts/open-runde.css";
 @import "@fontsource-variable/montserrat/index.css";
+@import "@fontsource-variable/geist/index.css";
 @import "./no-fonts.css";

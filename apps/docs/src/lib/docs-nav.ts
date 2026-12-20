@@ -19,6 +19,13 @@ const component = (slug: string, label: string, description: string): DocsPage =
   description,
 });
 
+const marketing = (slug: string, label: string, description: string): DocsPage => ({
+  slug,
+  label,
+  title: `${label} marketing component for React`,
+  description,
+});
+
 export const docsNav: DocsGroup[] = [
   {
     group: 'Getting started',
@@ -119,6 +126,30 @@ export const docsNav: DocsGroup[] = [
     ],
   },
   {
+    group: 'Marketing',
+    pages: [
+      {
+        slug: 'marketing',
+        label: 'Overview',
+        title: 'Marketing sections for React',
+        description:
+          'Twelve marketing blocks for React and Tailwind CSS: hero, features, bento, pricing, testimonials, CTA and footer, with live previews at real viewport widths.',
+      },
+      marketing('hero', 'Hero', 'The first section of a landing page: an announcement, the title, the main actions and a picture of the product, split or centered.'),
+      marketing('section', 'Section', 'The frame of a marketing page: bands with a tone (canvas, panel, brand or dark), a section header with an eyebrow, and an optional backdrop.'),
+      marketing('feature', 'Feature and Split', 'Features with an icon, a title and a line, in a grid of up to four columns, and Split to put text beside a picture.'),
+      marketing('bento', 'Bento', 'A grid of cards of different widths, each with a picture and a feature: the most visual way to show what a product does.'),
+      marketing('logo-cloud', 'LogoCloud', 'Customer and partner logos in a row, muted until hovered, under a short line.'),
+      marketing('stats', 'Stats', 'A few numbers that back up a claim, in tabular figures, in a panel with hairlines or each under a hairline.'),
+      marketing('steps', 'Steps', 'How it works in a few numbered steps, side by side with a line joining them, or stacked on phones.'),
+      marketing('testimonial', 'Testimonial and Rating', 'Customer quotes in cards with a rating and the author, a featured one on the brand color with a result, and read-only star ratings.'),
+      marketing('pricing', 'PricingCard', 'Pricing plans in cards of equal height: name, price, button and what is included, with a recommended plan in dark.'),
+      marketing('cta-banner', 'CtaBanner', 'The last push of a page: a large brand, dark or muted panel with a title, the actions and an optional picture.'),
+      marketing('footer', 'Footer', 'A site footer with the brand, columns of links, a newsletter form and a bottom row for the copyright.'),
+      marketing('device-frames', 'Device frames', 'A browser window and a phone to frame screenshots or live components in heroes and feature sections.'),
+    ],
+  },
+  {
     group: 'Patterns',
     pages: [
       {
@@ -126,6 +157,12 @@ export const docsNav: DocsGroup[] = [
         label: 'Checkout',
         title: 'Checkout pattern',
         description: 'SolidUI components together in a checkout: a product card, a quantity stepper, a form and a total.',
+      },
+      {
+        slug: 'landing-page',
+        label: 'Landing page',
+        title: 'Landing page pattern',
+        description: 'The marketing components together in a landing page: hero, logos, bento, stats, steps, testimonials, pricing, FAQ, call to action and footer.',
       },
     ],
   },

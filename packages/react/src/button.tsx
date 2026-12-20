@@ -14,7 +14,8 @@ import { Spinner } from './spinner.js';
 export const buttonVariants = cva(
   [
     'press-spring relative inline-flex shrink-0 select-none items-center justify-center gap-2',
-    'whitespace-nowrap font-rounded font-semibold leading-none',
+    // The weight is a variable (600) so a scope can lighten it: Marketing sets 500.
+    'whitespace-nowrap font-rounded font-(--sui-weight-control) leading-none',
     'focus-visible:focus-ring disabled:pointer-events-none disabled:not-aria-busy:opacity-45',
     'active:not-disabled:scale-[var(--sui-press-pill)] aria-busy:cursor-progress',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',
@@ -38,8 +39,11 @@ export const buttonVariants = cva(
         icon: 'size-control-md p-0 active:not-disabled:scale-[var(--sui-press-icon)] [&_svg:not([class*=size-])]:size-5',
         'icon-sm': 'size-control-sm p-0 active:not-disabled:scale-[var(--sui-press-icon)] [&_svg:not([class*=size-])]:size-4.5',
       },
-      /** pill: fully round ends. rounded: corners whose radius grows with the size (10 or 16 px). */
-      shape: { pill: 'rounded-pill', rounded: '' },
+      /**
+       * pill: fully round ends (the control radius, which the Marketing scope squares to 8 px).
+       * rounded: corners whose radius grows with the size (10 or 16 px).
+       */
+      shape: { pill: 'rounded-control', rounded: '' },
       block: { true: 'w-full' },
     },
     // Comes after `size` in the final string, so tailwind-merge keeps these

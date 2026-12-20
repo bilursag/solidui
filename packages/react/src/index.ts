@@ -143,3 +143,36 @@ export { TagInput, type TagInputProps, type TagInputLabels, type TagRejectReason
 export {
   FileUpload, formatBytes, type FileUploadProps, type FileUploadLabels, type FileRejectReason,
 } from './file-upload.js';
+
+// Marketing sections (web only)
+export {
+  Section, SectionHeader, SectionTitle, SectionDescription, Eyebrow, GradientText, Container, Backdrop,
+  type SectionProps, type SectionTone, type SectionHeaderProps, type SectionTitleProps, type ContainerProps, type BackdropProps,
+} from './section.js';
+export {
+  Hero, HeroContent, HeroTitle, HeroDescription, HeroActions, HeroVisual, Announcement,
+  type HeroProps, type HeroTitleProps, type AnnouncementProps,
+} from './hero.js';
+export {
+  Feature, FeatureIcon, FeatureTitle, FeatureDescription, FeatureList, Split,
+  type FeatureProps, type FeatureListProps, type SplitProps,
+} from './feature.js';
+export { BentoGrid, BentoCard, BentoVisual, type BentoCardProps } from './bento.js';
+export { LogoCloud, LogoCloudItem, type LogoCloudProps } from './logo-cloud.js';
+export { Stats, Stat, type StatsProps, type StatProps } from './stats.js';
+export { Steps, Step, type StepProps } from './steps.js';
+export { Rating, type RatingProps } from './rating.js';
+export {
+  Testimonial, TestimonialQuote, TestimonialMetric, TestimonialAuthor,
+  type TestimonialProps, type TestimonialMetricProps, type TestimonialAuthorProps,
+} from './testimonial.js';
+export {
+  PricingGrid, PricingCard, PricingName, PricingDescription, PricingPrice, PricingFeatures, PricingFeature,
+  type PricingGridProps, type PricingCardProps, type PricingNameProps, type PricingPriceProps, type PricingFeatureProps,
+} from './pricing.js';
+export { CtaBanner, CtaBannerContent, CtaBannerVisual, type CtaBannerProps } from './cta-banner.js';
+export {
+  Footer, FooterBrand, FooterColumns, FooterColumn, FooterLink, FooterBottom,
+  type FooterColumnProps, type FooterLinkProps,
+} from './footer.js';
+export { BrowserFrame, PhoneFrame, type BrowserFrameProps, type PhoneFrameProps } from './device-frame.js';

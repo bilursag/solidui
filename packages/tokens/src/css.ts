@@ -87,6 +87,7 @@ export function webCss(theme: Theme = defaultTheme) {
   ${CSS_PREFIX}dur-spring: ${motion.durationSpring}ms;
   ${CSS_PREFIX}press-pill: ${motion.pressScale.pill};
   ${CSS_PREFIX}press-icon: ${motion.pressScale.icon};
+${Object.entries(radius).map(([k, v]) => `  ${CSS_PREFIX}radius-${k}: ${v}px;`).join('\n')}
 ${typeVars('touch')}
 ${sizeVars('touch')}
 `,
@@ -104,7 +105,7 @@ ${sizeVars('desktop', '    ')}
 
 @theme inline {
 ${colorNames.map((n) => `  --color-${n}: var(${CSS_PREFIX}${n});`).join('\n')}
-${Object.entries(radius).map(([k, v]) => `  --radius-${k}: ${v}px;`).join('\n')}
+${Object.keys(radius).map((k) => `  --radius-${k}: var(${CSS_PREFIX}radius-${k});`).join('\n')}
 ${Object.keys(size).map((k) => `  --spacing-${k}: var(${CSS_PREFIX}${k});`).join('\n')}
   --shadow-soft: var(${CSS_PREFIX}shadow-soft);
   --shadow-raised: var(${CSS_PREFIX}shadow-raised);

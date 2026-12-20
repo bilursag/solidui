@@ -2185,6 +2185,482 @@
  },
  {
   "kind": "heading",
+  "page": "marketing",
+  "anchor": "how-marketing-differs-from-the-core",
+  "title": "How Marketing differs from the core",
+  "text": ""
+ },
+ {
+  "kind": "prop",
+  "page": "hero",
+  "anchor": "hero-prop-layout",
+  "title": "layout",
+  "text": "On <Hero>: the text on the left and the HeroVisual on the right (stacked below 1024 px), or everything centered with the visual underneath."
+ },
+ {
+  "kind": "prop",
+  "page": "hero",
+  "anchor": "hero-prop-backdrop",
+  "title": "backdrop",
+  "text": "On <Hero>: the hairline pattern behind it, fading out from the top, with a faint brand light. none keeps only the light; false removes both."
+ },
+ {
+  "kind": "prop",
+  "page": "hero",
+  "anchor": "hero-prop-herocontent",
+  "title": "HeroContent",
+  "text": "The text column. It rises in when the page loads (not with reduced motion)."
+ },
+ {
+  "kind": "prop",
+  "page": "hero",
+  "anchor": "hero-prop-herotitle",
+  "title": "HeroTitle",
+  "text": "The page’s <h1>: 36 px on phones up to 56 px, semibold, balanced over its lines. text-mk-display makes it 64 px. asChild renders your own element."
+ },
+ {
+  "kind": "prop",
+  "page": "hero",
+  "anchor": "hero-prop-herodescription",
+  "title": "HeroDescription",
+  "text": "A sentence or two on what the product does, in the lead size, at most 576 px wide."
+ },
+ {
+  "kind": "prop",
+  "page": "hero",
+  "anchor": "hero-prop-heroactions",
+  "title": "HeroActions",
+  "text": "The buttons, in a row that wraps. size=\"lg\" Buttons fit best: a primary one and a surface or ghost one."
+ },
+ {
+  "kind": "prop",
+  "page": "hero",
+  "anchor": "hero-prop-herovisual",
+  "title": "HeroVisual",
+  "text": "The picture: a BrowserFrame, a PhoneFrame, an image. Position overlapping pieces inside it with absolute classes."
+ },
+ {
+  "kind": "prop",
+  "page": "hero",
+  "anchor": "hero-prop-announcement",
+  "title": "Announcement",
+  "text": "A compact link to news with a hairline border, a tinted tag and an arrow that moves on hover. tag sets the word; asChild renders your router’s Link."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-tone",
+  "title": "tone",
+  "text": "On <Section>: the page color, a step darker with hairlines, the brand color with on-brand text, or dark in light and dark mode alike (the tokens switch to dark inside, so every component follows)."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-spacing",
+  "title": "spacing",
+  "text": "On <Section>: room above and below. sm is 48–80 px, md 64–112 px, lg 80–128 px, growing with the screen."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-width",
+  "title": "width",
+  "text": "On <Section> and <Container>: 768, 1280 or 1440 px at most. false on Section leaves the content full width."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-align",
+  "title": "align",
+  "text": "On <SectionHeader>: centered over the section, or lined up with its left edge (beside a picture, in a Split)."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-sectiontitle",
+  "title": "SectionTitle",
+  "text": "An <h2> of 28 to 40 px that follows the section’s width (a size container), semibold and tightly set. asChild renders an <h1> or your own element."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-eyebrow",
+  "title": "Eyebrow",
+  "text": "A short label over a title, in the brand’s text color."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-gradienttext",
+  "title": "GradientText",
+  "text": "Paints its text with the brand gradient. Optional: keep it to a few words, once a page. On a brand surface it takes the on-brand color."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-pattern",
+  "title": "pattern",
+  "text": "On <Backdrop>: the hairline pattern, fading out from the top. It fills its parent, which needs relative isolate (Section and Hero have both)."
+ },
+ {
+  "kind": "prop",
+  "page": "features",
+  "anchor": "features-prop-glow",
+  "title": "glow",
+  "text": "On <Backdrop>: a faint brand-colored light at the top."
+ },
+ {
+  "kind": "prop",
+  "page": "feature",
+  "anchor": "feature-prop-layout",
+  "title": "layout",
+  "text": "On <Feature>: the icon above the text, or beside it. Inline, wrap the title and the description in a <div>."
+ },
+ {
+  "kind": "prop",
+  "page": "feature",
+  "anchor": "feature-prop-featureicon",
+  "title": "FeatureIcon",
+  "text": "A 16 px icon in a 32 px square with a hairline border, in the brand’s text color. On a brand surface it turns translucent white. Hidden from screen readers."
+ },
+ {
+  "kind": "prop",
+  "page": "feature",
+  "anchor": "feature-prop-featuretitle",
+  "title": "FeatureTitle",
+  "text": "An <h3> of 18 px, or 16 px when inline."
+ },
+ {
+  "kind": "prop",
+  "page": "feature",
+  "anchor": "feature-prop-featuredescription",
+  "title": "FeatureDescription",
+  "text": "A line or two in the secondary text color."
+ },
+ {
+  "kind": "prop",
+  "page": "feature",
+  "anchor": "feature-prop-columns",
+  "title": "columns",
+  "text": "On <FeatureList>: columns on wide screens; they drop to 2 and then 1. Each child goes in its own <li>."
+ },
+ {
+  "kind": "prop",
+  "page": "feature",
+  "anchor": "feature-prop-reverse",
+  "title": "reverse",
+  "text": "On <Split>: the second child (the picture) on the left from 1024 px. On phones the order stays as written."
+ },
+ {
+  "kind": "prop",
+  "page": "bento",
+  "anchor": "bento-prop-span",
+  "title": "span",
+  "text": "On <BentoCard>: columns out of 6 from 1024 px. Two columns from 640 px; a span of 6 takes both there too."
+ },
+ {
+  "kind": "prop",
+  "page": "bento",
+  "anchor": "bento-prop-rowspan",
+  "title": "rowSpan",
+  "text": "On <BentoCard>: rows it takes from 1024 px, for a tall card beside two short ones."
+ },
+ {
+  "kind": "prop",
+  "page": "bento",
+  "anchor": "bento-prop-tone",
+  "title": "tone",
+  "text": "On <BentoCard>: white with a hairline border, a step darker, or the brand color (the Feature inside switches to on-brand colors)."
+ },
+ {
+  "kind": "prop",
+  "page": "bento",
+  "anchor": "bento-prop-bentovisual",
+  "title": "BentoVisual",
+  "text": "The picture on top, on a quiet stage with a hairline under it, at least 224 px tall. It grows with the row and clips what overflows, so a screenshot can bleed off its edge."
+ },
+ {
+  "kind": "prop",
+  "page": "logo-cloud",
+  "anchor": "logo-cloud-prop-title",
+  "title": "title",
+  "text": "On <LogoCloud>: the line over the logos; it names the list for screen readers."
+ },
+ {
+  "kind": "prop",
+  "page": "logo-cloud",
+  "anchor": "logo-cloud-prop-columns",
+  "title": "columns",
+  "text": "On <LogoCloud>: logos per row on wide screens; two on phones."
+ },
+ {
+  "kind": "prop",
+  "page": "logo-cloud",
+  "anchor": "logo-cloud-prop-logoclouditem",
+  "title": "LogoCloudItem",
+  "text": "One logo, at most 28 px tall: an <img> or <svg> with alt text, or a wordmark in text. Gray until hovered."
+ },
+ {
+  "kind": "prop",
+  "page": "stats",
+  "anchor": "stats-prop-variant",
+  "title": "variant",
+  "text": "On <Stats>: white cells in a bordered panel with hairlines between them, or each number under a hairline on whatever is behind."
+ },
+ {
+  "kind": "prop",
+  "page": "stats",
+  "anchor": "stats-prop-columns",
+  "title": "columns",
+  "text": "On <Stats>: columns from 1024 px; two on narrower screens."
+ },
+ {
+  "kind": "prop",
+  "page": "stats",
+  "anchor": "stats-prop-value",
+  "title": "value",
+  "text": "On <Stat>: the number as it should read: “250K”, “99.9%”, “3 s”. Tabular figures, so columns line up."
+ },
+ {
+  "kind": "prop",
+  "page": "stats",
+  "anchor": "stats-prop-label",
+  "title": "label",
+  "text": "On <Stat>: what it counts, under the number."
+ },
+ {
+  "kind": "prop",
+  "page": "stats",
+  "anchor": "stats-prop-description",
+  "title": "description",
+  "text": "On <Stat>: a smaller line under the label."
+ },
+ {
+  "kind": "prop",
+  "page": "stats",
+  "anchor": "stats-prop-gradient",
+  "title": "gradient",
+  "text": "On <Stat>: paints the number with the brand gradient, for one highlight. On a brand surface the number stays on-brand."
+ },
+ {
+  "kind": "prop",
+  "page": "steps",
+  "anchor": "steps-prop-icon",
+  "title": "icon",
+  "text": "On <Step>: a small icon in a hairline square; the step’s number (01, 02…) sits across from it."
+ },
+ {
+  "kind": "prop",
+  "page": "steps",
+  "anchor": "steps-prop-title",
+  "title": "title",
+  "text": "On <Step>: the step’s name, an <h3>. The children are its description."
+ },
+ {
+  "kind": "prop",
+  "page": "testimonial",
+  "anchor": "testimonial-prop-variant",
+  "title": "variant",
+  "text": "On <Testimonial>: a white card with a hairline border, or the brand color with a larger quote, for the one that leads."
+ },
+ {
+  "kind": "prop",
+  "page": "testimonial",
+  "anchor": "testimonial-prop-testimonialquote",
+  "title": "TestimonialQuote",
+  "text": "The quote, in a <blockquote>. Curly quotation marks are added around it."
+ },
+ {
+  "kind": "prop",
+  "page": "testimonial",
+  "anchor": "testimonial-prop-testimonialmetric",
+  "title": "TestimonialMetric",
+  "text": "A result as a large number with a line: value and label."
+ },
+ {
+  "kind": "prop",
+  "page": "testimonial",
+  "anchor": "testimonial-prop-name",
+  "title": "name",
+  "text": "On <TestimonialAuthor>: who said it. Their initials show when there’s no photo."
+ },
+ {
+  "kind": "prop",
+  "page": "testimonial",
+  "anchor": "testimonial-prop-subtitle",
+  "title": "subtitle",
+  "text": "On <TestimonialAuthor>: their role and company, under the name."
+ },
+ {
+  "kind": "prop",
+  "page": "testimonial",
+  "anchor": "testimonial-prop-src",
+  "title": "src",
+  "text": "On <TestimonialAuthor>: their photo."
+ },
+ {
+  "kind": "prop",
+  "page": "testimonial",
+  "anchor": "testimonial-prop-value",
+  "title": "value",
+  "text": "On <Rating>: the score from 0 to max. Fractions fill part of a star."
+ },
+ {
+  "kind": "prop",
+  "page": "testimonial",
+  "anchor": "testimonial-prop-max",
+  "title": "max",
+  "text": "On <Rating>: the number of stars."
+ },
+ {
+  "kind": "prop",
+  "page": "testimonial",
+  "anchor": "testimonial-prop-showvalue",
+  "title": "showValue",
+  "text": "On <Rating>: the number after the stars."
+ },
+ {
+  "kind": "prop",
+  "page": "testimonial",
+  "anchor": "testimonial-prop-size",
+  "title": "size",
+  "text": "On <Rating>: stars of 14, 16 or 20 px."
+ },
+ {
+  "kind": "prop",
+  "page": "testimonial",
+  "anchor": "testimonial-prop-label",
+  "title": "label",
+  "text": "On <Rating>: what screen readers hear, as one image. Translate it here."
+ },
+ {
+  "kind": "prop",
+  "page": "pricing",
+  "anchor": "pricing-prop-columns",
+  "title": "columns",
+  "text": "On <PricingGrid>: plans side by side on wide screens."
+ },
+ {
+  "kind": "prop",
+  "page": "pricing",
+  "anchor": "pricing-prop-featured",
+  "title": "featured",
+  "text": "On <PricingCard>: the plan to choose. Dark in both modes, so the Button and Badge in it take their dark colors, with a brand ring."
+ },
+ {
+  "kind": "prop",
+  "page": "pricing",
+  "anchor": "pricing-prop-badge",
+  "title": "badge",
+  "text": "On <PricingName>: a small tinted tag beside the name (“Recommended”)."
+ },
+ {
+  "kind": "prop",
+  "page": "pricing",
+  "anchor": "pricing-prop-unit",
+  "title": "unit",
+  "text": "On <PricingPrice>: after the amount, smaller: “/ month”, “per ticket”."
+ },
+ {
+  "kind": "prop",
+  "page": "pricing",
+  "anchor": "pricing-prop-note",
+  "title": "note",
+  "text": "On <PricingPrice>: a line under it: “Billed yearly”, “Fees included”."
+ },
+ {
+  "kind": "prop",
+  "page": "pricing",
+  "anchor": "pricing-prop-included",
+  "title": "included",
+  "text": "On <PricingFeature>: false shows a dash in the secondary color, and tells screen readers it’s not included."
+ },
+ {
+  "kind": "prop",
+  "page": "pricing",
+  "anchor": "pricing-prop-notincludedlabel",
+  "title": "notIncludedLabel",
+  "text": "On <PricingFeature>: what screen readers hear before a feature that isn’t included. Translate it here."
+ },
+ {
+  "kind": "prop",
+  "page": "cta-banner",
+  "anchor": "cta-banner-prop-tone",
+  "title": "tone",
+  "text": "On <CtaBanner>: the brand color, dark in both modes, or a step darker than the page. A faint grid fades in on the right of the first two."
+ },
+ {
+  "kind": "prop",
+  "page": "cta-banner",
+  "anchor": "cta-banner-prop-ctabannercontent",
+  "title": "CtaBannerContent",
+  "text": "The text and the actions. Without a CtaBannerVisual it takes the whole width."
+ },
+ {
+  "kind": "prop",
+  "page": "cta-banner",
+  "anchor": "cta-banner-prop-ctabannervisual",
+  "title": "CtaBannerVisual",
+  "text": "A picture beside the text, hidden from screen readers and below 1024 px."
+ },
+ {
+  "kind": "prop",
+  "page": "footer",
+  "anchor": "footer-prop-footerbrand",
+  "title": "FooterBrand",
+  "text": "The left column: the logo, a <p> about the product, and anything else (a form, social links)."
+ },
+ {
+  "kind": "prop",
+  "page": "footer",
+  "anchor": "footer-prop-footercolumns",
+  "title": "FooterColumns",
+  "text": "The link columns: two on phones, up to four side by side from 640 px."
+ },
+ {
+  "kind": "prop",
+  "page": "footer",
+  "anchor": "footer-prop-title",
+  "title": "title",
+  "text": "On <FooterColumn>: the column’s heading, which names its <nav>. Each child goes in its own <li>."
+ },
+ {
+  "kind": "prop",
+  "page": "footer",
+  "anchor": "footer-prop-aschild",
+  "title": "asChild",
+  "text": "On <FooterLink>: renders your router’s Link with the link’s styles (14 px, secondary until hovered)."
+ },
+ {
+  "kind": "prop",
+  "page": "footer",
+  "anchor": "footer-prop-footerbottom",
+  "title": "FooterBottom",
+  "text": "The last row above a hairline, across the whole footer: copyright on one end, links on the other."
+ },
+ {
+  "kind": "prop",
+  "page": "device-frames",
+  "anchor": "device-frames-prop-url",
+  "title": "url",
+  "text": "On <BrowserFrame>: the address in the bar. Leave it out for an empty bar."
+ },
+ {
+  "kind": "prop",
+  "page": "device-frames",
+  "anchor": "device-frames-prop-size",
+  "title": "size",
+  "text": "On <PhoneFrame>: a width of 192, 224 or 256 px. The height is always 2.06 times the width, and a width set with className keeps the proportions; content longer than the screen is cut off. An <img> fills the screen from the top."
+ },
+ {
+  "kind": "prop",
+  "page": "device-frames",
+  "anchor": "device-frames-prop-sui-phone-safe-top-bottom",
+  "title": "--sui-phone-safe-top / -bottom",
+  "text": "Set by the PhoneFrame screen: the space the island and the home indicator take (59 and 34 pt on the real phone). Use pt-(--sui-phone-safe-top) and pb-(--sui-phone-safe-bottom) on a live screen."
+ },
+ {
+  "kind": "heading",
   "page": "colors",
   "anchor": "brand-gradient",
   "title": "Brand gradient",

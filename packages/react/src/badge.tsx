@@ -10,7 +10,7 @@ import { cn } from './lib/cn.js';
 export const badgeVariants = cva(
   [
     'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap',
-    'rounded-pill border border-transparent px-2.5 py-0.5 font-rounded text-xs font-semibold leading-5',
+    'rounded-control border border-transparent px-2.5 py-0.5 font-rounded text-xs font-semibold leading-5',
     'transition-colors [&>svg]:pointer-events-none [&>svg]:size-3',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
   ],
