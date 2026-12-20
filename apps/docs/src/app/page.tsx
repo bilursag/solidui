@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { preload } from 'react-dom';
 import { ComponentShowcase } from '@/components/home/component-showcase';
 import { DemoBrandProvider } from '@/components/home/demo-brand';
 import { DeveloperFeatures } from '@/components/home/developer-features';
@@ -12,7 +13,16 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({ description: site.description, path: '/' });
 
+/**
+ * Geist (Latin) draws the hero's title, lead and the navigation, but CSS only
+ * requests it once the stylesheet is parsed and the page laid out. Preloaded
+ * here, on the homepage only, like the layout's fonts (same hashed file as the
+ * CSS, so nothing downloads twice).
+ */
+const geist = new URL('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2', import.meta.url);
+
 export default function HomePage() {
+  preload(geist.href, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
   return (
     <>
       <main>

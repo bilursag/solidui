@@ -10,6 +10,51 @@
 }
 
 /*
+ * Geist's stand-in until it loads. On a slow phone the first paint can come a
+ * little before Geist (preloaded, but it shares the connection with the CSS),
+ * and the hero text, visible from that paint, would reflow when Geist swaps in.
+ * Arial scaled to Geist's widths and vertical metrics keeps the swap in place
+ * (hero lines move under 3 px, Chromium's layout-shift threshold, at 28 of 31
+ * phone widths from 340 to 460 px and at tablet and desktop widths).
+ * size-adjust per weight band (Arial has a regular and a bold), measured on the
+ * site's own strings; the 400 band is tuned on the hero lead's line breaks.
+ * Ascent 100.5 % and descent 29.5 % are Geist's, divided by the band's
+ * size-adjust. Arial: macOS, iOS, Windows; elsewhere the stack goes on as
+ * before. Only the site's stack changes: the library's --sui-font-marketing
+ * default is untouched.
+ */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 100 449;
+  size-adjust: 103.5%;
+  ascent-override: 97.1%;
+  descent-override: 28.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 450 549;
+  size-adjust: 103.7%;
+  ascent-override: 96.91%;
+  descent-override: 28.45%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 550 900;
+  size-adjust: 99.59%;
+  ascent-override: 100.91%;
+  descent-override: 29.62%;
+  line-gap-override: 0%;
+}
+:root {
+  --sui-font-marketing: "Geist Variable", "Geist", "Geist Fallback", "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/*
  * Anchor offset. Every jump to an #id (a direct URL, a link, back and forward,
  * the search palette's scrollIntoView) stops below what is stuck to the top of
  * the page: the site header, and on docs pages the docs bar under it. One rule

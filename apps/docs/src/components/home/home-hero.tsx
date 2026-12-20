@@ -16,7 +16,10 @@ const version = reactPackage.version.split('.').slice(0, 2).join('.');
 export function HomeHero() {
   return (
     <Hero layout="centered" backdrop="grid" className="pb-16 pt-10 sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-12 lg-short:pt-6">
-      <HeroContent className="w-full gap-5">
+      {/* Visible from the first paint: no mk-rise entrance on the text (it started at opacity 0 and delayed mobile LCP
+          by about a second). cn keeps the library's animate-mk-rise (tailwind-merge doesn't know it), so the override
+          is !important rather than relying on utility order. The demo below keeps its entrance. */}
+      <HeroContent className="w-full gap-5 animate-none!">
         <Announcement asChild tag={`v${version}`}>
           <Link href="/docs/time-picker">TimePicker, TagInput and FileUpload</Link>
         </Announcement>
