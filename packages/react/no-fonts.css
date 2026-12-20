@@ -174,6 +174,68 @@
 }
 
 /*
+ * The Core scope: the way back from Marketing inside it. A picture of a product
+ * in a BrowserFrame, a PhoneFrame or a Hero sits in the Marketing scope; put
+ * `sui-core` on the product's root and its components take the core look again
+ * (rounded type, pill controls, large radii, soft shadows, the spring).
+ *
+ * The values are not repeated here. :root keeps a copy of each variable the
+ * Marketing scope changes, computed there (so it follows the theme, the scheme
+ * on <html> and the desktop media query), and inherited untouched below.
+ */
+:root {
+  --sui-core-font-rounded: var(--sui-font-rounded);
+  --sui-core-font-heading: var(--sui-font-heading);
+  --sui-core-tracking-heading: var(--sui-tracking-heading);
+  --sui-core-weight-control: var(--sui-weight-control);
+  --sui-core-radius-item: var(--sui-radius-item);
+  --sui-core-radius-check: var(--sui-radius-check);
+  --sui-core-radius-row: var(--sui-radius-row);
+  --sui-core-radius-card: var(--sui-radius-card);
+  --sui-core-radius-sheet: var(--sui-radius-sheet);
+  --sui-core-radius-panel: var(--sui-radius-panel);
+  --sui-core-radius-control: var(--sui-radius-control);
+  --sui-core-shadow-soft: var(--sui-shadow-soft);
+  --sui-core-shadow-raised: var(--sui-shadow-raised);
+  --sui-core-ease-spring: var(--sui-ease-spring);
+  --sui-core-press-pill: var(--sui-press-pill);
+  --sui-core-press-icon: var(--sui-press-icon);
+  --sui-core-text-btn: var(--sui-text-btn);
+  --sui-core-text-btn--line-height: var(--sui-text-btn--line-height);
+  --sui-core-control-xs: var(--sui-control-xs);
+  --sui-core-control-sm: var(--sui-control-sm);
+  --sui-core-control-md: var(--sui-control-md);
+  --sui-core-control-lg: var(--sui-control-lg);
+  --sui-core-control-xl: var(--sui-control-xl);
+}
+.sui-core {
+  --sui-font-rounded: var(--sui-core-font-rounded);
+  --sui-font-heading: var(--sui-core-font-heading);
+  --sui-tracking-heading: var(--sui-core-tracking-heading);
+  --sui-weight-control: var(--sui-core-weight-control);
+  --sui-radius-item: var(--sui-core-radius-item);
+  --sui-radius-check: var(--sui-core-radius-check);
+  --sui-radius-row: var(--sui-core-radius-row);
+  --sui-radius-card: var(--sui-core-radius-card);
+  --sui-radius-sheet: var(--sui-core-radius-sheet);
+  --sui-radius-panel: var(--sui-core-radius-panel);
+  --sui-radius-control: var(--sui-core-radius-control);
+  --sui-shadow-soft: var(--sui-core-shadow-soft);
+  --sui-shadow-raised: var(--sui-core-shadow-raised);
+  --sui-ease-spring: var(--sui-core-ease-spring);
+  --sui-press-pill: var(--sui-core-press-pill);
+  --sui-press-icon: var(--sui-core-press-icon);
+  --sui-text-btn: var(--sui-core-text-btn);
+  --sui-text-btn--line-height: var(--sui-core-text-btn--line-height);
+  --sui-control-xs: var(--sui-core-control-xs);
+  --sui-control-sm: var(--sui-core-control-sm);
+  --sui-control-md: var(--sui-core-control-md);
+  --sui-control-lg: var(--sui-core-control-lg);
+  --sui-control-xl: var(--sui-core-control-xl);
+  font-family: var(--sui-font-rounded);
+}
+
+/*
  * Component animations. Durations come from the motion tokens, which drop to
  * 0ms under prefers-reduced-motion, so these turn into instant changes there.
  */

@@ -18,7 +18,7 @@ import { Button } from '@bilursag/solidui-react';
 <Button>Continue</Button>
 ```
 
-The marketing sections share the theme but have their own editorial look: Geist, small radii and hairlines. Components inside them (a Button in a Hero) take it too; add `className="sui-marketing"` to your own wrapper to bring others in. See [MARKETING_DESIGN.md](MARKETING_DESIGN.md).
+The marketing sections share the theme but have their own editorial look: Geist, small radii and hairlines. Components inside them (a Button in a Hero) take it too; add `className="sui-marketing"` to your own wrapper to bring others in, and `className="sui-core"` to give the core look back to a product shown inside one (an app in a `BrowserFrame`). See [MARKETING_DESIGN.md](MARKETING_DESIGN.md).
 
 Re-brand with `npx @bilursag/solidui-tokens theme --brand "#0a7d5a" --out solidui-theme.css` and import that file after the styles. Docs, live examples and the theme builder: https://solidui.fmnzs.dev
 

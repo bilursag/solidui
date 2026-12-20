@@ -6,6 +6,7 @@ import { Badge, Button, Field, Input, cn } from '@bilursag/solidui-react';
 import {
   DEFAULT_BRAND, DEFAULT_BRAND_DARK, checkContrast, createTheme, isHex, themeToCss, type ColorToken, type ThemeOptions,
 } from '@bilursag/solidui-tokens';
+import { normalizeHex } from '@/lib/theme-url';
 import { CodeBlock, useCopy } from './code';
 import { ContrastTable, Swatch } from './foundations';
 import { Preview, Themed } from './preview';
@@ -26,10 +27,7 @@ const initial: State = { brand: DEFAULT_BRAND, dark: DEFAULT_BRAND_DARK, accent:
 
 const brandTokens: ColorToken[] = ['brand', 'brand-hover', 'brand-press', 'on-brand', 'brand-tint', 'brand-tint-hover', 'brand-tint-press', 'brand-ink', 'brand-2', 'focus'];
 
-const normalize = (v: string) => {
-  const s = v.trim().toLowerCase();
-  return s.startsWith('#') ? s : `#${s}`;
-};
+const normalize = normalizeHex;
 
 type State = { brand: string; dark: string; accent: string };
 

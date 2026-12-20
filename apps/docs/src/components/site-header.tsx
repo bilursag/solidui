@@ -4,9 +4,11 @@ import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
-import { Github, Moon, Sun } from 'lucide-react';
-import { Button, cn } from '@bilursag/solidui-react';
-import { nav, site } from '@/lib/site';
+import { ArrowRight, Github, Moon, Sun } from 'lucide-react';
+import {
+  Button, DialogFooter, NavItem, Navbar, NavbarActions, NavbarBrand, NavbarLinks, NavbarMenu, cn,
+} from '@bilursag/solidui-react';
+import { homeNav, nav, site } from '@/lib/site';
 import { DocsSearch } from './docs-search';
 
 /** The two capsules of the SolidUI "S" (brand/isotipo.svg), in a 343×343 box. */
@@ -75,10 +77,62 @@ export function ThemeSwitch() {
   );
 }
 
+/**
+ * The homepage's bar: the library's Navbar in the Marketing scope, with the
+ * same logo, search, GitHub link and theme switch as the docs bar, the four
+ * main destinations, and Get started. Below 1024 px the links fold into the
+ * Navbar's drawer.
+ */
+function HomeHeader() {
+  const links = (
+    <NavbarLinks aria-label="Main">
+      {homeNav.map((item) => (
+        <NavItem key={item.href} asChild className="text-sm @min-[64rem]/navbar:text-sm">
+          <Link href={item.href}>{item.label}</Link>
+        </NavItem>
+      ))}
+    </NavbarLinks>
+  );
+  return (
+    <Navbar collapse="lg" className="sui-marketing border-b border-mk-line font-marketing" containerClassName="gap-3 lg:px-10">
+      <NavbarBrand asChild aria-label={`${site.name} home`}>
+        <Link href="/" className="p-1">
+          <Logo className="h-6.5" />
+        </Link>
+      </NavbarBrand>
+      {links}
+      <NavbarActions className="gap-1">
+        <DocsSearch className="md:h-8 md:w-40 lg:w-44 md:rounded-mk-md md:pl-3 [&>span]:font-medium" />
+        <Button asChild variant="ghost" size="icon-sm" className="hidden sm:inline-flex">
+          <a href={site.github} target="_blank" rel="noreferrer" aria-label="SolidUI on GitHub">
+            <Github />
+          </a>
+        </Button>
+        <ThemeSwitch />
+        <Button asChild size="sm" className="ml-2 hidden sm:inline-flex">
+          <Link href="/docs/install">Get started</Link>
+        </Button>
+      </NavbarActions>
+      <NavbarMenu title={site.name} triggerClassName="-mr-1">
+        {links}
+        <DialogFooter className="flex-col gap-2 sm:flex-col">
+          <Button asChild block>
+            <Link href="/docs/install">Get started <ArrowRight /></Link>
+          </Button>
+          <Button asChild block variant="secondary">
+            <a href={site.github} target="_blank" rel="noreferrer"><Github /> GitHub</a>
+          </Button>
+        </DialogFooter>
+      </NavbarMenu>
+    </Navbar>
+  );
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   // /examples pages are full pages with their own header and footer.
   if (pathname.startsWith('/examples')) return null;
+  if (pathname === '/') return <HomeHeader />;
   return (
     <header className="sticky top-0 z-40 bg-canvas/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
@@ -123,6 +177,8 @@ export function SiteHeader() {
 export function SiteFooter() {
   const pathname = usePathname();
   if (pathname.startsWith('/examples')) return null;
+  // The homepage renders its own footer (components/home/home-footer.tsx).
+  if (pathname === '/') return null;
   return (
     <footer className="mt-24 bg-panel">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">

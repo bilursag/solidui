@@ -38,6 +38,27 @@ What differs is expressed in two plain-CSS layers in `no-fonts.css`:
 This is the simplest mechanism the architecture already supports: the colors
 were already variables resolved at the element, so the same was done for radii.
 
+### The way back: `.sui-core`
+
+A picture of a product often sits in the Marketing scope (a `BrowserFrame` or a
+`PhoneFrame` in a `Hero`) but should show the product as it is: the core look.
+`sui-core` on the product's root undoes the scope for everything inside it:
+rounded type, pill controls, the large radii, the soft shadows, the spring and
+the core button sizes come back. A `.sui-marketing` further down turns
+Marketing on again.
+
+The values are not repeated in CSS. `:root` keeps a copy of each variable the
+Marketing scope changes (`--sui-core-radius-card: var(--sui-radius-card)`, …),
+computed there, so it follows the theme, the scheme on `<html>` and the desktop
+media query, and it inherits untouched below the Marketing scope. `.sui-core`
+reads them back. The SolidUI homepage uses it for its product demo.
+
+```tsx
+<BrowserFrame url="acme.app">
+  <div className="sui-core">{/* the app, in the core look */}</div>
+</BrowserFrame>
+```
+
 ### What changed in the core to make the scope possible
 
 Nothing visible. Three indirections, all with the old values as defaults:

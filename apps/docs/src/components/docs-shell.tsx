@@ -52,12 +52,27 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = React.useState<ViewMode>('split');
   const sideNav = React.useRef<HTMLDivElement>(null);
   const topNav = React.useRef<HTMLElement>(null);
+  const bar = React.useRef<HTMLDivElement>(null);
 
   // Keeps the current page's link in view in both navigations.
   React.useEffect(() => {
     keepCurrentInView(sideNav.current, 'y');
     keepCurrentInView(topNav.current, 'x');
   }, [slug]);
+
+  // Anchors stop below this bar (globals.css, --docs-bar-h): its measured height
+  // replaces the stylesheet's estimate, and is dropped when leaving the docs.
+  React.useEffect(() => {
+    const el = bar.current;
+    const root = document.documentElement;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => root.style.setProperty('--docs-bar-h', `${el.offsetHeight}px`));
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--docs-bar-h');
+    };
+  }, []);
 
   // The view preference is remembered in this browser (when storage is available).
   React.useEffect(() => {
@@ -77,6 +92,8 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
         {/* ── Controls + mobile navigation ── */}
         {/* On the docs index there is nothing to switch, so on desktop the bar is left out. */}
         <div
+          ref={bar}
+          data-docs-bar={current ? 'page' : 'index'}
           className={cn(
             'sticky top-16 z-20 -mx-4 flex flex-col gap-3 bg-canvas/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between',
             !current && 'lg:hidden',
@@ -109,23 +126,28 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
 
         <div className="grid gap-12 lg:grid-cols-[200px_1fr]">
           {/* ── Side navigation (desktop) ── */}
-          <nav aria-label="Docs" className="hidden lg:block">
+          {/*
+            Geist, like the marketing site: group headings in the primary ink and
+            semibold, links lighter in the secondary ink. The current page and hover
+            only change the fill and the ink (hover keeps the weight, so nothing moves).
+          */}
+          <nav aria-label="Docs" className="hidden font-marketing lg:block">
             {/* Scrolls on its own, so its last links are reachable without scrolling the page to the end. */}
             <div
               ref={sideNav}
-              className="sticky top-36 -mx-2 flex max-h-[calc(100dvh-10rem)] flex-col gap-6 overflow-y-auto overscroll-contain px-2 pb-4 [scrollbar-width:thin]"
+              className="sticky top-36 -mx-2 flex max-h-[calc(100dvh-10rem)] flex-col gap-7 overflow-y-auto overscroll-contain px-2 pb-4 [scrollbar-width:thin]"
             >
               {docsNav.map((g) => (
-                <div key={g.group} className="flex flex-col gap-1">
-                  <span className="px-3 pb-1 text-caption font-semibold text-ink-2">{g.group}</span>
+                <div key={g.group} className="flex flex-col gap-0.5">
+                  <span className="px-3 pb-1.5 text-mk-small/5 font-semibold text-ink">{g.group}</span>
                   {g.pages.map((p) => (
                     <Link
                       key={p.slug}
                       href={`/docs/${p.slug}`}
                       aria-current={p.slug === slug ? 'page' : undefined}
                       className={cn(
-                        'rounded-item px-3 py-1.5 text-body-sm font-semibold transition-colors',
-                        p.slug === slug ? 'bg-surface text-brand-ink shadow-soft' : 'text-ink-2 hover:bg-fill hover:text-ink',
+                        'flex h-8 items-center rounded-mk-sm px-3 text-mk-small/5 transition-colors focus-visible:focus-ring',
+                        p.slug === slug ? 'bg-fill font-medium text-ink' : 'font-normal text-ink-2 hover:bg-fill/60 hover:text-ink',
                       )}
                     >
                       {p.label}

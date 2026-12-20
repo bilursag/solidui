@@ -82,7 +82,7 @@ function Result({ title, text, hint, mono }: { title: string; text?: string; hin
 }
 
 /** The header's search button and the ⌘K palette it opens: pages, headings, props and tokens. */
-export function DocsSearch() {
+export function DocsSearch({ className }: { className?: string } = {}) {
   const [open, setOpen] = React.useState(false);
   const [search, setSearch] = React.useState('');
   const router = useRouter();
@@ -97,9 +97,19 @@ export function DocsSearch() {
     revealWhenReady(anchor);
   };
 
+  // Where focus was when the palette opened (this button, or anywhere with ⌘K).
+  // Radix gives focus back to a Dialog's Trigger, and CommandDialog has none, so
+  // closing it (Escape, a click outside) would drop focus on the page body.
+  const returnFocus = React.useRef<HTMLElement | null>(null);
   const onOpenChange = (next: boolean) => {
+    if (next) {
+      returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setSearch('');
+    } else {
+      const el = returnFocus.current;
+      requestAnimationFrame(() => el?.isConnected && el.focus({ preventScroll: true }));
+    }
     setOpen(next);
-    if (next) setSearch('');
   };
 
   const entries = searchIndex as Entry[];
@@ -110,17 +120,19 @@ export function DocsSearch() {
       <button
         type="button"
         onClick={() => onOpenChange(true)}
-        aria-label="Search the docs"
         aria-keyshortcuts="Meta+K Control+K /"
         className={cn(
           'press-spring flex size-control-sm items-center justify-center gap-2 rounded-pill text-ink-2 transition-colors',
           'hover:bg-fill hover:text-ink focus-visible:focus-ring [&_svg]:size-4.5',
           'md:h-9 md:w-52 md:justify-start md:bg-fill md:pl-3.5 md:pr-1.5 md:hover:bg-fill-strong',
+          className,
         )}
       >
-        <Search />
+        {/* Named by its text, so the name holds the visible label (WCAG 2.5.3): "Search…" when shown, else read only. The shortcut is in aria-keyshortcuts. */}
+        <Search aria-hidden />
+        <span className="sr-only md:hidden">Search the docs</span>
         <span className="hidden flex-1 text-left text-label font-semibold md:inline">Search…</span>
-        <Kbd keys="mod+k" className="hidden md:inline-flex [&>kbd]:bg-surface" />
+        <Kbd keys="mod+k" aria-hidden className="hidden md:inline-flex [&>kbd]:bg-surface" />
       </button>
 
       <CommandDialog

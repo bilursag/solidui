@@ -1,8 +1,10 @@
 export const site = {
   name: 'SolidUI',
-  tagline: 'Soft, pill-shaped components for React and React Native.',
+  /** The homepage's promise ("One design system. Web and native."), also the default title and the social card's headline. */
+  tagline: 'One design system for React and React Native.',
+  /** Search and social snippets: under 160 characters, and only what the site shows (contrast checks are of theme colors). */
   description:
-    'SolidUI is a small design system for React (Tailwind CSS v4) and React Native (NativeWind): soft surfaces without borders, pill controls, rounded type and spring motion. Give it a brand color and every text/background pair is checked against WCAG AA.',
+    'SolidUI: accessible UI components for React and React Native, with shared design tokens and themes built from one brand color, contrast-checked for WCAG AA.',
   /** The public address: canonical URLs, the sitemap and social cards are built from it. */
   url: 'https://solidui.fmnzs.dev',
   github: 'https://github.com/bilursag/solidui',
@@ -18,4 +20,15 @@ export const site = {
 export const nav = [
   { href: '/docs', label: 'Docs', short: 'Docs' },
   { href: '/theme', label: 'Theme builder', short: 'Themes' },
+] as const;
+
+/**
+ * The homepage's links. Every one goes to a page that exists: the components
+ * have no index of their own, so they open their group on the docs index.
+ */
+export const homeNav = [
+  { href: '/docs', label: 'Documentation' },
+  { href: '/docs#group-Components', label: 'Components' },
+  { href: '/docs/marketing', label: 'Marketing' },
+  { href: '/theme', label: 'Theme Builder' },
 ] as const;
