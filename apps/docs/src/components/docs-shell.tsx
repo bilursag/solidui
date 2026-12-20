@@ -126,23 +126,28 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
 
         <div className="grid gap-12 lg:grid-cols-[200px_1fr]">
           {/* ── Side navigation (desktop) ── */}
-          <nav aria-label="Docs" className="hidden lg:block">
+          {/*
+            Geist, like the marketing site: group headings in the primary ink and
+            semibold, links lighter in the secondary ink. The current page and hover
+            only change the fill and the ink (hover keeps the weight, so nothing moves).
+          */}
+          <nav aria-label="Docs" className="hidden font-marketing lg:block">
             {/* Scrolls on its own, so its last links are reachable without scrolling the page to the end. */}
             <div
               ref={sideNav}
-              className="sticky top-36 -mx-2 flex max-h-[calc(100dvh-10rem)] flex-col gap-6 overflow-y-auto overscroll-contain px-2 pb-4 [scrollbar-width:thin]"
+              className="sticky top-36 -mx-2 flex max-h-[calc(100dvh-10rem)] flex-col gap-7 overflow-y-auto overscroll-contain px-2 pb-4 [scrollbar-width:thin]"
             >
               {docsNav.map((g) => (
-                <div key={g.group} className="flex flex-col gap-1">
-                  <span className="px-3 pb-1 text-caption font-semibold text-ink-2">{g.group}</span>
+                <div key={g.group} className="flex flex-col gap-0.5">
+                  <span className="px-3 pb-1.5 text-mk-small/5 font-semibold text-ink">{g.group}</span>
                   {g.pages.map((p) => (
                     <Link
                       key={p.slug}
                       href={`/docs/${p.slug}`}
                       aria-current={p.slug === slug ? 'page' : undefined}
                       className={cn(
-                        'rounded-item px-3 py-1.5 text-body-sm font-semibold transition-colors',
-                        p.slug === slug ? 'bg-surface text-brand-ink shadow-soft' : 'text-ink-2 hover:bg-fill hover:text-ink',
+                        'flex h-8 items-center rounded-mk-sm px-3 text-mk-small/5 transition-colors focus-visible:focus-ring',
+                        p.slug === slug ? 'bg-fill font-medium text-ink' : 'font-normal text-ink-2 hover:bg-fill/60 hover:text-ink',
                       )}
                     >
                       {p.label}
