@@ -1,9 +1,13 @@
 'use client';
 
 import * as React from 'react';
-import { Check, Copy } from 'lucide-react';
-import { DEFAULT_PACKAGE_MANAGER, createPackageManagerStore, installCommand, packageManagers } from '@/lib/package-manager';
-import { Button, cn } from '@bilursag/solidui-react';
+import { Check, ChevronDown, Copy } from 'lucide-react';
+import {
+  DEFAULT_PACKAGE_MANAGER, createPackageManagerStore, installCommand, installVerb, packageManagers, parsePackageManager,
+} from '@/lib/package-manager';
+import {
+  Button, DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger, cn,
+} from '@bilursag/solidui-react';
 
 export function useCopy(text: string) {
   const [copied, setCopied] = React.useState(false);
@@ -106,6 +110,52 @@ export function InstallTabs({ pkg, className }: { pkg: string; className?: strin
           <span className="hidden sm:inline">{copied ? 'Copied' : 'Copy'}</span>
         </Button>
       </div>
+    </div>
+  );
+}
+
+/**
+ * The install command on one line, for the homepage: the package manager's
+ * command is a small menu to switch manager, then the package and a copy
+ * button. Marketing look (hairline, 8 px). The whole command reads as one line.
+ */
+export function InstallCommand({ pkg, className }: { pkg: string; className?: string }) {
+  const [pm, choose] = usePackageManager();
+  const command = installCommand(pm, pkg);
+  const { copied, copy } = useCopy(command);
+  return (
+    <div
+      className={cn(
+        'flex h-10 w-fit max-w-full items-center rounded-mk-md border border-mk-line bg-surface font-mono text-[0.75rem] text-ink shadow-mk-xs sm:text-[0.8125rem]',
+        className,
+      )}
+    >
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          aria-label={`${installVerb(pm)}: change the package manager`}
+          className="flex h-full shrink-0 items-center gap-1 rounded-l-mk-md pl-3 pr-1.5 text-ink-2 transition-colors duration-(--sui-dur-fast) ease-mk hover:bg-mk-subtle hover:text-ink focus-visible:focus-ring"
+        >
+          {installVerb(pm)}
+          <ChevronDown aria-hidden className="size-3.5" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="sui-marketing min-w-36 font-mono">
+          <DropdownMenuRadioGroup value={pm} onValueChange={(v) => { const m = parsePackageManager(v); if (m) choose(m); }}>
+            {packageManagers.map((m) => (
+              <DropdownMenuRadioItem key={m} value={m}>{m}</DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <code className="min-w-0 truncate pl-1 pr-2">{pkg}</code>
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={`Copy “${command}”`}
+        className="mr-1 flex size-8 shrink-0 items-center justify-center rounded-mk-sm text-ink-2 transition-colors duration-(--sui-dur-fast) ease-mk hover:bg-mk-subtle hover:text-ink focus-visible:focus-ring [&_svg]:size-4"
+      >
+        {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
+      </button>
+      <span role="status" className="sr-only">{copied ? 'Copied to the clipboard' : ''}</span>
     </div>
   );
 }

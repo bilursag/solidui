@@ -82,7 +82,7 @@ function Result({ title, text, hint, mono }: { title: string; text?: string; hin
 }
 
 /** The header's search button and the ⌘K palette it opens: pages, headings, props and tokens. */
-export function DocsSearch() {
+export function DocsSearch({ className }: { className?: string } = {}) {
   const [open, setOpen] = React.useState(false);
   const [search, setSearch] = React.useState('');
   const router = useRouter();
@@ -125,6 +125,7 @@ export function DocsSearch() {
           'press-spring flex size-control-sm items-center justify-center gap-2 rounded-pill text-ink-2 transition-colors',
           'hover:bg-fill hover:text-ink focus-visible:focus-ring [&_svg]:size-4.5',
           'md:h-9 md:w-52 md:justify-start md:bg-fill md:pl-3.5 md:pr-1.5 md:hover:bg-fill-strong',
+          className,
         )}
       >
         {/* Named by its text, so the name holds the visible label (WCAG 2.5.3): "Search…" when shown, else read only. The shortcut is in aria-keyshortcuts. */}

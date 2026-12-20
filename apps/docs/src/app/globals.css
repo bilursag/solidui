@@ -2,6 +2,8 @@
 @import "@bilursag/solidui-react/styles.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Desktop screens with little height (1280 × 720, 1366 × 768): spacing tightens there, type doesn't. */
+@custom-variant lg-short (@media (min-width: 64rem) and (max-height: 50rem));
 
 @theme {
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;

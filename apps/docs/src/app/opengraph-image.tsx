@@ -68,7 +68,7 @@ export default async function OpengraphImage() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2, maxWidth: 980 }}>
-            Soft components for React and React Native.
+            {site.tagline}
           </div>
           <div style={{ fontSize: 32, fontWeight: 600, color: c['ink-2'] }}>
             Tailwind CSS v4 · NativeWind · themes checked against WCAG AA
