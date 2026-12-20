@@ -27,7 +27,7 @@ export function Section({
 }) {
   return (
     <SectionIdContext.Provider value={id}>
-      <section id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-32 flex-col gap-6">
+      <section id={id} aria-labelledby={`${id}-title`} className="flex flex-col gap-6">
         <header className="flex flex-col gap-2 px-1">
           {eyebrow && <span className="text-label font-semibold text-brand-ink">{eyebrow}</span>}
           <h1 id={`${id}-title`} className="font-heading text-title font-bold text-ink">{title}</h1>
@@ -44,7 +44,7 @@ export function Subsection({ title, description, children }: { title: string; de
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-0.5 px-1">
-        <h2 id={slugify(title)} className="scroll-mt-36 text-heading font-semibold text-ink">{title}</h2>
+        <h2 id={slugify(title)} className="text-heading font-semibold text-ink">{title}</h2>
         {description && <p className="text-body-sm font-medium text-ink-2">{description}</p>}
       </div>
       {children}
@@ -120,7 +120,7 @@ export function PropsTable({ rows }: { rows: PropRow[] }) {
             <tr
               key={r.name}
               id={`${section}-prop-${slugify(r.name)}`}
-              className="scroll-mt-36 border-b border-line align-top transition-colors duration-700 last:border-0 data-flash:bg-brand-tint"
+              className="border-b border-line align-top transition-colors duration-700 last:border-0 data-flash:bg-brand-tint"
             >
               <td className="px-5 py-3 font-mono text-caption font-semibold text-brand-ink">{r.name}</td>
               <td className="px-5 py-3 font-mono text-caption text-ink">{r.type}</td>

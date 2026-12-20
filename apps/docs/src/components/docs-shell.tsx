@@ -52,12 +52,27 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = React.useState<ViewMode>('split');
   const sideNav = React.useRef<HTMLDivElement>(null);
   const topNav = React.useRef<HTMLElement>(null);
+  const bar = React.useRef<HTMLDivElement>(null);
 
   // Keeps the current page's link in view in both navigations.
   React.useEffect(() => {
     keepCurrentInView(sideNav.current, 'y');
     keepCurrentInView(topNav.current, 'x');
   }, [slug]);
+
+  // Anchors stop below this bar (globals.css, --docs-bar-h): its measured height
+  // replaces the stylesheet's estimate, and is dropped when leaving the docs.
+  React.useEffect(() => {
+    const el = bar.current;
+    const root = document.documentElement;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => root.style.setProperty('--docs-bar-h', `${el.offsetHeight}px`));
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--docs-bar-h');
+    };
+  }, []);
 
   // The view preference is remembered in this browser (when storage is available).
   React.useEffect(() => {
@@ -77,6 +92,8 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
         {/* ── Controls + mobile navigation ── */}
         {/* On the docs index there is nothing to switch, so on desktop the bar is left out. */}
         <div
+          ref={bar}
+          data-docs-bar={current ? 'page' : 'index'}
           className={cn(
             'sticky top-16 z-20 -mx-4 flex flex-col gap-3 bg-canvas/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between',
             !current && 'lg:hidden',

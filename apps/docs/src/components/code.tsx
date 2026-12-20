@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { Check, Copy } from 'lucide-react';
+import { DEFAULT_PACKAGE_MANAGER, createPackageManagerStore, installCommand, packageManagers } from '@/lib/package-manager';
 import { Button, cn } from '@bilursag/solidui-react';
 
 export function useCopy(text: string) {
@@ -53,33 +54,36 @@ export function CodeBlock({ code, title = 'Example', className }: { code: string
   );
 }
 
-const managers = {
-  npm: (pkg: string) => `npm install ${pkg}`,
-  pnpm: (pkg: string) => `pnpm add ${pkg}`,
-  yarn: (pkg: string) => `yarn add ${pkg}`,
-  bun: (pkg: string) => `bun add ${pkg}`,
-} as const;
-type Manager = keyof typeof managers;
+/** The browser's store: one for the page, shared by every install command (lib/package-manager.ts). */
+const pmStore = createPackageManagerStore({
+  storage: () => (typeof window === 'undefined' ? null : window.localStorage),
+  listen: (onChange) => {
+    window.addEventListener('storage', onChange);
+    return () => window.removeEventListener('storage', onChange);
+  },
+});
+const serverPackageManager = () => DEFAULT_PACKAGE_MANAGER;
+
+/**
+ * The chosen package manager, shared by every install command: choosing in one
+ * updates the others at once (and the site's other tabs). The server and the
+ * hydration render use the default, then the remembered choice, so the markup
+ * always matches.
+ */
+function usePackageManager() {
+  const pm = React.useSyncExternalStore(pmStore.subscribe, pmStore.get, serverPackageManager);
+  return [pm, pmStore.set] as const;
+}
 
 /** Install command with a package-manager switch (remembered in this browser). */
 export function InstallTabs({ pkg, className }: { pkg: string; className?: string }) {
-  const [pm, setPm] = React.useState<Manager>('npm');
-  React.useEffect(() => {
-    try {
-      const saved = localStorage.getItem('solidui-pm');
-      if (saved && saved in managers) setPm(saved as Manager);
-    } catch {}
-  }, []);
-  const choose = (m: Manager) => {
-    setPm(m);
-    try { localStorage.setItem('solidui-pm', m); } catch {}
-  };
-  const command = managers[pm](pkg);
+  const [pm, choose] = usePackageManager();
+  const command = installCommand(pm, pkg);
   const { copied, copy } = useCopy(command);
   return (
     <div className={cn('flex w-full max-w-xl flex-col gap-2', className)}>
       <div role="tablist" aria-label="Package manager" className="flex gap-1 px-1">
-        {(Object.keys(managers) as Manager[]).map((m) => (
+        {packageManagers.map((m) => (
           <button
             key={m}
             role="tab"

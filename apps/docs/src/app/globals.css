@@ -7,8 +7,31 @@
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
 }
 
+/*
+ * Anchor offset. Every jump to an #id (a direct URL, a link, back and forward,
+ * the search palette's scrollIntoView) stops below what is stuck to the top of
+ * the page: the site header, and on docs pages the docs bar under it. One rule
+ * on the scroller rather than a scroll-margin on each target (Chromium ignores
+ * scroll-margin on table rows, which the props tables link to).
+ * --docs-bar-h: the values here are the bar's rendered heights, for the first
+ * paint (the browser jumps to the #id before scripts run); the docs shell then
+ * sets the measured height, in case the bar's text is larger.
+ */
+:root {
+  --site-header-h: 4rem;
+  --docs-bar-h: 0px;
+  --anchor-gap: 1rem;
+}
+:root:has([data-docs-bar='index']) { --docs-bar-h: 3.5rem; }
+:root:has([data-docs-bar='page']) { --docs-bar-h: 6.5rem; }
+@media (min-width: 64rem) {
+  :root:has([data-docs-bar='index']) { --docs-bar-h: 0px; }
+  :root:has([data-docs-bar='page']) { --docs-bar-h: 3.5rem; }
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--site-header-h) + var(--docs-bar-h) + var(--anchor-gap));
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
