@@ -14,16 +14,14 @@ session. Roadmap: `docs/ROADMAP.md`. Marketing system: `packages/react/MARKETING
 | M1.5 Platform and Developer Experience | Done, visually reviewed |
 | M1.6 Quality Assurance and Refinement | Done, reviewed |
 | M1.6.1 Final polish and Hero performance | Done, reviewed and approved |
-| M1.7 Documentation Redesign | Sidebar refinement done and visually reviewed; the rest pending |
+| M1.7 Documentation Redesign | Sidebar refinement done and visually reviewed; M1.7.1 and M1.7.1.1 reviewed and approved, pending integration; next: M1.7.2 |
 
-**The homepage is complete (M1.1–M1.6.1) and pending integration.**
+**The homepage is complete (M1.1–M1.6.1), merged and in production.**
 
-Branch `feat/website-redesign`, from `feat/marketing` at a30fc83 (PR #49, still
-open: this work depends on it). Worked in the worktree
-`../SolidUI-website-redesign`; committed locally, not pushed. The repository
-squash-merges pull requests, so once PR #49 merges the branch is moved onto
-`main` with `git rebase --onto origin/main a30fc83` (only this branch's own
-commits are replayed), then opened as its own PR.
+PR #49 (Marketing) merged as 838f3af; `feat/website-redesign` was moved onto
+`main` with `git rebase --onto origin/main a30fc83` and merged as PR #50
+(cffcaa6). The documentation redesign continues in
+`docs/DOCUMENTATION_REDESIGN.md`.
 
 ## Objectives
 
@@ -202,10 +200,17 @@ continuity between sections reviewed after M1.5 (alignment, rhythm, buttons).
 
 ## M1.7 · Documentation redesign
 
-Bring the docs (`/docs/*`) into the same language as the new site. The content
-pages are not redesigned yet; the first step, done ahead of the roadmap because
-the sidebar's hierarchy read inverted (group headings smaller than their links),
-is the side navigation.
+Bring the docs (`/docs/*`) into the same language as the new site. The first
+step, done ahead of the roadmap because the sidebar's hierarchy read inverted
+(group headings smaller than their links), is the side navigation below. M1.7.1
+(visual direction and three pilot pages: `/docs`, `/docs/button`,
+`/docs/install`) and M1.7.1.1 (platform and URL sync, Geist Mono, search index
+on demand, search context, copy accuracy) are reviewed and approved, and are
+integrated in one pull request; they are the base for the catalog migration
+(M1.7.2).
+Decisions, architecture and checks are in `docs/DOCUMENTATION_REDESIGN.md`. Since M1.7.1
+the mobile chip bar is replaced by a navigation drawer, and the sidebar
+typography below is unchanged.
 
 **Sidebar refinement** (`apps/docs/src/components/docs-shell.tsx`, desktop
 side navigation only; the mobile chip bar, breadcrumb and pages are unchanged):
@@ -482,9 +487,11 @@ Full measurements: `docs/WEBSITE_QA.md` (M1.6.1).
   modelling limit, explained in the QA report); desktop 99 → 99, LCP element
   now the title. No JavaScript change; +0.2 kB CSS.
 - **Out of scope, documented for later:** Calendar contrast (library), keyboard
-  access to code blocks, `main` on `/theme`, permanent E2E tests.
+  access to code blocks (addressed in the docs by M1.7.1: a code block is a
+  focusable region only while it overflows), `main` on `/theme`, permanent E2E
+  tests.
 
 ## Next
 
-Integration: PR #49 first, then this branch onto `main` and its PR. Then the
-rest of M1.7.
+Integration of M1.7.1 and M1.7.1.1 (one pull request), then the catalog
+migration (M1.7.2); see `docs/DOCUMENTATION_REDESIGN.md`.
