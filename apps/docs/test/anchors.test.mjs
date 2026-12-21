@@ -23,10 +23,12 @@ test('the scroller reserves the header, the docs bar and a gap', () => {
 test('every docs bar variant has a first-paint height in the stylesheet', () => {
   const css = read('app/globals.css');
   const shell = read('components/docs-shell.tsx');
-  const variants = [...shell.matchAll(/'(\w+)'/g)].map((m) => m[1]).filter((v) => v === 'page' || v === 'index');
-  assert.ok(shell.includes('data-docs-bar={current ? \'page\' : \'index\'}'), 'the shell marks its bar');
+  const mark = shell.match(/data-docs-bar=\{([^}]+)\}/);
+  assert.ok(mark, 'the shell marks its bar');
+  const variants = [...mark[1].matchAll(/'(\w+)'/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(variants)].sort(), ['article', 'index', 'page']);
   for (const v of new Set(variants)) {
-    assert.equal(css.match(new RegExp(`\\[data-docs-bar='${v}'\\]`, 'g'))?.length, 2, `${v}: one height below 1024 px, one above`);
+    assert.ok((css.match(new RegExp(`\\[data-docs-bar='${v}'\\]`, 'g'))?.length ?? 0) >= 2, `${v}: one height below 1024 px, one above`);
   }
 });
 

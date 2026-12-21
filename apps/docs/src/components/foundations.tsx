@@ -7,7 +7,7 @@ import {
   checkContrast, defaultTheme, desktopSize, motion, radius, size, typeScale,
   type ColorToken, type Theme, type TypeStyleName,
 } from '@bilursag/solidui-tokens';
-import { CodeBlock } from './code';
+import { CodeBlock } from './docs/code-block';
 import { C, Section, Subsection } from './parts';
 
 // Color groups, in the order the layers stack.

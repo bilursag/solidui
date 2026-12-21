@@ -1,5 +1,12 @@
 @import "tailwindcss";
 @import "@bilursag/solidui-react/styles.css";
+/*
+ * Geist Mono (variable, self-hosted) for the documentation's code. Declared
+ * here, downloaded only where text uses font-doc-mono (the docs' code, never
+ * the homepage) and only the subsets that text needs (unicode-range: Latin,
+ * 23 kB, for almost every page). Not preloaded.
+ */
+@import "@fontsource-variable/geist-mono/wght.css";
 
 @custom-variant dark (&:is(.dark *));
 /* Desktop screens with little height (1280 × 720, 1366 × 768): spacing tightens there, type doesn't. */
@@ -7,6 +14,90 @@
 
 @theme {
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+
+  /*
+   * Documentation (M1.7.1.1), site-only: the library's tokens are untouched.
+   * Geist Mono for code; until it loads, a system monospace sized to its
+   * widths ("Geist Mono Fallback", below), so nothing reflows when it swaps in.
+   */
+  --font-doc-mono: "Geist Mono Variable", "Geist Mono", "Geist Mono Fallback", "Geist Mono Fallback Consolas", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* The docs type scale. Headings scale with the viewport between a phone and 1440 px. */
+  --text-doc-h1: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  --text-doc-h1--line-height: 1.15;
+  --text-doc-h1--letter-spacing: -0.03em;
+  --text-doc-h1--font-weight: 600;
+  --text-doc-h2: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
+  --text-doc-h2--line-height: 1.3;
+  --text-doc-h2--letter-spacing: -0.02em;
+  --text-doc-h2--font-weight: 600;
+  --text-doc-h3: 1.0625rem;
+  --text-doc-h3--line-height: 1.4;
+  --text-doc-h3--letter-spacing: -0.01em;
+  --text-doc-h3--font-weight: 600;
+  --text-doc-lead: 1rem;
+  --text-doc-lead--line-height: 1.65;
+  --text-doc-body: 0.9375rem;
+  --text-doc-body--line-height: 1.7;
+  --text-doc-small: 0.875rem;
+  --text-doc-small--line-height: 1.6;
+  --text-doc-nav: 0.8125rem;
+  --text-doc-nav--line-height: 1.5;
+  --text-doc-code: 0.8125rem;
+  --text-doc-code--line-height: 1.6;
+  --text-doc-caption: 0.75rem;
+  --text-doc-caption--line-height: 1.5;
+}
+
+/*
+ * The documentation scope: Geist for the page's own text. Components shown in
+ * previews keep their own fonts, radii and colors (they set them themselves).
+ */
+.sui-docs {
+  font-family: var(--sui-font-marketing);
+  font-size: var(--text-doc-body);
+  line-height: var(--text-doc-body--line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/*
+ * Syntax colors of the docs code blocks, per scheme. Each passes 5:1 against
+ * the code surface (panel), the page canvas and the surface in its scheme.
+ */
+:root,
+.light {
+  --doc-syn-keyword: #6d3fc0;
+  --doc-syn-string: #18744f;
+  --doc-syn-tag: #1d5fa6;
+  --doc-syn-attr: #94570a;
+  --doc-syn-number: #b0431d;
+  --doc-syn-muted: #67676b;
+}
+.dark {
+  --doc-syn-keyword: #c8b9f2;
+  --doc-syn-string: #a9d6b2;
+  --doc-syn-tag: #9dc6f0;
+  --doc-syn-attr: #e6cb98;
+  --doc-syn-number: #efb995;
+  --doc-syn-muted: #a1a6b0;
+}
+
+/*
+ * Platform (React or React Native) on the docs pages that have both. A script
+ * sets data-docs-platform on <html> before the first paint (components/docs/
+ * platform-boot.tsx), so the server renders both versions and CSS shows one:
+ * no flash, no hydration mismatch. Without the attribute, React shows.
+ */
+:root:not([data-docs-platform='native']) [data-platform-only='native'],
+:root[data-docs-platform='native'] [data-platform-only='react'] {
+  display: none !important;
+}
+:root:not([data-docs-platform='native']) [data-platform-option='react'],
+:root[data-docs-platform='native'] [data-platform-option='native'] {
+  background: var(--sui-surface);
+  color: var(--sui-ink);
+  box-shadow: 0 0 0 1px var(--color-mk-line-strong), 0 1px 2px rgb(0 0 0 / 0.04);
 }
 
 /*
@@ -50,6 +141,29 @@
   descent-override: 29.62%;
   line-gap-override: 0%;
 }
+/*
+ * Geist Mono's stand-in until it loads (code text). Every Geist Mono glyph is
+ * 0.600 em wide; Menlo's are 0.602 em and Consolas' 0.550 em, so size-adjust
+ * makes each line as long as it will be in Geist Mono. Ascent 101 % and descent
+ * 29 % are Geist Mono's, divided by the size-adjust. Code lines have a fixed
+ * line height, so the vertical metrics only keep the baseline in place.
+ */
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Menlo"), local("Menlo-Regular");
+  size-adjust: 99.65%;
+  ascent-override: 101.35%;
+  descent-override: 29.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Mono Fallback Consolas";
+  src: local("Consolas");
+  size-adjust: 109.13%;
+  ascent-override: 92.55%;
+  descent-override: 26.57%;
+  line-gap-override: 0%;
+}
 :root {
   --sui-font-marketing: "Geist Variable", "Geist", "Geist Fallback", "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -69,11 +183,22 @@
   --docs-bar-h: 0px;
   --anchor-gap: 1rem;
 }
-:root:has([data-docs-bar='index']) { --docs-bar-h: 3.5rem; }
-:root:has([data-docs-bar='page']) { --docs-bar-h: 6.5rem; }
+/*
+ * index: the docs home; article: a page with the documentation layout (M1.7.1);
+ * page: the other pages (a second row with the demo view switch). Below
+ * 1024 px each bar has a 1 px hairline under it.
+ */
+:root:has([data-docs-bar='index']) { --docs-bar-h: calc(3.25rem + 1px); }
+:root:has([data-docs-bar='article']) { --docs-bar-h: calc(3.25rem + 1px); }
+:root:has([data-docs-bar='page']) { --docs-bar-h: calc(6.5rem + 1px); }
 @media (min-width: 64rem) {
   :root:has([data-docs-bar='index']) { --docs-bar-h: 0px; }
+  :root:has([data-docs-bar='article']) { --docs-bar-h: 3.5rem; }
   :root:has([data-docs-bar='page']) { --docs-bar-h: 3.5rem; }
+}
+/* From 1280 px article pages show "On this page" beside the content instead. */
+@media (min-width: 80rem) {
+  :root:has([data-docs-bar='article']) { --docs-bar-h: 0px; }
 }
 
 html {

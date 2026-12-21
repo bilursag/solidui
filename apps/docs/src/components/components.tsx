@@ -31,7 +31,7 @@ import {
   Combobox, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue,
   InputOTP, TimePicker, TagInput, type TagRejectReason, FileUpload, type FileRejectReason,
 } from '@bilursag/solidui-react';
-import { CodeBlock } from './code';
+import { CodeBlock } from './docs/code-block';
 import { Mark } from './site-header';
 import { DemoRow, PropsTable, Section, Showcase } from './parts';
 

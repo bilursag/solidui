@@ -8,6 +8,12 @@ export type DocsPage = {
   /** The <title>; defaults to the label. */
   title?: string;
   description: string;
+  /**
+   * article: the documentation layout of M1.7.1 (breadcrumb, header, "On this
+   * page", its own route under app/docs/<slug>). Pages without it keep the
+   * original layout, rendered by app/docs/[slug].
+   */
+  layout?: 'article';
 };
 
 export type DocsGroup = { group: string; pages: DocsPage[] };
@@ -169,6 +175,9 @@ export const docsNav: DocsGroup[] = [
 ];
 
 export const docsPages: DocsPage[] = docsNav.flatMap((g) => g.pages);
+
+/** The id of a group's heading on the docs home (/docs#group-Components). */
+export const groupId = (group: string) => `group-${group.replace(/\s+/g, '-')}`;
 
 export function findDocsPage(slug: string) {
   const index = docsPages.findIndex((p) => p.slug === slug);
