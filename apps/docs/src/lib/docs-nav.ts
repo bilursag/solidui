@@ -93,7 +93,7 @@ export const docsNav: DocsGroup[] = [
       component('avatar', 'Avatar', 'A profile picture with initials as the fallback, an online status dot, and AvatarGroup to stack a few with a +N.'),
       component('badge', 'Badge', 'Status pills that use the theme tokens, so they read well in light and dark.'),
       component('breadcrumb', 'Breadcrumb', 'Where the current page sits in the site: a nav with an ordered list of links, the current page marked, and the middle of a long trail folded into a menu.'),
-      component('button', 'Button', 'A pill or rounded button with variants, sizes, icons and a spring press. Accessible, themeable, light and dark.'),
+      { ...component('button', 'Button', 'A pill or rounded button with variants, sizes, icons and a spring press. Accessible, themeable, light and dark.'), layout: 'article' },
       component('card', 'Card', 'A surface with a large radius and a soft shadow: default, muted, brand and interactive cards with header, content and footer.'),
       component('checkbox', 'Checkbox', 'A styled native checkbox: forms, labels and required work as usual, and the tick draws itself.'),
       component('combobox', 'Combobox', 'Pick one option from a long list by typing: a field like Select’s with a search box over the list, filtered as you type, ignoring case and accents.'),
