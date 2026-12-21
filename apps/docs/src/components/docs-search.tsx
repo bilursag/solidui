@@ -9,9 +9,43 @@ import {
 } from '@bilursag/solidui-react';
 import { colorNames, radius, size, typeScale } from '@bilursag/solidui-tokens';
 import { docsNav, docsPages } from '@/lib/docs-nav';
-import searchIndex from '@/lib/search-index.json';
+import { ONLY_ATTRIBUTE, QUERY_PARAM, labelWithPlatform, parsePlatform, platformLabels, withPlatform, type Platform } from '@/lib/platform';
+import type { SearchEntry } from '@/lib/search-entry';
+import { platformStore } from '@/components/docs/platform';
 
-type Entry = { kind: 'heading' | 'prop'; page: string; anchor: string; title: string; text: string };
+/*
+ * The section and prop index (about 15 kB gzip, scripts/search-index.mjs) is a
+ * chunk of its own, fetched the first time it may be needed: when the pointer
+ * or focus reaches the search button, or when the palette opens (⌘K, /). The
+ * palette opens at once either way; page names, tokens and the site commands
+ * don't need the index. One request per page load, shared by every opening;
+ * a failed one can be retried from the palette.
+ */
+let indexRequest: Promise<SearchEntry[]> | null = null;
+function loadSearchIndex(): Promise<SearchEntry[]> {
+  indexRequest ??= import('@/lib/search-index.json').then(
+    (m) => m.default as unknown as SearchEntry[],
+    (error) => {
+      indexRequest = null;
+      throw error;
+    },
+  );
+  return indexRequest;
+}
+
+type IndexState = { status: 'idle' | 'loading' | 'error' } | { status: 'ready'; entries: SearchEntry[] };
+
+function useSearchIndex() {
+  const [state, setState] = React.useState<IndexState>({ status: 'idle' });
+  const load = React.useCallback(() => {
+    setState((s) => (s.status === 'ready' || s.status === 'loading' ? s : { status: 'loading' }));
+    loadSearchIndex().then(
+      (entries) => setState({ status: 'ready', entries }),
+      () => setState({ status: 'error' }),
+    );
+  }, []);
+  return [state, load] as const;
+}
 
 const groupIcons: Record<string, React.ReactNode> = {
   'Getting started': <BookOpen />,
@@ -62,6 +96,13 @@ function revealWhenReady(id: string) {
       if (performance.now() < until) requestAnimationFrame(tick);
       return;
     }
+    // A result in the other platform's content (React or React Native) shows that platform first. The
+    // index names the platform of such results and the URL already carries it; this covers any it doesn't.
+    const only = parsePlatform(el.closest(`[${ONLY_ATTRIBUTE}]`)?.getAttribute(ONLY_ATTRIBUTE));
+    if (only && platformStore.get() !== only) {
+      platformStore.set(only);
+      window.history.replaceState(window.history.state, '', withPlatform(location.href, only));
+    }
     el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     el.setAttribute('data-flash', '');
     setTimeout(() => el.removeAttribute('data-flash'), 1600);
@@ -76,8 +117,30 @@ function Result({ title, text, hint, mono }: { title: string; text?: string; hin
         <span className={cn('truncate', mono && 'font-mono text-body-sm')}>{title}</span>
         {text && <span className="truncate text-caption font-medium text-ink-2">{text}</span>}
       </span>
-      {hint && <span className="ml-2 shrink-0 text-caption font-medium text-ink-3">{hint}</span>}
+      {/* Secondary ink, not tertiary: the hint is what tells apart results with the same title ("Install · React Native"). */}
+      {hint && <span className="ml-2 shrink-0 text-caption font-medium text-ink-2">{hint}</span>}
     </>
+  );
+}
+
+/**
+ * Under the list, while sections and props are on their way or failed to
+ * load. Outside the listbox (it isn't a result); the live region is always
+ * there so its message is announced.
+ */
+function IndexStatus({ pending, failed, onRetry }: { pending: boolean; failed: boolean; onRetry: () => void }) {
+  return (
+    <div role="status" className={cn('flex items-center gap-3 border-t border-line px-4 py-2.5 text-caption font-medium text-ink-2', !pending && !failed && 'sr-only')}>
+      {pending && 'Loading sections and props…'}
+      {failed && (
+        <>
+          <span className="flex-1">Sections and props couldn’t be loaded.</span>
+          <button type="button" onClick={onRetry} className="rounded-pill px-2 py-1 font-semibold text-ink hover:bg-fill focus-visible:focus-ring">
+            Try again
+          </button>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -89,11 +152,26 @@ export function DocsSearch({ className }: { className?: string } = {}) {
   const { resolvedTheme, setTheme } = useTheme();
   const deep = search.trim().length >= MIN_DEEP;
 
-  const go = (href: string) => {
+  const [index, loadIndex] = useSearchIndex();
+
+  /**
+   * Opens a result. One inside a platform's content opens the page on that
+   * platform (?platform=, shown but not remembered, like a shared link). On the
+   * page already open the address is replaced, as the index does, not added to.
+   */
+  const go = (href: string, platform?: Platform) => {
     setOpen(false);
-    const [path, anchor] = href.split('#');
-    if (!anchor) return router.push(path);
-    if (location.pathname !== path) router.push(path, { scroll: false });
+    const target = platform ? withPlatform(href, platform) : href;
+    const [pathAndQuery, anchor] = target.split('#');
+    const path = pathAndQuery.split('?')[0];
+    if (!anchor) return router.push(target);
+    if (location.pathname !== path) router.push(target, { scroll: false });
+    else if (platform) {
+      platformStore.set(platform);
+      if (new URLSearchParams(location.search).get(QUERY_PARAM) !== platform || location.hash !== `#${anchor}`) {
+        window.history.replaceState(window.history.state, '', withPlatform(`${location.pathname}${location.search}#${anchor}`, platform));
+      }
+    }
     revealWhenReady(anchor);
   };
 
@@ -105,6 +183,7 @@ export function DocsSearch({ className }: { className?: string } = {}) {
     if (next) {
       returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setSearch('');
+      loadIndex();
     } else {
       const el = returnFocus.current;
       requestAnimationFrame(() => el?.isConnected && el.focus({ preventScroll: true }));
@@ -112,7 +191,9 @@ export function DocsSearch({ className }: { className?: string } = {}) {
     setOpen(next);
   };
 
-  const entries = searchIndex as Entry[];
+  const entries = index.status === 'ready' ? index.entries : [];
+  const indexPending = deep && (index.status === 'loading' || index.status === 'idle');
+  const indexFailed = deep && index.status === 'error';
   const isDark = resolvedTheme === 'dark';
 
   return (
@@ -120,6 +201,9 @@ export function DocsSearch({ className }: { className?: string } = {}) {
       <button
         type="button"
         onClick={() => onOpenChange(true)}
+        // Intent to search: fetch the index now, so it is there by the time two letters are typed.
+        onPointerEnter={loadIndex}
+        onFocus={loadIndex}
         aria-keyshortcuts="Meta+K Control+K /"
         className={cn(
           'press-spring flex size-control-sm items-center justify-center gap-2 rounded-pill text-ink-2 transition-colors',
@@ -145,7 +229,8 @@ export function DocsSearch({ className }: { className?: string } = {}) {
       >
         <CommandInput placeholder="Components, props, tokens…" trailing={<Kbd keys="esc" className="hidden sm:inline-flex" />} />
         <CommandList>
-          <CommandEmpty>No results for “{search.trim()}”</CommandEmpty>
+          {/* "No results" only once sections and props were searched too. */}
+          {!indexPending && !indexFailed && <CommandEmpty>No results for “{search.trim()}”</CommandEmpty>}
           {docsNav.map((group) => (
             <CommandGroup key={group.group} heading={group.group}>
               {group.pages.map((page) => (
@@ -168,13 +253,13 @@ export function DocsSearch({ className }: { className?: string } = {}) {
                   .filter((e) => e.kind === 'heading')
                   .map((e, i) => (
                     <CommandItem
-                      key={`${e.anchor}-${i}`}
+                      key={`${e.page}-${e.anchor}-${i}`}
                       value={e.title}
-                      keywords={[pageLabel(e.page), e.text]}
+                      keywords={[pageLabel(e.page), e.text, ...(e.platform ? [platformLabels[e.platform]] : [])]}
                       leading={<Hash />}
-                      onSelect={() => go(`/docs/${e.page}#${e.anchor}`)}
+                      onSelect={() => go(`/docs/${e.page}#${e.anchor}`, e.platform)}
                     >
-                      <Result title={e.title} hint={pageLabel(e.page)} />
+                      <Result title={e.title} hint={labelWithPlatform(pageLabel(e.page), e.platform)} />
                     </CommandItem>
                   ))}
               </CommandGroup>
@@ -183,13 +268,13 @@ export function DocsSearch({ className }: { className?: string } = {}) {
                   .filter((e) => e.kind === 'prop')
                   .map((e, i) => (
                     <CommandItem
-                      key={`${e.anchor}-${i}`}
+                      key={`${e.page}-${e.anchor}-${i}`}
                       value={e.title}
-                      keywords={[pageLabel(e.page)]}
+                      keywords={[pageLabel(e.page), ...(e.platform ? [platformLabels[e.platform]] : [])]}
                       leading={<Braces />}
-                      onSelect={() => go(`/docs/${e.page}#${e.anchor}`)}
+                      onSelect={() => go(`/docs/${e.page}#${e.anchor}`, e.platform)}
                     >
-                      <Result title={e.title} text={e.text} hint={pageLabel(e.page)} mono />
+                      <Result title={e.title} text={e.text} hint={labelWithPlatform(pageLabel(e.page), e.platform)} mono />
                     </CommandItem>
                   ))}
               </CommandGroup>
@@ -229,6 +314,7 @@ export function DocsSearch({ className }: { className?: string } = {}) {
             </CommandItem>
           </CommandGroup>
         </CommandList>
+        <IndexStatus pending={indexPending} failed={indexFailed} onRetry={loadIndex} />
       </CommandDialog>
     </>
   );
