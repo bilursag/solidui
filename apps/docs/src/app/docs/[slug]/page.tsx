@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { pageMetadata } from '@/lib/seo';
 import { docsPages, findDocsPage } from '@/lib/docs-nav';
-import { InstallSection, ThemingSection } from '@/components/guides';
+import { ThemingSection } from '@/components/guides';
 import { ColorsSection, ElevationSection, MotionSection, ShapeSection, TypographySection } from '@/components/foundations';
 import {
   AvatarSection, BadgeSection, ButtonSection, CardSection, CheckboxSection, CheckoutPattern, DialogSection, DropdownMenuSection, InputSection, NavItemSection, NavbarSection, SidebarSection, TooltipSection, QuantityStepperSection,
@@ -15,7 +15,6 @@ import {
 } from '@/components/marketing-docs';
 
 const sections: Record<string, React.ComponentType> = {
-  install: InstallSection,
   theming: ThemingSection,
   colors: ColorsSection,
   typography: TypographySection,
@@ -83,11 +82,14 @@ const sections: Record<string, React.ComponentType> = {
 
 type Props = { params: Promise<{ slug: string }> };
 
-/** Every docs page is built at deploy time; any other slug is a 404. */
+/**
+ * Every docs page is built at deploy time; any other slug is a 404. Pages with
+ * the documentation layout have their own route (app/docs/<slug>/page.tsx).
+ */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return docsPages.map((p) => ({ slug: p.slug }));
+  return docsPages.filter((p) => p.layout !== 'article').map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

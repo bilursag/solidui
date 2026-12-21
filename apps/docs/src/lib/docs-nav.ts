@@ -39,9 +39,10 @@ export const docsNav: DocsGroup[] = [
       {
         slug: 'install',
         label: 'Install',
+        layout: 'article',
         title: 'Install SolidUI',
         description:
-          'Install SolidUI for React with Tailwind CSS v4 or for React Native with NativeWind. Three packages share one set of design tokens.',
+          'Install SolidUI for React with Tailwind CSS v4 or for React Native with Expo and NativeWind. Both packages are built on the same design tokens.',
       },
       {
         slug: 'theming',
