@@ -1,12 +1,13 @@
 # SolidUI roadmap
 
-Internal planning. Each milestone is reviewed before the next starts. Status as
-of December 2026.
+Internal planning. Each stage is reviewed, then closed with its own pull
+request before the next starts (`docs/DEVELOPMENT_WORKFLOW.md`). Status as of
+December 2026.
 
 | Milestone | Status |
 |---|---|
-| M0 · Marketing Foundation | Done, in review (PR #49, `feat/marketing`) |
-| M1 · Website Redesign | Homepage complete, pending integration (`feat/website-redesign`, after PR #49); M1.7 pending |
+| M0 · Marketing Foundation | Done, merged (PR #49) |
+| M1 · Website Redesign | Homepage done and in production (PR #50); M1.7 in progress (M1.7.1 and M1.7.1.1 reviewed and approved, pending integration; next: M1.7.2) |
 | M2 · Charts | Not started |
 | M3 · Application Blocks | Not started |
 | M4 · Marketing Blocks | Not started |
@@ -38,10 +39,13 @@ that shows SolidUI and its Marketing components at work. Progress and decisions:
 | M1.5 Platform and Developer Experience | Done, visually reviewed |
 | M1.6 Quality Assurance and Refinement | Done, reviewed (report: `docs/WEBSITE_QA.md`) |
 | M1.6.1 Final polish and Hero performance | Done, reviewed and approved (hero text visible from the first paint, Geist fallback, Encore `noindex`) |
-| M1.7 Documentation Redesign | Started: sidebar refinement done and visually reviewed; the rest not started |
+| M1.7 Documentation Redesign | In progress: sidebar refinement done and visually reviewed |
+| M1.7.1 Visual direction and three pilot pages | Reviewed and approved, pending integration (one PR with M1.7.1.1; `/docs`, `/docs/button`, `/docs/install`: the base for the catalog migration; notes: `docs/DOCUMENTATION_REDESIGN.md`) |
+| M1.7.1.1 Documentation pilot refinement | Reviewed and approved, pending integration (platform and URL sync fixed, Geist Mono for code, search index loaded on demand, search results with platform context, editorial accuracy) |
+| M1.7.2 Catalog migration | Next: the remaining component pages in groups, then foundations, marketing and patterns, on the pilot layout |
 
-The homepage (M1.1–M1.6.1) is complete and committed on `feat/website-redesign`;
-it is integrated once PR #49 merges. Open technical items for later stages are
+The homepage (M1.1–M1.6.1) is merged (PR #50) and in production. The
+documentation redesign is tracked in `docs/DOCUMENTATION_REDESIGN.md`. Open technical items for later stages are
 listed in `docs/WEBSITE_QA.md` (Remaining issues; Out of scope, for later
 stages).
 

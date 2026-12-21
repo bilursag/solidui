@@ -8,6 +8,12 @@ export type DocsPage = {
   /** The <title>; defaults to the label. */
   title?: string;
   description: string;
+  /**
+   * article: the documentation layout of M1.7.1 (breadcrumb, header, "On this
+   * page", its own route under app/docs/<slug>). Pages without it keep the
+   * original layout, rendered by app/docs/[slug].
+   */
+  layout?: 'article';
 };
 
 export type DocsGroup = { group: string; pages: DocsPage[] };
@@ -33,9 +39,10 @@ export const docsNav: DocsGroup[] = [
       {
         slug: 'install',
         label: 'Install',
+        layout: 'article',
         title: 'Install SolidUI',
         description:
-          'Install SolidUI for React with Tailwind CSS v4 or for React Native with NativeWind. Three packages share one set of design tokens.',
+          'Install SolidUI for React with Tailwind CSS v4 or for React Native with Expo and NativeWind. Both packages are built on the same design tokens.',
       },
       {
         slug: 'theming',
@@ -86,7 +93,7 @@ export const docsNav: DocsGroup[] = [
       component('avatar', 'Avatar', 'A profile picture with initials as the fallback, an online status dot, and AvatarGroup to stack a few with a +N.'),
       component('badge', 'Badge', 'Status pills that use the theme tokens, so they read well in light and dark.'),
       component('breadcrumb', 'Breadcrumb', 'Where the current page sits in the site: a nav with an ordered list of links, the current page marked, and the middle of a long trail folded into a menu.'),
-      component('button', 'Button', 'A pill or rounded button with variants, sizes, icons and a spring press. Accessible, themeable, light and dark.'),
+      { ...component('button', 'Button', 'A pill or rounded button with variants, sizes, icons and a spring press. Accessible, themeable, light and dark.'), layout: 'article' },
       component('card', 'Card', 'A surface with a large radius and a soft shadow: default, muted, brand and interactive cards with header, content and footer.'),
       component('checkbox', 'Checkbox', 'A styled native checkbox: forms, labels and required work as usual, and the tick draws itself.'),
       component('combobox', 'Combobox', 'Pick one option from a long list by typing: a field like Select’s with a search box over the list, filtered as you type, ignoring case and accents.'),
@@ -169,6 +176,9 @@ export const docsNav: DocsGroup[] = [
 ];
 
 export const docsPages: DocsPage[] = docsNav.flatMap((g) => g.pages);
+
+/** The id of a group's heading on the docs home (/docs#group-Components). */
+export const groupId = (group: string) => `group-${group.replace(/\s+/g, '-')}`;
 
 export function findDocsPage(slug: string) {
   const index = docsPages.findIndex((p) => p.slug === slug);

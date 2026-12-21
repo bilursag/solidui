@@ -133,9 +133,11 @@ export function SiteHeader() {
   // /examples pages are full pages with their own header and footer.
   if (pathname.startsWith('/examples')) return null;
   if (pathname === '/') return <HomeHeader />;
+  // The docs are wider (1440 px, three columns): the bar lines up with them.
+  const docs = pathname.startsWith('/docs');
   return (
     <header className="sticky top-0 z-40 bg-canvas/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
+      <div className={cn('mx-auto flex h-16 items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6', docs ? 'max-w-[90rem] lg:px-8' : 'max-w-7xl')}>
         {/* Below 360 px only the mark fits next to the links. */}
         <Link href="/" className="shrink-0 rounded-item p-1 focus-visible:focus-ring" aria-label={`${site.name} home`}>
           <Logo className="h-7 max-[359px]:hidden" />

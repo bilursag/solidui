@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import {
-  AlignCenter, AlignLeft, AlignRight, ArrowRight, Bell, Bike, Calendar as CalendarIcon, Car, ChevronDown, Copy, Ellipsis, Eye, EyeOff, Folder, Footprints, Globe, Heart,
+  AlignCenter, AlignLeft, AlignRight, Bell, Bike, Calendar as CalendarIcon, Car, ChevronDown, Copy, Ellipsis, Eye, EyeOff, Folder, Footprints, Globe, Heart,
   Inbox, LayoutGrid, List, LogOut, Mail, Menu, Pencil, Plus, Search, Settings, Share2, ShoppingBag, SlidersHorizontal, Trash2, Undo2, User, Users,
   Archive, FileDown, Package, Receipt, Send, UserPlus, Bold, Italic, Underline, Link2, House, FileText,
 } from 'lucide-react';
@@ -31,90 +31,9 @@ import {
   Combobox, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue,
   InputOTP, TimePicker, TagInput, type TagRejectReason, FileUpload, type FileRejectReason,
 } from '@bilursag/solidui-react';
-import { CodeBlock } from './code';
+import { CodeBlock } from './docs/code-block';
 import { Mark } from './site-header';
 import { DemoRow, PropsTable, Section, Showcase } from './parts';
-
-// ── Button ───────────────────────────────────────────────────────────────────
-export function ButtonSection() {
-  return (
-    <Section
-      id="button"
-      eyebrow="Components"
-      title="Button"
-      description='A pill button, or rounded corners with shape="rounded". When pressed it gives on a spring and barely bounces back; icon-only ones give more. Try pressing them.'
-      importLine="import { Button } from '@bilursag/solidui-react'"
-    >
-      <Showcase>
-        <DemoRow label="Variants">
-          <Button>Primary</Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="surface">Surface</Button>
-          <Button variant="tinted">Tinted</Button>
-          <Button variant="ghost">Ghost</Button>
-          <Button variant="destructive"><Trash2 /> Delete</Button>
-          <Button variant="link">Link</Button>
-        </DemoRow>
-        <DemoRow label="Sizes (36 · 44 · 52 · 56 px on touch, 32 · 36 · 40 · 44 on a desktop)">
-          <Button size="xs">xs</Button>
-          <Button size="sm">sm</Button>
-          <Button size="md">md</Button>
-          <Button size="lg">lg <ArrowRight /></Button>
-          <Button size="icon" variant="secondary" aria-label="Share"><Share2 /></Button>
-          <Button size="icon-sm" variant="surface" aria-label="Save"><Heart /></Button>
-        </DemoRow>
-        <DemoRow label="Shape rounded (radius 10 · 16 px, grows with the size)">
-          <Button shape="rounded" size="icon" aria-label="Add"><Plus /></Button>
-          <Button shape="rounded" size="icon" variant="tinted" aria-label="Like"><Heart /></Button>
-          <Button shape="rounded" size="icon" variant="secondary" aria-label="Settings"><Settings /></Button>
-          <Button shape="rounded" size="icon-sm" variant="surface" aria-label="Notifications"><Bell /></Button>
-          <Button shape="rounded" size="sm" variant="tinted"><Share2 /> Share</Button>
-          <Button shape="rounded">Continue</Button>
-        </DemoRow>
-        <DemoRow label="States">
-          <Button loading>Paying</Button>
-          <Button variant="secondary" loading>Loading</Button>
-          <Button disabled>Disabled</Button>
-          <Button variant="surface" disabled>Disabled</Button>
-        </DemoRow>
-        <DemoRow label="Full width (block)">
-          <Button block size="lg"><ShoppingBag /> Checkout</Button>
-        </DemoRow>
-      </Showcase>
-      <PropsTable
-        rows={[
-          { name: 'variant', type: "'primary' | 'secondary' | 'surface' | 'tinted' | 'ghost' | 'destructive' | 'link'", default: "'primary'", description: 'Visual style. One primary action per view; tinted (brand tint + brand ink) is a softer brand action.' },
-          { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'", default: "'md'", description: 'Control height. icon and icon-sm are icon-only (round, or square with shape="rounded") and need an aria-label.' },
-          { name: 'shape', type: "'pill' | 'rounded'", default: "'pill'", description: 'pill: fully round ends. rounded: corners of 10 px (xs, sm, icon-sm) or 16 px (md, lg, icon).' },
-          { name: 'block', type: 'boolean', default: 'false', description: 'Takes the full available width.' },
-          { name: 'loading', type: 'boolean', default: 'false', description: 'Spinner, disabled and aria-busy, without changing the width. The label fades out as the spinner grows in.' },
-          { name: 'asChild', type: 'boolean', default: 'false', description: 'Applies the styles to the child (a router <Link>, for instance).' },
-        ]}
-      />
-      <CodeBlock
-        code={`
-<Button size="lg" block loading={paying} onClick={pay}>
-  <ShoppingBag /> Checkout
-</Button>
-
-<Button asChild variant="surface">
-  <Link href="/orders">View orders</Link>
-</Button>
-
-<Button shape="rounded" size="icon" variant="tinted" aria-label="Like">
-  <Heart />
-</Button>
-
-// React Native (@bilursag/solidui-native): icons are components
-<Button size="lg" block leftIcon={ShoppingBagIcon} loading={paying} onPress={pay}>
-  Checkout
-</Button>
-<Button shape="rounded" size="icon" variant="tinted" icon={HeartIcon} accessibilityLabel="Like" />
-`}
-      />
-    </Section>
-  );
-}
 
 // ── Input and Field ──────────────────────────────────────────────────────────
 function PasswordInput() {

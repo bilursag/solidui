@@ -4,7 +4,7 @@ import * as React from 'react';
 import { ArrowUpRight, Code2, Eye, Monitor, Moon, Smartphone, Sun, Tablet } from 'lucide-react';
 import { Button, SegmentedControl, SegmentedControlItem, Tooltip, TooltipContent, TooltipTrigger, cn } from '@bilursag/solidui-react';
 import type { ColorScheme } from '@bilursag/solidui-tokens';
-import { CodeBlock } from '../code';
+import { CodeBlock } from '../docs/code-block';
 import { useScheme } from '../preview';
 import type { BlockConfig, BlockHeight } from './block-frame';
 import { brandKeys, brands, type BrandKey } from './brands';

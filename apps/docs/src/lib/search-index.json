@@ -1,48 +1,6 @@
 [
  {
   "kind": "prop",
-  "page": "button",
-  "anchor": "button-prop-variant",
-  "title": "variant",
-  "text": "Visual style. One primary action per view; tinted (brand tint + brand ink) is a softer brand action."
- },
- {
-  "kind": "prop",
-  "page": "button",
-  "anchor": "button-prop-size",
-  "title": "size",
-  "text": "Control height. icon and icon-sm are icon-only (round, or square with shape=\"rounded\") and need an aria-label."
- },
- {
-  "kind": "prop",
-  "page": "button",
-  "anchor": "button-prop-shape",
-  "title": "shape",
-  "text": "pill: fully round ends. rounded: corners of 10 px (xs, sm, icon-sm) or 16 px (md, lg, icon)."
- },
- {
-  "kind": "prop",
-  "page": "button",
-  "anchor": "button-prop-block",
-  "title": "block",
-  "text": "Takes the full available width."
- },
- {
-  "kind": "prop",
-  "page": "button",
-  "anchor": "button-prop-loading",
-  "title": "loading",
-  "text": "Spinner, disabled and aria-busy, without changing the width. The label fades out as the spinner grows in."
- },
- {
-  "kind": "prop",
-  "page": "button",
-  "anchor": "button-prop-aschild",
-  "title": "asChild",
-  "text": "Applies the styles to the child (a router <Link>, for instance)."
- },
- {
-  "kind": "prop",
   "page": "input",
   "anchor": "input-prop-size",
   "title": "size",
@@ -2689,16 +2647,332 @@
  },
  {
   "kind": "heading",
+  "page": "button",
+  "anchor": "installation",
+  "title": "Installation",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "usage",
+  "title": "Usage",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "examples",
+  "title": "Examples",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "variants",
+  "title": "Variants",
+  "text": "Primary for the main action of a view; secondary, surface, tinted and ghost for the rest; destructive for actions that delete; link for an action inside text."
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "sizes",
+  "title": "Sizes",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "shape",
+  "title": "Shape",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "icons",
+  "title": "Icons",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "loading",
+  "title": "Loading",
+  "text": "A spinner replaces the label at the same width, and the button can't be pressed until loading ends."
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "disabled",
+  "title": "Disabled",
+  "text": "Dimmed and not pressable. Prefer explaining why an action isn't available over a disabled button with no context."
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "full-width",
+  "title": "Full width",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "as-a-link",
+  "title": "As a link",
+  "text": "",
+  "platform": "react"
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "haptics",
+  "title": "Haptics",
+  "text": "",
+  "platform": "native"
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "api-reference",
+  "title": "API reference",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "platform-differences",
+  "title": "Platform differences",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "accessibility",
+  "title": "Accessibility",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "button",
+  "anchor": "related-components",
+  "title": "Related components",
+  "text": ""
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-variant",
+  "title": "variant",
+  "text": "Visual style. One primary action per view; tinted (brand tint and brand ink) is a softer brand action."
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-size",
+  "title": "size",
+  "text": "Control height. icon and icon-sm are icon-only (round, or square with shape=\"rounded\") and need an accessible name."
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-shape",
+  "title": "shape",
+  "text": "pill: fully round ends. rounded: corners of 10 px (xs, sm, icon-sm) or 16 px (md, lg, icon)."
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-block",
+  "title": "block",
+  "text": "Takes the full available width."
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-loading",
+  "title": "loading",
+  "text": "Spinner, disabled and aria-busy, without changing the width. The label fades out as the spinner grows in."
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-disabled",
+  "title": "disabled",
+  "text": "Cannot be pressed and is dimmed. Also set while loading."
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-children",
+  "title": "children",
+  "text": "The label. On React, icons go in children too; on React Native, text is wrapped in Text and icons go in leftIcon, rightIcon or icon."
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-aschild",
+  "title": "asChild",
+  "text": "Applies the styles to the child (a router <Link>, for instance) instead of rendering a <button>.",
+  "platform": "react"
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-onpress",
+  "title": "onPress",
+  "text": "From Pressable: runs on a tap. Not called while disabled or loading.",
+  "platform": "native"
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-lefticon",
+  "title": "leftIcon",
+  "text": "An icon component before the label. It receives size and color (phosphor-react-native, lucide-react-native…).",
+  "platform": "native"
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-righticon",
+  "title": "rightIcon",
+  "text": "An icon component after the label.",
+  "platform": "native"
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-icon",
+  "title": "icon",
+  "text": "The only content of an icon-only button (size=\"icon\" or \"icon-sm\"). Give it an accessibilityLabel.",
+  "platform": "native"
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-haptics",
+  "title": "haptics",
+  "text": "A light haptic tap on press (expo-haptics).",
+  "platform": "native"
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-classname",
+  "title": "className",
+  "text": "NativeWind classes for the button itself.",
+  "platform": "native"
+ },
+ {
+  "kind": "prop",
+  "page": "button",
+  "anchor": "button-prop-style",
+  "title": "style",
+  "text": "Outer layout of the button (margins, flex, width). Not the Pressable function form.",
+  "platform": "native"
+ },
+ {
+  "kind": "heading",
   "page": "install",
   "anchor": "web-react-tailwind-css-v4",
   "title": "Web — React + Tailwind CSS v4",
-  "text": "Works with Next.js, Vite, Remix… anything that runs Tailwind v4."
+  "text": "Works with Next.js, Vite, Remix… anything that runs Tailwind v4.",
+  "platform": "react"
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "web-prerequisites",
+  "title": "Check the prerequisites",
+  "text": "",
+  "platform": "react"
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "web-install-the-package",
+  "title": "Install the package",
+  "text": "",
+  "platform": "react"
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "web-import-the-styles",
+  "title": "Import the styles",
+  "text": "",
+  "platform": "react"
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "web-render-your-first-component",
+  "title": "Render your first component",
+  "text": "",
+  "platform": "react"
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "web-configure-your-project",
+  "title": "Configure your project",
+  "text": "",
+  "platform": "react"
  },
  {
   "kind": "heading",
   "page": "install",
   "anchor": "react-native-expo-nativewind-v4",
   "title": "React Native — Expo + NativeWind v4",
-  "text": "The same components and API, with Reanimated springs and haptics."
+  "text": "Shared component names, many of the same props and the same design tokens as on the web. Events, icons, accessibility props and setup differ; each component page lists the differences.",
+  "platform": "native"
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "native-prerequisites",
+  "title": "Check the prerequisites",
+  "text": "",
+  "platform": "native"
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "native-install-the-packages",
+  "title": "Install the packages",
+  "text": "",
+  "platform": "native"
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "native-configure-tailwind",
+  "title": "Configure Tailwind",
+  "text": "",
+  "platform": "native"
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "native-set-up-nativewind",
+  "title": "Set up NativeWind",
+  "text": "",
+  "platform": "native"
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "native-render-your-first-component",
+  "title": "Render your first component",
+  "text": "",
+  "platform": "native"
+ },
+ {
+  "kind": "heading",
+  "page": "install",
+  "anchor": "next-steps",
+  "title": "Next steps",
+  "text": ""
  }
 ]

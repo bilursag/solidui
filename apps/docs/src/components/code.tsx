@@ -118,15 +118,17 @@ export function InstallTabs({ pkg, className }: { pkg: string; className?: strin
  * The install command on one line, for the homepage: the package manager's
  * command is a small menu to switch manager, then the package and a copy
  * button. Marketing look (hairline, 8 px). The whole command reads as one line.
+ * `font`: the docs pass font-doc-mono (Geist Mono); the homepage keeps the default.
  */
-export function InstallCommand({ pkg, className }: { pkg: string; className?: string }) {
+export function InstallCommand({ pkg, className, font = 'font-mono' }: { pkg: string; className?: string; font?: 'font-mono' | 'font-doc-mono' }) {
   const [pm, choose] = usePackageManager();
   const command = installCommand(pm, pkg);
   const { copied, copy } = useCopy(command);
   return (
     <div
       className={cn(
-        'flex h-10 w-fit max-w-full items-center rounded-mk-md border border-mk-line bg-surface font-mono text-[0.75rem] text-ink shadow-mk-xs sm:text-[0.8125rem]',
+        'flex h-10 w-fit max-w-full items-center rounded-mk-md border border-mk-line bg-surface text-[0.75rem] text-ink shadow-mk-xs sm:text-[0.8125rem]',
+        font,
         className,
       )}
     >
@@ -138,7 +140,7 @@ export function InstallCommand({ pkg, className }: { pkg: string; className?: st
           {installVerb(pm)}
           <ChevronDown aria-hidden className="size-3.5" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="sui-marketing min-w-36 font-mono">
+        <DropdownMenuContent align="start" className={cn('sui-marketing min-w-36', font)}>
           <DropdownMenuRadioGroup value={pm} onValueChange={(v) => { const m = parsePackageManager(v); if (m) choose(m); }}>
             {packageManagers.map((m) => (
               <DropdownMenuRadioItem key={m} value={m}>{m}</DropdownMenuRadioItem>
@@ -146,7 +148,7 @@ export function InstallCommand({ pkg, className }: { pkg: string; className?: st
           </DropdownMenuRadioGroup>
         </DropdownMenuContent>
       </DropdownMenu>
-      <code className="min-w-0 truncate pl-1 pr-2">{pkg}</code>
+      <code className={cn('min-w-0 truncate pl-1 pr-2', font)}>{pkg}</code>
       <button
         type="button"
         onClick={copy}
