@@ -1,22 +1,21 @@
 'use client';
 
 import * as React from 'react';
-import { ChevronDown, Moon, Plus, RotateCcw, Sun } from 'lucide-react';
-import { Button } from '@bilursag/solidui-react';
+import { ChevronDown, Moon, RotateCcw, Sun } from 'lucide-react';
 import { cx } from '@/lib/cx';
-import {
-  BUTTON_SHAPES, BUTTON_SIZES, BUTTON_VARIANTS, PLAYGROUND_ICON_LABEL, PLAYGROUND_LABEL, buttonCode, defaultButtonOptions, isIconSize,
-  type ButtonOptions,
-} from '@/lib/button-code';
+import type { Platform } from '@/lib/platform';
 import { useScheme } from '@/components/preview';
 import { CodePre, CopyButton } from './code-frame';
 import { platformStore } from './platform';
 
 /*
  * Previews of components on the docs pages: the Preview / Code tabs, an
- * example's frame, and the Button playground. The stage is `sui-core`, so the
- * components show exactly as the library draws them, whatever the page's own
- * (documentation) styles are.
+ * example's frame, and the frame every playground shares (toolbar, preview-only
+ * theme, Reset, copy, the React Native panel and the options). Each component's
+ * playground (playgrounds/*.tsx) keeps its own options, the visitor's input and
+ * the preview; its code comes from lib/<component>-code.ts. The stage is
+ * `sui-core`, so the components show exactly as the library draws them,
+ * whatever the page's own (documentation) styles are.
  */
 
 type Tab = 'preview' | 'code';
@@ -96,19 +95,23 @@ export function ExampleFrame({ code, label, children, className }: { code: strin
   );
 }
 
-// ── Button playground ───────────────────────────────────────────────────────
+// ── Playground options ──────────────────────────────────────────────────────
 
-function Select<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: readonly T[]; onChange: (v: T) => void }) {
+/** A select among a prop's values. */
+export function PlaygroundSelect<T extends string>({
+  label, value, options, onChange, disabled,
+}: { label: string; value: T; options: readonly T[]; onChange: (v: T) => void; disabled?: boolean }) {
   const id = React.useId();
   return (
-    <div className="flex flex-col gap-1">
+    <div className={cx('flex flex-col gap-1', disabled && 'opacity-50')}>
       <label htmlFor={id} className="text-doc-caption font-medium text-ink-2">{label}</label>
       <div className="relative">
         <select
           id={id}
           value={value}
+          disabled={disabled}
           onChange={(e) => onChange(e.target.value as T)}
-          className="h-8 w-full min-w-28 appearance-none rounded-mk-sm border border-mk-line-strong bg-surface pl-2.5 pr-8 font-doc-mono text-doc-caption text-ink focus-visible:focus-ring"
+          className="h-8 w-full min-w-28 appearance-none rounded-mk-sm border border-mk-line-strong bg-surface pl-2.5 pr-8 font-doc-mono text-doc-caption text-ink focus-visible:focus-ring disabled:cursor-not-allowed"
         >
           {options.map((o) => <option key={o} value={o}>{o}</option>)}
         </select>
@@ -118,17 +121,51 @@ function Select<T extends string>({ label, value, options, onChange }: { label: 
   );
 }
 
-function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+/** A boolean prop. */
+export function PlaygroundCheck({
+  label, checked, onChange, disabled,
+}: { label: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
   return (
-    <label className="flex h-8 cursor-pointer items-center gap-2 self-end text-doc-small text-ink">
+    <label className={cx('flex h-8 cursor-pointer items-center gap-2 self-end text-doc-small text-ink', disabled && 'cursor-not-allowed opacity-50')}>
       <input
         type="checkbox"
         checked={checked}
+        disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="size-4 cursor-pointer accent-(--sui-ink) focus-visible:focus-ring"
+        className="size-4 cursor-pointer accent-(--sui-ink) focus-visible:focus-ring disabled:cursor-not-allowed"
       />
       {label}
     </label>
+  );
+}
+
+/** The boolean props, side by side, aligned with the selects' boxes. */
+export function PlaygroundChecks({ children }: { children: React.ReactNode }) {
+  return <div className="flex flex-wrap items-end gap-x-4">{children}</div>;
+}
+
+/**
+ * A text prop the visitor writes (a placeholder, a label). It goes into the
+ * code through the generator's escaping (lib/jsx.ts), never evaluated.
+ */
+export function PlaygroundText({
+  label, value, onChange, maxLength = 60,
+}: { label: string; value: string; onChange: (v: string) => void; maxLength?: number }) {
+  const id = React.useId();
+  return (
+    <div className="flex flex-col gap-1">
+      <label htmlFor={id} className="text-doc-caption font-medium text-ink-2">{label}</label>
+      <input
+        id={id}
+        type="text"
+        value={value}
+        maxLength={maxLength}
+        spellCheck={false}
+        autoComplete="off"
+        onChange={(e) => onChange(e.target.value)}
+        className="h-8 w-48 rounded-mk-sm border border-mk-line-strong bg-surface px-2.5 font-doc-mono text-doc-caption text-ink placeholder:text-ink-3 focus-visible:focus-ring"
+      />
+    </div>
   );
 }
 
@@ -182,21 +219,34 @@ function PreviewTheme({ value, onChange }: { value: 'light' | 'dark' | null; onC
   );
 }
 
+// ── Playground frame ────────────────────────────────────────────────────────
+
 /**
- * The Button playground: the real Button with the options picked below, and
- * the code for them on the platform selected (copied as shown). React Native
- * has no browser preview: its panel says so and the code follows the options.
+ * What every playground shares: Preview / Code, the preview's own theme, Reset,
+ * copy (the code of the platform selected, read at click time), the React Native
+ * panel (no browser preview: a note and the code) and the options below.
+ *
+ * The playground passes its options' state in: `pristine` says whether they and
+ * the visitor's input are at their start, `onReset` puts both back; the frame
+ * resets the preview theme itself.
  */
-export function ButtonPlayground() {
-  const [opts, setOpts] = React.useState<ButtonOptions>(defaultButtonOptions);
+export function Playground({
+  name, code, preview, options, pristine, onReset, stageClassName = 'min-h-44 px-5 py-12',
+}: {
+  /** The component, in labels: "Copy the Button code", "Button options". */
+  name: string;
+  code: Record<Platform, string>;
+  /** The live component (React). */
+  preview: React.ReactNode;
+  /** The option controls, inside the options fieldset. */
+  options: React.ReactNode;
+  pristine: boolean;
+  onReset: () => void;
+  stageClassName?: string;
+}) {
   const [scheme, setScheme] = React.useState<'light' | 'dark' | null>(null);
   const [tab, setTab] = React.useState<Tab>('preview');
   const ids = useTabIds();
-  const set = <K extends keyof ButtonOptions>(key: K, value: ButtonOptions[K]) => setOpts((o) => ({ ...o, [key]: value }));
-  const pristine = scheme === null && (Object.keys(opts) as (keyof ButtonOptions)[]).every((k) => opts[k] === defaultButtonOptions[k]);
-  const icon = isIconSize(opts.size);
-  const reactCode = buttonCode(opts, 'react');
-  const nativeCode = buttonCode(opts, 'native');
 
   return (
     <div className="min-w-0 overflow-hidden rounded-mk-md border border-mk-line bg-panel font-marketing">
@@ -208,29 +258,20 @@ export function ButtonPlayground() {
           </span>
           <button
             type="button"
-            onClick={() => { setOpts(defaultButtonOptions); setScheme(null); }}
-            disabled={pristine}
+            onClick={() => { onReset(); setScheme(null); }}
+            disabled={pristine && scheme === null}
             className="inline-flex h-7 items-center gap-1.5 rounded-mk-sm px-2 text-doc-caption font-medium text-ink-2 transition-colors hover:bg-fill hover:text-ink focus-visible:focus-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5"
           >
             <RotateCcw aria-hidden />
             <span className="max-sm:sr-only">Reset</span>
           </button>
-          <CopyButton text={() => (platformStore.get() === 'native' ? nativeCode : reactCode)} label="Copy the Button code" />
+          <CopyButton text={() => code[platformStore.get()]} label={`Copy the ${name} code`} />
         </div>
       </div>
 
       <div role="tabpanel" id={ids.preview.panel} aria-labelledby={ids.preview.tab} hidden={tab !== 'preview'}>
-        <div data-platform-only="react" className={cx(scheme ?? undefined, stage, 'min-h-44 px-5 py-12')}>
-          <Button
-            variant={opts.variant}
-            size={opts.size}
-            shape={opts.shape}
-            loading={opts.loading}
-            disabled={opts.disabled}
-            aria-label={icon ? PLAYGROUND_ICON_LABEL : undefined}
-          >
-            {icon ? <Plus /> : PLAYGROUND_LABEL}
-          </Button>
+        <div data-platform-only="react" className={cx(scheme ?? undefined, stage, stageClassName)}>
+          {preview}
         </div>
         <div data-platform-only="native" className="flex min-h-44 flex-col items-center justify-center gap-3 bg-canvas px-6 py-10 text-center">
           <p className="max-w-md text-doc-small text-ink-2">
@@ -247,19 +288,13 @@ export function ButtonPlayground() {
       </div>
 
       <div role="tabpanel" id={ids.code.panel} aria-labelledby={ids.code.tab} hidden={tab !== 'code'}>
-        <div data-platform-only="react"><CodePre code={reactCode} lang="tsx" label="Button code for React" className="min-h-44" /></div>
-        <div data-platform-only="native"><CodePre code={nativeCode} lang="tsx" label="Button code for React Native" className="min-h-44" /></div>
+        <div data-platform-only="react"><CodePre code={code.react} lang="tsx" label={`${name} code for React`} className="min-h-44" /></div>
+        <div data-platform-only="native"><CodePre code={code.native} lang="tsx" label={`${name} code for React Native`} className="min-h-44" /></div>
       </div>
 
       <fieldset className="flex flex-wrap items-end gap-x-4 gap-y-3 border-t border-mk-line px-4 py-3.5">
-        <legend className="sr-only">Button options</legend>
-        <Select label="Variant" value={opts.variant} options={BUTTON_VARIANTS} onChange={(v) => set('variant', v)} />
-        <Select label="Size" value={opts.size} options={BUTTON_SIZES} onChange={(v) => set('size', v)} />
-        <Select label="Shape" value={opts.shape} options={BUTTON_SHAPES} onChange={(v) => set('shape', v)} />
-        <div className="flex items-end gap-4">
-          <Check label="Loading" checked={opts.loading} onChange={(v) => set('loading', v)} />
-          <Check label="Disabled" checked={opts.disabled} onChange={(v) => set('disabled', v)} />
-        </div>
+        <legend className="sr-only">{name} options</legend>
+        {options}
       </fieldset>
     </div>
   );
