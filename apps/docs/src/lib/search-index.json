@@ -1,48 +1,6 @@
 [
  {
   "kind": "prop",
-  "page": "input",
-  "anchor": "input-prop-size",
-  "title": "size",
-  "text": "Height: 44 · 52 · 56 px on touch, 36 · 40 · 44 on a desktop."
- },
- {
-  "kind": "prop",
-  "page": "input",
-  "anchor": "input-prop-leading-trailing",
-  "title": "leading / trailing",
-  "text": "An icon or small button at the start or end (show password, for instance)."
- },
- {
-  "kind": "prop",
-  "page": "input",
-  "anchor": "input-prop-invalid",
-  "title": "invalid",
-  "text": "Error ring. Inside <Field error> it turns on by itself."
- },
- {
-  "kind": "prop",
-  "page": "input",
-  "anchor": "input-prop-classname",
-  "title": "className",
-  "text": "Goes to the wrapper; the <input> inherits its typography (font-mono, uppercase…)."
- },
- {
-  "kind": "prop",
-  "page": "input",
-  "anchor": "input-prop-field-label-hint-error",
-  "title": "Field.label / hint / error",
-  "text": "Label, hint and error, connected through id and aria-describedby."
- },
- {
-  "kind": "prop",
-  "page": "input",
-  "anchor": "input-prop-field-optional",
-  "title": "Field.optional",
-  "text": "true shows \"(optional)\" next to the label; pass text to translate it."
- },
- {
-  "kind": "prop",
   "page": "input-otp",
   "anchor": "input-otp-prop-length",
   "title": "length",
@@ -96,55 +54,6 @@
   "anchor": "input-otp-prop-name-autofocus-required",
   "title": "name / autoFocus / required…",
   "text": "Go to the input under the slots, so forms get the code. className goes to the row of slots."
- },
- {
-  "kind": "prop",
-  "page": "field",
-  "anchor": "field-prop-label",
-  "title": "label",
-  "text": "On <Field>: names the control. For one input it’s a <label for>; a group (RadioGroup, SegmentedControl, QuantityStepper) takes it by aria-labelledby."
- },
- {
-  "kind": "prop",
-  "page": "field",
-  "anchor": "field-prop-hint-error",
-  "title": "hint / error",
-  "text": "On <Field> and <Fieldset>: the message under it, linked with aria-describedby. An error replaces the hint, is announced, and marks the controls inside as invalid."
- },
- {
-  "kind": "prop",
-  "page": "field",
-  "anchor": "field-prop-optional",
-  "title": "optional",
-  "text": "On <Field> and <Fieldset>: true shows “(optional)”; pass text to translate it."
- },
- {
-  "kind": "prop",
-  "page": "field",
-  "anchor": "field-prop-id",
-  "title": "id",
-  "text": "On <Field>: the control’s id."
- },
- {
-  "kind": "prop",
-  "page": "field",
-  "anchor": "field-prop-legend",
-  "title": "legend",
-  "text": "On <Fieldset>: the group’s title, a <legend> that screen readers read before each control inside."
- },
- {
-  "kind": "prop",
-  "page": "field",
-  "anchor": "field-prop-disabled",
-  "title": "disabled",
-  "text": "On <Fieldset>: disables every control inside, and forms skip their values. Web only; on React Native disable each control."
- },
- {
-  "kind": "prop",
-  "page": "field",
-  "anchor": "field-prop-orientation",
-  "title": "orientation",
-  "text": "On <Fieldset>: a column, or a row that wraps."
  },
  {
   "kind": "prop",
@@ -579,34 +488,6 @@
   "anchor": "segmented-control-prop-disabled",
   "title": "disabled",
   "text": "On the control or on one SegmentedControlItem."
- },
- {
-  "kind": "prop",
-  "page": "textarea",
-  "anchor": "textarea-prop-rows",
-  "title": "rows",
-  "text": "Height in lines (the starting height with autoResize)."
- },
- {
-  "kind": "prop",
-  "page": "textarea",
-  "anchor": "textarea-prop-autoresize",
-  "title": "autoResize",
-  "text": "Grows with the text (CSS field-sizing). Browsers without it keep the rows height and the resize handle."
- },
- {
-  "kind": "prop",
-  "page": "textarea",
-  "anchor": "textarea-prop-maxrows",
-  "title": "maxRows",
-  "text": "With autoResize, the most lines before it scrolls."
- },
- {
-  "kind": "prop",
-  "page": "textarea",
-  "anchor": "textarea-prop-invalid",
-  "title": "invalid",
-  "text": "Red ring. Inside <Field error> it turns on by itself."
  },
  {
   "kind": "prop",
@@ -2974,5 +2855,549 @@
   "anchor": "next-steps",
   "title": "Next steps",
   "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "installation",
+  "title": "Installation",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "usage",
+  "title": "Usage",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "examples",
+  "title": "Examples",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "email",
+  "title": "Email",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "password",
+  "title": "Password",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "search",
+  "title": "Search",
+  "text": "An icon at the start says what the field is for; it still needs a name for screen readers, because a placeholder isn't one."
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "sizes",
+  "title": "Sizes",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "with-a-label-and-a-hint",
+  "title": "With a label and a hint",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "validation-error",
+  "title": "Validation error",
+  "text": "An error on the Field replaces the hint, turns the ring red and is announced. Say what to enter, not only that something is wrong."
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "read-only-and-disabled",
+  "title": "Read only and disabled",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "controlled",
+  "title": "Controlled",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "api-reference",
+  "title": "API reference",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "platform-differences",
+  "title": "Platform differences",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "types-and-keyboards",
+  "title": "Types and keyboards",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "accessibility",
+  "title": "Accessibility",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "input",
+  "anchor": "related-components",
+  "title": "Related components",
+  "text": ""
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-size",
+  "title": "size",
+  "text": "Height: 44, 52 or 56 px on touch screens (and on React Native), 36, 40 or 44 px with a mouse."
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-invalid",
+  "title": "invalid",
+  "text": "Red ring and aria-invalid. Inside a Field with an error it turns on by itself; false keeps it off."
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-leading",
+  "title": "leading",
+  "text": "An icon or a small element before the text, in secondary ink. Icons are sized to 20 px.",
+  "platform": "react"
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-lefticon",
+  "title": "leftIcon",
+  "text": "An icon component before the text. It receives size 20 and the secondary ink color.",
+  "platform": "native"
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-trailing",
+  "title": "trailing",
+  "text": "An element after the text: a show-password button, a clear button, a unit."
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-disabled",
+  "title": "disabled",
+  "text": "Dimmed and out of the tab order; forms skip its value. A disabled Fieldset around it does the same.",
+  "platform": "react"
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-editable",
+  "title": "editable",
+  "text": "false turns editing off and dims the field: the way to show it disabled.",
+  "platform": "native"
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-readonly",
+  "title": "readOnly",
+  "text": "Can be focused, selected and copied, not edited, and is not dimmed. On React, forms still send its value."
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-classname",
+  "title": "className",
+  "text": "Classes for the wrapper that draws the field. On React the <input> inherits its typography (font-mono, uppercase, text-center…)."
+ },
+ {
+  "kind": "prop",
+  "page": "input",
+  "anchor": "input-prop-style",
+  "title": "style",
+  "text": "Style of the TextInput itself, the text, not the wrapper.",
+  "platform": "native"
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "installation",
+  "title": "Installation",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "usage",
+  "title": "Usage",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "examples",
+  "title": "Examples",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "validation",
+  "title": "Validation",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "required-and-optional",
+  "title": "Required and optional",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "any-control",
+  "title": "Any control",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "fieldset",
+  "title": "Fieldset",
+  "text": "A legend for options that each carry their own label. The error belongs to the group, so every box inside turns red."
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "related-fields",
+  "title": "Related fields",
+  "text": "Fields that only make sense together, such as an address, sit in a Fieldset: each keeps its label, and the legend says what they are for."
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "disabled-group",
+  "title": "Disabled group",
+  "text": "",
+  "platform": "react"
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "disabling-a-group",
+  "title": "Disabling a group",
+  "text": "",
+  "platform": "native"
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "api-reference",
+  "title": "API reference",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "field-props",
+  "title": "Field props",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "fieldset-props",
+  "title": "Fieldset props",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "platform-differences",
+  "title": "Platform differences",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "accessibility",
+  "title": "Accessibility",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "field",
+  "anchor": "related-components",
+  "title": "Related components",
+  "text": ""
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-label",
+  "title": "label",
+  "text": "Names the control. A string on React Native, where it becomes the control’s accessibilityLabel."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-hint",
+  "title": "hint",
+  "text": "Help under the control, linked to it as its description. A string on React Native."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-error",
+  "title": "error",
+  "text": "Replaces the hint, marks the control invalid and is announced. A string on React Native."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-optional",
+  "title": "optional",
+  "text": "true shows “(optional)” after the label; pass text to translate it (a string on React Native)."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-id",
+  "title": "id",
+  "text": "The control’s id, which the label points at. Set it here rather than on the control.",
+  "platform": "react"
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-classname",
+  "title": "className",
+  "text": "Classes for the column that holds the label, the control and the message."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-children",
+  "title": "children",
+  "text": "One control: Input, Textarea, Select, Checkbox, Switch, RadioGroup and the other form controls."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-fieldset-legend",
+  "title": "Fieldset legend",
+  "text": "The group’s title. A <legend> on React, read before each control inside; a header on React Native (a string)."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-fieldset-hint",
+  "title": "Fieldset hint",
+  "text": "Help under the group, linked to it as its description."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-fieldset-error",
+  "title": "Fieldset error",
+  "text": "Replaces the hint, marks every control inside invalid and is announced."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-fieldset-optional",
+  "title": "Fieldset optional",
+  "text": "true shows “(optional)” after the legend; pass text to translate it."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-fieldset-orientation",
+  "title": "Fieldset orientation",
+  "text": "A column, or a row that wraps."
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-fieldset-disabled",
+  "title": "Fieldset disabled",
+  "text": "Disables every control inside, and forms skip their values. The browser does it, through the <fieldset>.",
+  "platform": "react"
+ },
+ {
+  "kind": "prop",
+  "page": "field",
+  "anchor": "field-prop-fieldset-classname",
+  "title": "Fieldset className",
+  "text": "Classes for the group."
+ },
+ {
+  "kind": "heading",
+  "page": "textarea",
+  "anchor": "installation",
+  "title": "Installation",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "textarea",
+  "anchor": "usage",
+  "title": "Usage",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "textarea",
+  "anchor": "examples",
+  "title": "Examples",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "textarea",
+  "anchor": "with-a-label",
+  "title": "With a label",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "textarea",
+  "anchor": "auto-resize",
+  "title": "Auto-resize",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "textarea",
+  "anchor": "character-count",
+  "title": "Character count",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "textarea",
+  "anchor": "validation",
+  "title": "Validation",
+  "text": "An error on the Field replaces the hint, turns the ring red and is announced."
+ },
+ {
+  "kind": "heading",
+  "page": "textarea",
+  "anchor": "feedback-form",
+  "title": "Feedback form",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "textarea",
+  "anchor": "api-reference",
+  "title": "API reference",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "textarea",
+  "anchor": "platform-differences",
+  "title": "Platform differences",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "textarea",
+  "anchor": "accessibility",
+  "title": "Accessibility",
+  "text": ""
+ },
+ {
+  "kind": "heading",
+  "page": "textarea",
+  "anchor": "related-components",
+  "title": "Related components",
+  "text": ""
+ },
+ {
+  "kind": "prop",
+  "page": "textarea",
+  "anchor": "textarea-prop-rows",
+  "title": "rows",
+  "text": "Height in lines. With autoResize, and always on React Native, the height it starts from."
+ },
+ {
+  "kind": "prop",
+  "page": "textarea",
+  "anchor": "textarea-prop-autoresize",
+  "title": "autoResize",
+  "text": "Grows with its text up to maxRows (CSS field-sizing) and hides the resize handle. Browsers without field-sizing keep the rows height and the handle.",
+  "platform": "react"
+ },
+ {
+  "kind": "prop",
+  "page": "textarea",
+  "anchor": "textarea-prop-maxrows",
+  "title": "maxRows",
+  "text": "The most lines it grows to before it scrolls. On React it needs autoResize; on React Native it always applies. Unlimited when left out."
+ },
+ {
+  "kind": "prop",
+  "page": "textarea",
+  "anchor": "textarea-prop-invalid",
+  "title": "invalid",
+  "text": "Red ring and aria-invalid. Inside a Field with an error it turns on by itself; false keeps it off."
+ },
+ {
+  "kind": "prop",
+  "page": "textarea",
+  "anchor": "textarea-prop-disabled",
+  "title": "disabled",
+  "text": "Dimmed and out of the tab order; forms skip its value.",
+  "platform": "react"
+ },
+ {
+  "kind": "prop",
+  "page": "textarea",
+  "anchor": "textarea-prop-editable",
+  "title": "editable",
+  "text": "false turns editing off and dims the field: the way to show it disabled.",
+  "platform": "native"
+ },
+ {
+  "kind": "prop",
+  "page": "textarea",
+  "anchor": "textarea-prop-readonly",
+  "title": "readOnly",
+  "text": "Can be focused, selected and copied, not edited, and is not dimmed."
+ },
+ {
+  "kind": "prop",
+  "page": "textarea",
+  "anchor": "textarea-prop-classname",
+  "title": "className",
+  "text": "Classes for the field itself: the <textarea> on React, the TextInput on React Native."
  }
 ]

@@ -12,7 +12,19 @@ export type ApiProp = {
   /** Only on these platforms; shown when that platform is selected. Both by default. */
   platforms?: Platform[];
   required?: boolean;
+  /**
+   * The component the row belongs to, on a page with two tables whose props
+   * share names (Field and Fieldset): the anchor becomes <page>-prop-<of>-<name>
+   * and the search shows "<of> <name>". Leave it out on the page's main component.
+   */
+  of?: string;
+  /** Anchors an earlier version of the page gave this prop ("leading / trailing"), kept for old links. */
+  aliases?: string[];
 };
+
+/** The row's anchor: <page>-prop-<name>, or <page>-prop-<of>-<name>. Mirrored in scripts/search-index.mjs. */
+export const propAnchor = (page: string, row: Pick<ApiProp, 'name' | 'of'>) =>
+  `${page}-prop-${slugify(row.of ? `${row.of}-${row.name}` : row.name)}`;
 
 /** A long union type wraps after each |, never inside a member. */
 function TypeText({ type }: { type: string }) {
@@ -54,9 +66,9 @@ export function PropsTable({ page, rows, caption }: { page: string; rows: ApiPro
             const only = r.platforms?.length === 1 ? r.platforms[0] : undefined;
             return (
               <tr
-                key={r.name}
+                key={propAnchor(page, r)}
                 role="row"
-                id={`${page}-prop-${slugify(r.name)}`}
+                id={propAnchor(page, r)}
                 {...(only ? { [ONLY_ATTRIBUTE]: only } : {})}
                 className={cx(
                   'border-b border-mk-line align-top transition-colors duration-700 last:border-b-0 data-flash:bg-brand-tint',
@@ -64,7 +76,10 @@ export function PropsTable({ page, rows, caption }: { page: string; rows: ApiPro
                 )}
               >
                 <td role="cell" className="px-4 py-3 max-sm:p-0">
-                  <span className="font-doc-mono text-doc-code font-medium text-ink">{r.name}</span>
+                  <span className="font-doc-mono text-doc-code font-medium text-ink">
+                    {r.aliases?.map((a) => <span key={a} id={a} />)}
+                    {r.name}
+                  </span>
                   {r.required && <span className="ml-2 font-marketing text-doc-caption font-medium text-ink-2">Required</span>}
                 </td>
                 <td role="cell" className="px-4 py-3 font-doc-mono text-[0.75rem] leading-relaxed text-ink-2 max-sm:p-0">
