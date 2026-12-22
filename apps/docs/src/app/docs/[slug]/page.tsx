@@ -5,8 +5,8 @@ import { docsPages, findDocsPage } from '@/lib/docs-nav';
 import { ThemingSection } from '@/components/guides';
 import { ColorsSection, ElevationSection, MotionSection, ShapeSection, TypographySection } from '@/components/foundations';
 import {
-  AvatarSection, BadgeSection, CardSection, CheckboxSection, CheckoutPattern, DialogSection, DropdownMenuSection, NavItemSection, NavbarSection, SidebarSection, TooltipSection, QuantityStepperSection,
-  RadioGroupSection, SegmentedControlSection, SelectSection, SwitchSection, TabsSection, ToastSection,
+  AvatarSection, BadgeSection, CardSection, CheckoutPattern, DialogSection, DropdownMenuSection, NavItemSection, NavbarSection, SidebarSection, TooltipSection, QuantityStepperSection,
+  SegmentedControlSection, SelectSection, TabsSection, ToastSection,
   CommandSection, KbdSection, PopoverSection, AccordionSection, ProgressSection, SliderSection, AlertSection, BreadcrumbSection, PaginationSection, TableSection, DatePickerSection, SeparatorSection, ToggleSection, EmptySection, ComboboxSection, InputOTPSection, TimePickerSection, TagInputSection, FileUploadSection, SpinnerSection, SkeletonSection,
 } from '@/components/components';
 import {
@@ -27,9 +27,6 @@ const sections: Record<string, React.ComponentType> = {
   spinner: SpinnerSection,
   skeleton: SkeletonSection,
   'quantity-stepper': QuantityStepperSection,
-  switch: SwitchSection,
-  checkbox: CheckboxSection,
-  'radio-group': RadioGroupSection,
   'segmented-control': SegmentedControlSection,
   dialog: DialogSection,
   select: SelectSection,

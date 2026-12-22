@@ -23,7 +23,7 @@ import { platformAt, platformRanges } from './platform-ranges.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const files = ['components.tsx', 'marketing-docs.tsx', 'foundations.tsx', 'guides.tsx'].map((f) => join(root, 'src/components', f));
 /** Pages with their own route: the slug is the folder's name. */
-const articlePages = ['button', 'install', 'input', 'field', 'textarea'];
+const articlePages = ['button', 'install', 'input', 'field', 'textarea', 'checkbox', 'radio-group', 'switch'];
 
 /** Same as slugify() in src/lib/slugify.ts: the ids the entries link to. */
 const slugify = (s) =>
