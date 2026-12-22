@@ -14,7 +14,7 @@ session. Roadmap: `docs/ROADMAP.md`. Marketing system: `packages/react/MARKETING
 | M1.5 Platform and Developer Experience | Done, visually reviewed |
 | M1.6 Quality Assurance and Refinement | Done, reviewed |
 | M1.6.1 Final polish and Hero performance | Done, reviewed and approved |
-| M1.7 Documentation Redesign | Sidebar refinement done and visually reviewed; M1.7.1 and M1.7.1.1 reviewed and approved, pending integration; next: M1.7.2 |
+| M1.7 Documentation Redesign | Sidebar refinement done and visually reviewed; M1.7.1 and M1.7.1.1 merged (PR #51) and in production; M1.7.2 (form components) reviewed and approved, pending integration; next: M1.7.2.1 |
 
 **The homepage is complete (M1.1–M1.6.1), merged and in production.**
 
@@ -205,9 +205,11 @@ step, done ahead of the roadmap because the sidebar's hierarchy read inverted
 (group headings smaller than their links), is the side navigation below. M1.7.1
 (visual direction and three pilot pages: `/docs`, `/docs/button`,
 `/docs/install`) and M1.7.1.1 (platform and URL sync, Geist Mono, search index
-on demand, search context, copy accuracy) are reviewed and approved, and are
-integrated in one pull request; they are the base for the catalog migration
-(M1.7.2).
+on demand, search context, copy accuracy) are merged in one pull request
+(PR #51, e1bd2e4) and in production; they are the base for the catalog
+migration. M1.7.2 moves the six form pages (Input, Field, Textarea, Checkbox,
+RadioGroup, Switch) onto the Button layout; it passed the independent review and is pending
+integration.
 Decisions, architecture and checks are in `docs/DOCUMENTATION_REDESIGN.md`. Since M1.7.1
 the mobile chip bar is replaced by a navigation drawer, and the sidebar
 typography below is unchanged.
@@ -493,5 +495,5 @@ Full measurements: `docs/WEBSITE_QA.md` (M1.6.1).
 
 ## Next
 
-Integration of M1.7.1 and M1.7.1.1 (one pull request), then the catalog
-migration (M1.7.2); see `docs/DOCUMENTATION_REDESIGN.md`.
+Integration of M1.7.2 (form components), then M1.7.2.1; see
+`docs/DOCUMENTATION_REDESIGN.md`.

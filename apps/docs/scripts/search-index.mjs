@@ -5,7 +5,8 @@
  * Runs before `dev` and `build`; the output is committed so typecheck works without it.
  *
  * It reads literal text only: <Section id="…">, <Subsection title="…"> and the
- * `{ name: '…', …, description: '…' }` rows of a PropsTable. Pages with the
+ * `{ name: '…', …, description: '…' }` rows of a PropsTable (with `of: '…'`
+ * when the row belongs to a page's second component). Pages with the
  * documentation layout (app/docs/<slug>/page.tsx) are read whole: their
  * headings are <ArticleSection>, <ArticleSubsection>, <Step> and <Example>
  * with a literal title="…" (and id="…" when the anchor isn't the title's slug).
@@ -22,7 +23,7 @@ import { platformAt, platformRanges } from './platform-ranges.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const files = ['components.tsx', 'marketing-docs.tsx', 'foundations.tsx', 'guides.tsx'].map((f) => join(root, 'src/components', f));
 /** Pages with their own route: the slug is the folder's name. */
-const articlePages = ['button', 'install'];
+const articlePages = ['button', 'install', 'input', 'field', 'textarea', 'checkbox', 'radio-group', 'switch'];
 
 /** Same as slugify() in src/lib/slugify.ts: the ids the entries link to. */
 const slugify = (s) =>
@@ -54,7 +55,10 @@ const props = (body, page, ranges) => {
   for (const m of body.matchAll(new RegExp(String.raw`\{\s*name:\s*${str},.*?description:\s*${str}\s*\}`, 'g'))) {
     const name = unquote(m, 1);
     const only = /platforms:\s*\[\s*'(react|native)'\s*\]/.exec(m[0])?.[1] ?? platformAt(ranges, m.index);
-    entries.push({ kind: 'prop', page, anchor: `${page}-prop-${slugify(name)}`, title: name, text: unquote(m, 4), ...(only ? { platform: only } : {}) });
+    // A row of a second component on the page (of: 'Fieldset'): its own anchor and title (propAnchor in props-table.tsx).
+    const of = /\bof:\s*'([^']+)'/.exec(m[0].slice(0, m[0].lastIndexOf('description:')))?.[1];
+    const anchor = `${page}-prop-${slugify(of ? `${of}-${name}` : name)}`;
+    entries.push({ kind: 'prop', page, anchor, title: of ? `${of} ${name}` : name, text: unquote(m, 4), ...(only ? { platform: only } : {}) });
   }
 };
 

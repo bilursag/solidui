@@ -110,15 +110,23 @@ function revealWhenReady(id: string) {
   requestAnimationFrame(tick);
 }
 
+/** A title with a line-break opportunity between camelCase words ("RadioGroup·Item"), for the two lines it may take on phones. */
+function breakable(title: string): React.ReactNode {
+  const parts = title.split(/(?<=[a-z])(?=[A-Z])/);
+  return parts.length < 2 ? title : parts.flatMap((part, i) => (i ? [<wbr key={i} />, part] : [part]));
+}
+
 function Result({ title, text, hint, mono }: { title: string; text?: string; hint?: string; mono?: boolean }) {
   return (
     <>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className={cn('truncate', mono && 'font-mono text-body-sm')}>{title}</span>
+        {/* On phones a long title takes a second line rather than pushing out the hint. */}
+        <span className={cn('max-sm:line-clamp-2 max-sm:break-words sm:truncate', mono && 'font-mono text-body-sm')}>{breakable(title)}</span>
         {text && <span className="truncate text-caption font-medium text-ink-2">{text}</span>}
       </span>
-      {/* Secondary ink, not tertiary: the hint is what tells apart results with the same title ("Install · React Native"). */}
-      {hint && <span className="ml-2 shrink-0 text-caption font-medium text-ink-2">{hint}</span>}
+      {/* Secondary ink, not tertiary: the hint is what tells apart results with the same title ("Install · React Native").
+          On phones it may wrap within 40 % of the row, so a long title keeps room for its two lines. */}
+      {hint && <span className="ml-2 shrink-0 text-caption font-medium text-ink-2 max-sm:max-w-[40%] max-sm:text-right">{hint}</span>}
     </>
   );
 }

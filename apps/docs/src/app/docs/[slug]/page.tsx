@@ -5,9 +5,9 @@ import { docsPages, findDocsPage } from '@/lib/docs-nav';
 import { ThemingSection } from '@/components/guides';
 import { ColorsSection, ElevationSection, MotionSection, ShapeSection, TypographySection } from '@/components/foundations';
 import {
-  AvatarSection, BadgeSection, CardSection, CheckboxSection, CheckoutPattern, DialogSection, DropdownMenuSection, InputSection, NavItemSection, NavbarSection, SidebarSection, TooltipSection, QuantityStepperSection,
-  RadioGroupSection, SegmentedControlSection, SelectSection, SwitchSection, TabsSection, TextareaSection, ToastSection,
-  CommandSection, KbdSection, PopoverSection, AccordionSection, ProgressSection, SliderSection, AlertSection, BreadcrumbSection, PaginationSection, TableSection, DatePickerSection, SeparatorSection, ToggleSection, EmptySection, ComboboxSection, InputOTPSection, TimePickerSection, TagInputSection, FileUploadSection, FieldSection, SpinnerSection, SkeletonSection,
+  AvatarSection, BadgeSection, CardSection, CheckoutPattern, DialogSection, DropdownMenuSection, NavItemSection, NavbarSection, SidebarSection, TooltipSection, QuantityStepperSection,
+  SegmentedControlSection, SelectSection, TabsSection, ToastSection,
+  CommandSection, KbdSection, PopoverSection, AccordionSection, ProgressSection, SliderSection, AlertSection, BreadcrumbSection, PaginationSection, TableSection, DatePickerSection, SeparatorSection, ToggleSection, EmptySection, ComboboxSection, InputOTPSection, TimePickerSection, TagInputSection, FileUploadSection, SpinnerSection, SkeletonSection,
 } from '@/components/components';
 import {
   BentoSection, CtaBannerSection, DeviceFramesSection, FeatureSection, FooterSection, HeroSection, LandingPattern, LogoCloudSection,
@@ -21,19 +21,13 @@ const sections: Record<string, React.ComponentType> = {
   shape: ShapeSection,
   elevation: ElevationSection,
   motion: MotionSection,
-  input: InputSection,
-  field: FieldSection,
   card: CardSection,
   badge: BadgeSection,
   avatar: AvatarSection,
   spinner: SpinnerSection,
   skeleton: SkeletonSection,
   'quantity-stepper': QuantityStepperSection,
-  switch: SwitchSection,
-  checkbox: CheckboxSection,
-  'radio-group': RadioGroupSection,
   'segmented-control': SegmentedControlSection,
-  textarea: TextareaSection,
   dialog: DialogSection,
   select: SelectSection,
   'dropdown-menu': DropdownMenuSection,

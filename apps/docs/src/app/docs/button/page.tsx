@@ -1,18 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Plus, Share2, ShoppingBag, Trash2 } from 'lucide-react';
+import { ArrowRight, Plus, Share2, ShoppingBag, Trash2 } from 'lucide-react';
 import { Button } from '@bilursag/solidui-react';
 import { pageMetadata } from '@/lib/seo';
 import { findDocsPage } from '@/lib/docs-nav';
 import { site } from '@/lib/site';
-import { InstallCommand } from '@/components/code';
 import { ArticleSection, ArticleSubsection, DocsArticle, InlineCode, Prose } from '@/components/docs/article';
 import { CodeFrame } from '@/components/docs/code-frame';
-import { ButtonPlayground, ExampleFrame } from '@/components/docs/component-preview';
+import { ComponentMeta, Example, InstallBody, PlatformTable, RelatedComponents } from '@/components/docs/component-page';
+import { ExampleFrame } from '@/components/docs/component-preview';
 import { PlatformOnly } from '@/components/docs/platform-boot';
-import { PlatformSelector } from '@/components/docs/platform';
+import { ButtonPlayground } from '@/components/docs/playgrounds/button';
 import { PropsTable, type ApiProp } from '@/components/docs/props-table';
-import { ScrollRegion } from '@/components/docs/scroll-region';
 
 /*
  * /docs/button: the reference layout for component pages (M1.7.1). The props
@@ -220,63 +219,20 @@ export function SaveButton({ onSave }: { onSave: () => void }) {
 }`,
 };
 
-/** An example for both platforms: live with its code on React, code only on React Native. */
-function Example({
-  title, description, react, native, preview, className,
-}: { title: string; description: React.ReactNode; react: string; native: string; preview: React.ReactNode; className?: string }) {
-  return (
-    <ArticleSubsection title={title} description={description}>
-      <PlatformOnly platform="react">
-        <ExampleFrame code={react} label={title} className={className}>{preview}</ExampleFrame>
-      </PlatformOnly>
-      <PlatformOnly platform="native">
-        <CodeFrame code={native} title={`${title} · React Native`} />
-      </PlatformOnly>
-    </ArticleSubsection>
-  );
-}
-
 export default function ButtonPage() {
   return (
     <DocsArticle
       slug={SLUG}
       platforms
       description="Starts an action: submit a form, confirm a purchase, open a dialog. Seven variants, four sizes and two icon-only sizes, pill or rounded, with a loading state that keeps its width."
-      meta={
-        <>
-          <PlatformSelector />
-          <PlatformOnly platform="react" as="span">
-            <SourceLink href={source.react} />
-          </PlatformOnly>
-          <PlatformOnly platform="native" as="span">
-            <SourceLink href={source.native} />
-          </PlatformOnly>
-        </>
-      }
+      meta={<ComponentMeta source={source} />}
     >
       <div className="pt-8">
         <ButtonPlayground />
       </div>
 
       <ArticleSection title="Installation" className="mt-2">
-        <PlatformOnly platform="react" className="flex flex-col gap-3">
-          <InstallCommand font="font-doc-mono" pkg="@bilursag/solidui-react" className="w-full sm:w-fit" />
-          <Prose>
-            <p>
-              Then import <InlineCode>@bilursag/solidui-react/styles.css</InlineCode> once, after Tailwind CSS v4.{' '}
-              <GuideLink href="/docs/install#web-react-tailwind-css-v4">Installation guide</GuideLink>
-            </p>
-          </Prose>
-        </PlatformOnly>
-        <PlatformOnly platform="native" className="flex flex-col gap-3">
-          <InstallCommand font="font-doc-mono" pkg="@bilursag/solidui-native" className="w-full sm:w-fit" />
-          <Prose>
-            <p>
-              It also needs NativeWind, Reanimated, a few Expo modules and the Tailwind preset.{' '}
-              <GuideLink href="/docs/install#react-native-expo-nativewind-v4">Installation guide</GuideLink>
-            </p>
-          </Prose>
-        </PlatformOnly>
+        <InstallBody />
       </ArticleSection>
 
       <ArticleSection title="Usage">
@@ -433,7 +389,7 @@ export default function ButtonPage() {
           title="Platform differences"
           description={<>Both Buttons share the name and the <InlineCode>variant</InlineCode>, <InlineCode>size</InlineCode>, <InlineCode>shape</InlineCode>, <InlineCode>block</InlineCode>, <InlineCode>loading</InlineCode> and <InlineCode>disabled</InlineCode> props. These differ:</>}
         >
-          <PlatformTable />
+          <PlatformTable label="Button on React and on React Native" rows={platformRows} />
         </ArticleSubsection>
       </ArticleSection>
 
@@ -469,80 +425,26 @@ export default function ButtonPage() {
       </ArticleSection>
 
       <ArticleSection title="Related components">
-        <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
-          {[
+        <RelatedComponents
+          items={[
             { slug: 'toggle', label: 'Toggle', text: 'A button that stays pressed.' },
             { slug: 'spinner', label: 'Spinner', text: 'The ring the loading state uses.' },
             { slug: 'dropdown-menu', label: 'DropdownMenu', text: 'A menu of actions from a button.' },
             { slug: 'dialog', label: 'Dialog', text: 'A modal window a button opens.' },
-          ].map((r) => (
-            <li key={r.slug}>
-              <Link href={`/docs/${r.slug}`} className="group flex items-baseline gap-2 rounded-mk-sm py-1.5 focus-visible:focus-ring">
-                <span className="text-doc-body font-medium text-ink underline-offset-4 group-hover:underline">{r.label}</span>
-                <span className="text-doc-small text-ink-2">{r.text}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+          ]}
+        />
       </ArticleSection>
     </DocsArticle>
   );
 }
 
-function SourceLink({ href }: { href: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="inline-flex items-center gap-1 rounded-mk-sm font-marketing text-doc-small font-medium text-ink-2 transition-colors hover:text-ink focus-visible:focus-ring"
-    >
-      Source <ArrowUpRight aria-hidden className="size-3.5" />
-      <span className="sr-only">(opens GitHub in a new tab)</span>
-    </a>
-  );
-}
-
-function GuideLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link href={href} className="inline-flex items-center gap-1 rounded-mk-sm font-medium text-ink underline-offset-4 hover:underline focus-visible:focus-ring">
-      {children} <ArrowRight aria-hidden className="size-3.5" />
-    </Link>
-  );
-}
-
 /** What changes between the two Buttons, side by side. */
-function PlatformTable() {
-  const rows: [string, React.ReactNode, React.ReactNode][] = [
-    ['Element', <InlineCode key="r">&lt;button&gt;</InlineCode>, <InlineCode key="n">Pressable</InlineCode>],
-    ['Event', <InlineCode key="r">onClick</InlineCode>, <InlineCode key="n">onPress</InlineCode>],
-    ['Icons', 'Children, before or after the label', <span key="n"><InlineCode>leftIcon</InlineCode>, <InlineCode>rightIcon</InlineCode>, <InlineCode>icon</InlineCode></span>],
-    ['Icon-only name', <InlineCode key="r">aria-label</InlineCode>, <InlineCode key="n">accessibilityLabel</InlineCode>],
-    ['Render as another element', <InlineCode key="r">asChild</InlineCode>, '—'],
-    ['Haptics', '—', <span key="n"><InlineCode>haptics</InlineCode> (on by default)</span>],
-    ['Heights', 'Touch sizes on phones and tablets, smaller with a mouse', 'Touch sizes'],
-  ];
-  return (
-    <ScrollRegion label="Button on React and on React Native" className="rounded-mk-md border border-mk-line">
-      <table className="w-full min-w-[30rem] border-collapse text-left font-marketing text-doc-small">
-        <caption className="sr-only">Button on React and on React Native</caption>
-        <thead>
-          <tr className="border-b border-mk-line bg-panel text-doc-caption font-medium text-ink-2">
-            <th scope="col" className="w-1/4 px-4 py-2.5 font-medium"><span className="sr-only">Feature</span></th>
-            <th scope="col" className="px-4 py-2.5 font-medium">React</th>
-            <th scope="col" className="px-4 py-2.5 font-medium">React Native</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([label, react, native]) => (
-            <tr key={label} className="border-b border-mk-line align-top last:border-b-0">
-              <th scope="row" className="px-4 py-2.5 font-medium text-ink">{label}</th>
-              <td className="px-4 py-2.5 text-ink-2">{react}</td>
-              <td className="px-4 py-2.5 text-ink-2">{native}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </ScrollRegion>
-  );
-}
+const platformRows: [string, React.ReactNode, React.ReactNode][] = [
+  ['Element', <InlineCode key="r">&lt;button&gt;</InlineCode>, <InlineCode key="n">Pressable</InlineCode>],
+  ['Event', <InlineCode key="r">onClick</InlineCode>, <InlineCode key="n">onPress</InlineCode>],
+  ['Icons', 'Children, before or after the label', <span key="n"><InlineCode>leftIcon</InlineCode>, <InlineCode>rightIcon</InlineCode>, <InlineCode>icon</InlineCode></span>],
+  ['Icon-only name', <InlineCode key="r">aria-label</InlineCode>, <InlineCode key="n">accessibilityLabel</InlineCode>],
+  ['Render as another element', <InlineCode key="r">asChild</InlineCode>, '—'],
+  ['Haptics', '—', <span key="n"><InlineCode>haptics</InlineCode> (on by default)</span>],
+  ['Heights', 'Touch sizes on phones and tablets, smaller with a mouse', 'Touch sizes'],
+];

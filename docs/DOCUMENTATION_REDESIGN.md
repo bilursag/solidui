@@ -9,9 +9,10 @@ Read this first in a new session. Roadmap: `docs/ROADMAP.md`. Homepage notes:
 | Stage | Status |
 |---|---|
 | Sidebar refinement | Done, visually reviewed (see `WEBSITE_REDESIGN.md`, M1.7) |
-| M1.7.1 Visual direction and three pilot pages | Reviewed and approved, pending integration: the base for the catalog migration |
-| M1.7.1.1 Pilot refinement | Reviewed and approved, pending integration (see below) |
-| M1.7.2 Catalog migration | Next (see Next stages) |
+| M1.7.1 Visual direction and three pilot pages | Done, merged with M1.7.1.1 (PR #51, e1bd2e4), in production: the base for the catalog migration |
+| M1.7.1.1 Pilot refinement | Done, merged (PR #51), in production (see below) |
+| M1.7.2 Form components | Reviewed and approved (independent review; its two corrections re-reviewed and approved), pending integration (see Form components) |
+| M1.7.2.1 | Next, after M1.7.2 is merged (see Next stages) |
 
 M1.7.1 covers three pages: `/docs` (documentation home), `/docs/button`
 (primary pilot) and `/docs/install` (guided install). Every other page keeps the
@@ -20,7 +21,13 @@ platform and URL sync and closes technical and editorial items, with the
 approved design unchanged. Worked in the worktree `../SolidUI-docs-redesign`,
 branch `feat/docs-redesign` from `main` at cffcaa6. As an agreed exception to
 one stage per pull request (`docs/DEVELOPMENT_WORKFLOW.md`), M1.7.1 and its
-refinement M1.7.1.1 are integrated in a single pull request.
+refinement M1.7.1.1 are integrated in a single pull request (PR #51).
+
+M1.7.2 moves the form pages onto the same layout: `/docs/input`, `/docs/field`
+(Field and Fieldset), `/docs/textarea`, `/docs/checkbox`, `/docs/radio-group`
+(RadioGroup and RadioGroupItem) and `/docs/switch`. Worktree
+`../SolidUI-docs-form-components`, branch `feat/docs-form-components` from
+`origin/main` at e1bd2e4.
 
 ## Visual direction
 
@@ -158,8 +165,8 @@ and its shared package-manager store, the sidebar `NavTree`, the search palette.
   the difference between results.
 
 Pages opt into the new layout with `layout: 'article'` in `lib/docs-nav.ts`;
-they then get their own route (`app/docs/button`, `app/docs/install`) and are
-left out of `[slug]`. The search index script reads their section titles and
+they then get their own route (`app/docs/button`, `app/docs/install`, and since
+M1.7.2 the six form pages) and are left out of `[slug]`. The search index script reads their section titles and
 prop rows.
 
 ## React and React Native
@@ -193,17 +200,112 @@ One page per component, both platforms.
   not remembered); on the page already open the entry is replaced.
 - React Native has no live preview: there is a short note and the code. No
   Expo Snack or react-native-web.
-- Props and examples come from the components' sources; every sample on the
-  two pages and every playground output (336 per platform) type-checks against
-  the packages.
+- Props and examples come from the components' sources; every sample and
+  every playground output type-checks against the packages (M1.7.1: 336 Button
+  outputs per platform; M1.7.2: see its verification).
+
+## Form components (M1.7.2)
+
+### Shared playground
+
+Four parts, kept apart so each page adds only what is its own:
+
+- **Options** (`lib/<component>-code.ts`): the option lists, their defaults and
+  `<component>Code(options, platform)`, pure functions with no React. They
+  build JSX with the small helpers in `lib/jsx.ts`: `jsLiteral` (a single-quoted
+  literal from `JSON.stringify`, so quotes, backslashes, newlines and U+2028/9
+  are escaped), `jsxAttr` (`name="text"` when the text is safe in a JSX
+  attribute, otherwise `name={'…'}`), `element` and `imports` (sorted, merged,
+  `type` imports last). No `eval`, no string templates of visitor text.
+- **State** (`playgrounds/use-options.ts`): `useOptions(defaults)` gives the
+  options, a setter, `pristine` and `reset`. What the visitor types or ticks in
+  the preview (Input's text, Checkbox's state, RadioGroup's value, Switch's
+  state) is separate state in the playground: changing an option keeps it, it
+  never reaches the code, and Reset clears both. One exception: Input's Type
+  clears the text when it enters or leaves `password` (see Review corrections).
+- **Frame** (`Playground` in `component-preview.tsx`): Preview and Code tabs,
+  the preview's own light or dark theme, Reset (disabled while everything is at
+  its start), copy (the code of the platform shown, read at click time), the
+  React Native note and the options fieldset. Option controls:
+  `PlaygroundSelect`, `PlaygroundCheck`, `PlaygroundChecks`, `PlaygroundText`.
+- **Preview** (`playgrounds/<component>.tsx`, one client file each): the live
+  component, built from the same options as the code.
+
+Each route imports only its own playground; the pages stay Server Components.
+Button's playground moved onto the frame with the same DOM (one wrapper gains
+`flex-wrap` and the controls a `disabled:` style, inert while enabled).
+
+### Page pieces
+
+`component-page.tsx` (server): `ComponentMeta` (platform selector and the
+source link of each platform), `Example` (title, anchor, counterpart,
+per-platform description and code, preview), `InstallBody`, `PlatformTable`,
+`RelatedComponents` and `LegacyAnchors`. Button uses them too, with its
+content unchanged.
+
+### API tables and anchors
+
+- A page with two components gives the second one's rows `of: 'Fieldset'` or
+  `of: 'RadioGroupItem'`: the row id becomes `field-prop-fieldset-hint`, the
+  search title "Fieldset hint" (`propAnchor` in `props-table.tsx`, the same
+  rule in `scripts/search-index.mjs`).
+- Anchors of the old pages that no longer name one row (`input-prop-leading-trailing`,
+  `radio-group-prop-value-defaultvalue`, `field-prop-hint-error`…) are kept as
+  `aliases` on the row that now documents them, or as `LegacyAnchors` inside the
+  paragraph that does (`input-prop-field-label-hint-error`,
+  `checkbox-prop-name-value-required`). `test/form-pages.test.mjs` lists every
+  old anchor and fails if one disappears.
+- Field's "Disabled group" (React, `disabled` on Fieldset) and "Disabling a
+  group" (React Native, `editable={false}` on each control) are counterparts.
+
+### Decisions
+
+- The library is the source of truth: props, defaults and behaviour were read
+  from `packages/react` and `packages/native`. Where the library differs from
+  what a reader would expect, the page says so and the item is listed under
+  Limitations; the library is not changed in this stage.
+- Input on React Native: an HTML `type` has no equivalent. The playground's
+  Type writes `keyboardType`, `autoComplete`, `autoCapitalize`,
+  `secureTextEntry`, `inputMode` or `enterKeyHint`, and the page has a table
+  of them. Disabled is `editable={false}`, the leading icon is `leftIcon`.
+- Labels follow each platform: on React a wrapping `<label>`, or `id` and
+  `aria-describedby` when there is a description; on React Native the
+  components' `label` and `description` props, or `accessibilityLabel`.
+- Checkbox with "Indeterminate" writes a controlled component with
+  `useState<CheckedState>`; the Select all example derives the parent's state
+  from the items.
+- Textarea: `maxRows` only does something with `autoResize` on React; React
+  Native always grows, so the playground writes it there without `autoResize`.
+  On React, Max rows is disabled while Auto-resize is off. Max rows is never
+  below Rows: the select offers only `none` and the limits that fit, raising
+  Rows past the limit carries it up to the first limit that fits, and
+  `textareaCode` normalizes whatever options it gets.
+- Input: what was typed is cleared when Type enters or leaves `password`, so a
+  hidden value is never shown as text; Size, Icon and the other options keep
+  it. The Show password example is untouched: there revealing is the
+  visitor's explicit action.
+- Switch documents when to use it rather than a Checkbox, and its examples
+  apply at once (no submit).
+- Samples get `'use client'` when they use hooks on React, never on React
+  Native.
+- Demo inputs set `autoComplete="off"`; nothing typed is stored, put in the
+  URL or sent.
+- Search: on phones a long result title takes up to two lines (breaking
+  between camelCase words, "RadioGroup / Item value"), and the page and
+  platform hint stays whole, wrapping within 40 % of the row. Desktop
+  unchanged.
 
 ## Incremental migration
 
 1. Add `layout: 'article'` to the page in `docs-nav.ts`.
-2. Create `app/docs/<slug>/page.tsx` with `DocsArticle`; move the section out
-   of the legacy component file and remove it from the `[slug]` map.
-3. Props as `ApiProp[]` (one source for the table and the search index);
-   examples as `{ react, native }` strings next to their previews.
+2. Create `app/docs/<slug>/page.tsx` with `DocsArticle` and the pieces of
+   `component-page.tsx`; move the section out of the legacy component file and
+   remove it from the `[slug]` map.
+3. Props as `ApiProp[]` (one source for the table and the search index), one
+   row per line; examples as `{ react, native }` strings next to their
+   previews. A playground is a `lib/<component>-code.ts` (options and code,
+   tested in `test/playground-code.test.mjs`) plus a client file in
+   `components/docs/playgrounds/` on `Playground`.
 4. Add the slug to `articlePages` in `scripts/search-index.mjs`; keep every
    anchor the old page had (prop row ids follow `page-prop-name`). Wrap
    one-platform content in `PlatformOnly` (the index reads it) and give its
@@ -254,6 +356,88 @@ Production build (`next build` in a copy of the worktree, so the dev server on
   demand. ⌘K to section results: about 80 ms on a local connection, 0.8 s with
   400 ms RTT (with the loading message).
 
+## Verification (M1.7.2)
+
+Dev server on 3100; production build in an APFS copy of the worktree, served
+on 3201; Chromium headless (Playwright 1.56 and axe-core 4.11 outside the
+repository).
+
+- Unit tests: 64 in `apps/docs` (47 before; new: `test/playground-code.test.mjs`
+  for the JSX helpers, escaping and every generator, `test/form-pages.test.mjs`
+  for registration, old anchors, search entries, counterparts and samples).
+  116 in the repository.
+- Samples: every sample on the seven article component pages and every
+  playground output (2529 React and 2337 React Native files) type-checked
+  against the packages with `strict` and `noUnusedLocals`: no errors.
+- 95 browser checks: no console or hydration errors, no duplicate ids, no
+  dangling `aria-*`/`for` references, on both platforms of all seven pages;
+  typing kept when options change and never in the code; escaping of the
+  placeholder; Reset of options, text and theme; copy equals the code shown,
+  on both platforms; preview theme independent of the page; nothing in
+  storage or the URL; Select all (mixed, all, none, one, Space); RadioGroup
+  arrow keys and the disabled option skipped; Field validation (focus to the
+  first error, `aria-invalid`, error in `aria-describedby`, success message);
+  Switch preferences by keyboard; platform from the URL, from a hash, the
+  counterpart on switching, `/docs#input`, old prop anchors.
+- Responsive: 7 pages × 10 widths (320–3440) × light and dark, both platforms
+  at 390 and 1440, 200 % zoom of 1280 and 1440: no horizontal overflow.
+- axe (WCAG 2.0/2.1 A/AA, 2.2 AA, best practices) at 320, 390 and 1440, light
+  and dark, both platforms at 390 and 1440: no WCAG violations. One best
+  practice (`region`) at 390 on every page, Button included and in production:
+  the mobile header's page name sits outside a landmark. This is not a WCAG
+  conformance claim.
+- Button: DOM equal to production apart from the inert classes above;
+  screenshots at 1440 and 320 pixel-identical except the loading spinner's
+  frame.
+- Transfer (gzip, `next start`, 1440, second cold run), before → after:
+  initial JS of each form page 359.2 → about 302.5 kB, fonts 285.4 → 257.0;
+  `/` 271.9 → 274.1, `/docs/button` 297.2 → 301.2, `/theme` 286.6 → 288.9.
+  The shared growth comes from the longer form descriptions in `docs-nav`
+  (shipped with the search) and longer chunk ids; Button also loads the
+  playground frame as a chunk now shared by seven pages. Search index on
+  demand 17.3 → 19.5 kB. No React Native code in the web bundle; Geist Mono
+  not loaded on `/` or `/theme`.
+
+## Review corrections (M1.7.2)
+
+The independent review found two reproducible problems; both are fixed in the
+docs only (no package changed), and the re-review approved both fixes, which
+closes the review of M1.7.2.
+
+- **Textarea, Rows and Max rows.** Cause: the two selects were independent
+  and `textareaCode` and the preview passed `maxRows` as chosen, so Rows 6,
+  Max rows 4 and Auto-resize gave `<Textarea rows={6} autoResize maxRows={4} />`
+  (min-height 156 px above max-height 112 px) on React and the same pair on
+  React Native. Fix (`lib/textarea-code.ts`): `maxRowsFits`, `maxRowsChoices`
+  (the select's options), `withTextareaRows` (a Rows change carries Max rows up
+  to the first limit that fits), `normalizeTextareaOptions` (used by
+  `textareaCode` and `textareaMaxRows`, so code and preview get the same
+  effective value even from invalid options) and `maxRowsControlEnabled` (the
+  select is disabled on React without Auto-resize, always on for React
+  Native). The typed text is kept; Reset restores every choice.
+- **Input, password text.** Cause: the playground keeps what was typed across
+  option changes, Type included, so text typed as `password` was shown in
+  plain text after switching to `text`. Fix (`lib/input-code.ts`):
+  `updateInputPlayground` handles every option change; `kindChangeClearsValue`
+  clears the text when Type enters or leaves `password`, in the same event as
+  the type change, so the value is never drawn as text. Placeholder rules and
+  Reset are unchanged; the value stays out of the code, the URL and storage.
+
+Tests: 14 new in `test/playground-code.test.mjs`. Textarea: Rows 6 / Max 4,
+4 / 4, 6 / 8, none, every combination on both platforms, a later Rows change,
+Auto-resize on and off, React / React Native, Reset. Input: password → each
+other kind, each kind → password, Size, Icon and other options keep the text
+(password or not), placeholder kept, Reset, the code never holds the typed
+value. 78 in `apps/docs`, 130 in the repository (116 before).
+
+Verification: build, typecheck, tests, the site's production build (in a copy
+of the worktree, with the dev server left on 3100) and `git diff --check`
+pass. 192 browser checks (Chrome headless, Playwright outside the repository)
+at 390 × 844, 768 × 1024 and 1440 × 900, light and dark, on React and React
+Native: the scenarios above in the page, computed min-height ≤ max-height,
+the Code tab matching the controls, the Show password example still
+revealing on click, no horizontal overflow, no console errors.
+
 ## Limitations
 
 - The index downloads on intent, not with the page: on a slow connection,
@@ -273,11 +457,22 @@ Production build (`next build` in a copy of the worktree, so the dev server on
   verified in this stage.
 - Original pages use the new code frame for their code blocks; the theme
   builder keeps the original one.
+- M1.7.2, library items documented, not fixed: on React, an `id` given to
+  Input, Textarea, Checkbox or Switch inside a Field replaces the Field's id
+  and breaks the label association (the pages say to put `id` on Field);
+  Field has no `required` prop (`required` goes on the control, `optional`
+  marks the others); React Native Fieldset has no grouping role and no
+  `disabled`; React Native Input with `editable={false}` is not announced as
+  disabled (to verify on a device).
+- The mobile header's page name is outside a landmark (axe best practice
+  `region`); it predates M1.7.2.
 
 ## Next stages
 
-- M1.7.2 (next, starts after the M1.7.1 pull request is merged and verified in
-  production): migrate the component pages in groups (forms, overlays,
-  display), then foundations, marketing and patterns, with the steps above.
+- M1.7.2 (form components): reviewed and approved, pending integration with
+  its own pull request.
+- M1.7.2.1 (next, after M1.7.2 is merged): scope set in its own brief; the
+  rest of the catalog follows in groups, then foundations, marketing and
+  patterns, with the steps above.
 - Lazy-load the drawer and the TOC menu if the shell's cost matters.
 - Retire the demo view switch once no page needs it.
